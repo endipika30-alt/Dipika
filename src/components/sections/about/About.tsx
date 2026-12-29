@@ -31,7 +31,7 @@ export function About() {
               <rect x="252" y="288" width="56" height="96" rx="6" fill="var(--color-paper)" />
               <path d="M280 296l-16 20h32z" fill="none" stroke="var(--color-deep)" strokeWidth="3" />
               <rect x="256" y="316" width="48" height="28" rx="5" fill="var(--color-deep)" />
-              <text x="280" y="335" textAnchor="middle" fontSize="15" fontWeight="700" fill="var(--color-paper)">Open</text>
+              <text x="280" y="335" textAnchor="middle" fontSize="13" fontWeight="700" fill="var(--color-paper)">Open</text>
               <circle cx="254" cy="412" r="6" fill="var(--color-deep)" />
               {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
                 <path

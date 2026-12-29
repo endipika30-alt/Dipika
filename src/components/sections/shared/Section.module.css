@@ -11,10 +11,10 @@
 .title {
   max-width: 14em;
   margin: 0;
-  font-size: clamp(2.25rem, 4.6vw, 4.5rem);
+  font-size: clamp(2.125rem, 4.2vw, 4.125rem);
   font-weight: 700;
-  letter-spacing: -0.028em;
-  line-height: 1.06;
+  letter-spacing: -0.015em;
+  line-height: 1.13;
   text-wrap: balance;
 }
 

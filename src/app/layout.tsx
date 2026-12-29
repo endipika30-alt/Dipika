@@ -1,8 +1,22 @@
 import type { Metadata } from "next";
-import { Figtree } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const figtree = Figtree({ subsets: ["latin"], display: "swap" });
+/**
+ * Josefin Sans, drawn 13% larger because its small letters are tiny,
+ * and moved down a little so labels sit in the middle of buttons.
+ */
+const josefin = localFont({
+  src: "./fonts/JosefinSans.woff2",
+  weight: "100 700",
+  display: "swap",
+  declarations: [
+    { prop: "size-adjust", value: "113%" },
+    { prop: "ascent-override", value: "87%" },
+    { prop: "descent-override", value: "21%" },
+    { prop: "line-gap-override", value: "0%" },
+  ],
+});
 
 export const metadata: Metadata = {
   title: "Dipika | Digital Marketer and Web Designer",
@@ -19,7 +33,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className={figtree.className}>{children}</body>
+      <body className={josefin.className}>{children}</body>
     </html>
   );
 }

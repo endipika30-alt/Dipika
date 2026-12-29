@@ -23,10 +23,10 @@
 .missionText {
   max-width: 17em;
   margin: 0;
-  font-size: clamp(2.125rem, 5.4vw, 5.5rem);
+  font-size: clamp(2.125rem, 5vw, 5rem);
   font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.08;
+  letter-spacing: -0.015em;
+  line-height: 1.14;
 }
 
 @media (min-width: 800px) {

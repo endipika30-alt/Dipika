@@ -3,10 +3,10 @@
 
 .title {
   margin: 0;
-  font-size: clamp(2.75rem, 7.4vw, 7.5rem);
+  font-size: clamp(2.5rem, 6.3vw, 6.5rem);
   font-weight: 700;
-  letter-spacing: -0.035em;
-  line-height: 1;
+  letter-spacing: -0.015em;
+  line-height: 1.08;
   text-wrap: balance;
 }
 

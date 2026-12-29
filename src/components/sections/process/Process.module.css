@@ -13,8 +13,8 @@
   margin: 0;
   font-size: clamp(1.375rem, 1.8vw, 1.875rem);
   font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.15;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
 }
 
 .steps p { max-width: 24em; margin: 10px 0 0; }

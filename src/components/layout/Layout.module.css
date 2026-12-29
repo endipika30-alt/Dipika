@@ -25,7 +25,7 @@
   color: inherit;
   font-size: 1.5rem;
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.015em;
   text-decoration: none;
 }
 
@@ -96,4 +96,4 @@
 }
 
 .footInner p { margin: 14px 0 0; }
-.footInner .sign { margin: 0; color: var(--color-sand); font-size: clamp(1.375rem, 2.4vw, 2.25rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+.footInner .sign { margin: 0; color: var(--color-sand); font-size: clamp(1.375rem, 2.4vw, 2.25rem); font-weight: 700; letter-spacing: -0.015em; line-height: 1.2; }
