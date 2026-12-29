@@ -1,8 +1,6 @@
 "use client";
 
 import type { ReactNode } from "react";
-import Image from "next/image";
-import { site } from "@/lib/site";
 import { useSectionMotion } from "../shared/useSectionMotion";
 import base from "../shared/Section.module.css";
 import s from "./Process.module.css";
@@ -63,22 +61,15 @@ export function Process() {
       <div className={base.wrap}>
         <p className={base.label}>My Work Process</p>
         <h2 id="process-title" className={base.title}>Turning Your Ideas Into Digital Success</h2>
-        {site.teamPhoto && (
-          <div className={s.photo}>
-            <Image src={site.teamPhoto} alt="A marketing team working together at a table" fill sizes="(min-width: 1680px) 1510px, 90vw" />
-          </div>
-        )}
-        <ol className={`${s.steps} ${site.teamPhoto ? s.textOnly : ""}`}>
+        <ol className={s.steps}>
           {steps.map(({ title, text, plant }, i) => (
             <li key={title}>
-              {!site.teamPhoto && (
-                <svg className={s.plant} viewBox="0 0 240 310" aria-hidden="true" data-grow>
-                  {plant}
-                  <path d="M72 228h96l-13 78H85z" fill={W} />
-                  <path d="M140 228h28l-13 78h-22z" fill="var(--color-soft)" />
-                  <rect x="62" y="214" width="116" height="22" rx="6" fill={D} />
-                </svg>
-              )}
+              <svg className={s.plant} viewBox="0 0 240 310" aria-hidden="true" data-grow>
+                {plant}
+                <path d="M72 228h96l-13 78H85z" fill={W} />
+                <path d="M140 228h28l-13 78h-22z" fill="var(--color-soft)" />
+                <rect x="62" y="214" width="116" height="22" rx="6" fill={D} />
+              </svg>
               <div className={s.copy}>
                 <h3><span>{i + 1}. </span>{title}</h3>
                 <p>{text}</p>

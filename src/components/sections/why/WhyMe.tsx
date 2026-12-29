@@ -2,7 +2,6 @@
 
 import type { ReactNode } from "react";
 import { useSectionMotion } from "../shared/useSectionMotion";
-import { LineGraph } from "../shared/GrowthGraphs";
 import base from "../shared/Section.module.css";
 import s from "./WhyMe.module.css";
 
@@ -105,7 +104,6 @@ export function WhyMe() {
           Your business deserves more than just an online presence. It deserves a strategy that
           delivers value.
         </p>
-        <div className={s.graph}><LineGraph /></div>
         <ul className={s.list} data-stagger>
           {reasons.map(({ title, text, art }) => (
             <li key={title}>

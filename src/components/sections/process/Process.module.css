@@ -19,14 +19,6 @@
 
 .steps p { max-width: 24em; margin: 10px 0 0; }
 
-/* With a photo above, the steps are text only. */
-.photo { position: relative; aspect-ratio: 4 / 3; margin-top: clamp(36px, 3.4vw, 60px); overflow: hidden; border-radius: 28px; background: var(--color-sand); }
-.photo img { object-fit: cover; }
-.steps.textOnly { margin-top: 36px; }
-.textOnly li { grid-template-columns: minmax(0, 1fr); }
-
-@media (min-width: 700px) { .photo { aspect-ratio: 21 / 9; } }
-
 @media (min-width: 900px) {
   .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .steps li { grid-template-columns: minmax(0, 1fr); gap: 28px; align-content: start; }

@@ -1,4 +1,3 @@
-// Not used now: the earlier drawings for the four services, kept in case they come back.
 /** One simple drawing for each service, made for the very light blue background. */
 const W = "var(--color-highlight)";
 const S = "var(--color-soft)";

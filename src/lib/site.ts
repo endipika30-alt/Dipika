@@ -15,6 +15,4 @@ export const site = {
   /** Put your photo in the public folder, then write its name. Example: "/dipika.jpg"
    *  Until then, About shows a drawing of a shop. */
   photo: "",
-  /** The photo in My Work Process, the same way. Until then, that section shows the growing plants. */
-  teamPhoto: "",
 };
