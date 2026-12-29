@@ -12,7 +12,7 @@
 
 .grid { display: grid; gap: 60px; }
 .grid article { display: flex; flex-direction: column; min-width: 0; }
-.grid svg { display: block; width: 124px; height: auto; margin-bottom: 26px; overflow: visible; }
+.plant { --w: 112px; display: block; width: var(--w); height: auto; margin-bottom: 26px; overflow: visible; }
 
 .grid h3 {
   margin: 0;
@@ -38,6 +38,8 @@
 
 @media (min-width: 640px) {
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px 48px; }
+  /* Side by side, the pots stand on one line. */
+  .plant { margin-top: calc(var(--w) * var(--top)); }
 }
 
 @media (min-width: 900px) {
@@ -46,6 +48,6 @@
 
 @media (min-width: 1100px) {
   .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(32px, 3.4vw, 64px); }
-  .grid svg { width: clamp(124px, 10vw, 156px); }
+  .plant { --w: clamp(124px, 10vw, 168px); }
   .grid p { flex: 1; }
 }

@@ -1,6 +1,8 @@
 .inner { display: grid; gap: 44px; }
 .love { margin: 24px 0 0; font-size: 1.125em; font-weight: 400; }
 
+.art { max-width: 290px; margin-top: 36px; }
+
 .card {
   min-width: 0;
   padding: clamp(26px, 3.4vw, 56px);

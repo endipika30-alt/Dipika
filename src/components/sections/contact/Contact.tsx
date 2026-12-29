@@ -1,5 +1,7 @@
 import { site } from "@/lib/site";
 import base from "../shared/Section.module.css";
+import { Moving } from "../shared/Moving";
+import { CoinGraphArt } from "../shared/SectionArt";
 import s from "./Contact.module.css";
 
 /** Details come from src/lib/site.ts. */
@@ -14,6 +16,7 @@ export function Contact() {
             your website, or automate your WhatsApp communication?
           </p>
           <p className={s.love}>I&rsquo;d love to hear from you!</p>
+          <div className={s.art}><Moving><CoinGraphArt /></Moving></div>
         </div>
         <div className={s.card}>
           <p className={s.name}>{site.name}</p>

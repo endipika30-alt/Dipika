@@ -1,7 +1,6 @@
 .cta { background: var(--color-highlight); color: var(--color-paper); }
 .cta a { background: var(--color-paper); color: var(--color-highlight); }
 @media (hover: hover) { .cta a:hover { background: var(--color-deep); color: var(--color-paper); } }
-.inner { display: grid; gap: 32px; }
 
 .title {
   margin: 0;
@@ -12,8 +11,4 @@
   text-wrap: balance;
 }
 
-.inner p { max-width: 30em; margin: 0 0 28px; font-size: clamp(0.9375rem, 1.11vw, 1.0625rem); line-height: 1.5; }
-
-@media (min-width: 1000px) {
-  .inner { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: clamp(40px, 5vw, 96px); align-items: end; }
-}
+.text { max-width: 30em; margin: 20px 0 28px; font-size: clamp(0.9375rem, 1.11vw, 1.0625rem); line-height: 1.5; }

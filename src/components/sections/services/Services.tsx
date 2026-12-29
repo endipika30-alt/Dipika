@@ -2,31 +2,31 @@
 
 import { useSectionMotion } from "../shared/useSectionMotion";
 import base from "../shared/Section.module.css";
-import { BrowserArt, ChatArt, MegaphoneArt, PenArt } from "./ServiceArt";
+import { FlowerArt, PlantArt, SeedArt, SproutArt } from "./Plants";
 import s from "./Services.module.css";
 
 const services = [
   {
     title: "Digital Marketing",
-    Art: MegaphoneArt,
+    Art: SeedArt,
     text: "Grow your brand visibility, reach your ideal audience, generate quality leads, and increase conversions with strategic digital marketing.",
     tags: ["SEO", "Social Media Marketing", "Google Ads", "Facebook & Instagram Ads"],
   },
   {
     title: "Website Development",
-    Art: BrowserArt,
+    Art: SproutArt,
     text: "Get a professional, responsive, and user-friendly website designed to represent your business and convert visitors into customers.",
     tags: ["Business Websites", "E-commerce", "WordPress", "Custom Websites"],
   },
   {
     title: "Website Designing",
-    Art: PenArt,
+    Art: PlantArt,
     text: "Beautiful designs meet functionality. Create a stunning online identity with attractive layouts and seamless user experiences.",
     tags: ["UI/UX Design", "Landing Pages", "Responsive Design", "Website Redesign"],
   },
   {
     title: "WhatsApp API Solutions",
-    Art: ChatArt,
+    Art: FlowerArt,
     text: "Automate customer communication, streamline business conversations, and improve customer engagement using WhatsApp Business API solutions.",
     tags: ["WhatsApp Automation", "Chatbots", "Bulk Messaging", "Automated Notifications"],
   },

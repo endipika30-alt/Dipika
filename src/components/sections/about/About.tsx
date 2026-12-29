@@ -4,6 +4,8 @@ import Image from "next/image";
 import { site } from "@/lib/site";
 import { useSectionMotion } from "../shared/useSectionMotion";
 import base from "../shared/Section.module.css";
+import { AreaGraphArt } from "../shared/SectionArt";
+import art from "../shared/SectionArt.module.css";
 import s from "./About.module.css";
 
 const mission = "To make digital growth simple, effective, and accessible for every business.";
@@ -66,13 +68,16 @@ export function About() {
         </div>
       </div>
       <div className={s.mission}>
-        <div className={base.wrap}>
-          <h3 className={s.missionLabel}>My Mission</h3>
-          <p className={s.missionText} data-words>
-            {mission.split(" ").map((word, i) => (
-              <span key={i}>{word} </span>
-            ))}
-          </p>
+        <div className={`${base.wrap} ${art.row}`}>
+          <div>
+            <h3 className={s.missionLabel}>My Mission</h3>
+            <p className={s.missionText} data-words>
+              {mission.split(" ").map((word, i) => (
+                <span key={i}>{word} </span>
+              ))}
+            </p>
+          </div>
+          <AreaGraphArt />
         </div>
       </div>
     </section>
