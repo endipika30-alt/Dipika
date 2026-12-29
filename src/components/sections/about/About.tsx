@@ -4,8 +4,6 @@ import Image from "next/image";
 import { site } from "@/lib/site";
 import { useSectionMotion } from "../shared/useSectionMotion";
 import base from "../shared/Section.module.css";
-import { AreaGraphArt } from "../shared/SectionArt";
-import art from "../shared/SectionArt.module.css";
 import s from "./About.module.css";
 
 const mission = "To make digital growth simple, effective, and accessible for every business.";
@@ -68,7 +66,7 @@ export function About() {
         </div>
       </div>
       <div className={s.mission}>
-        <div className={`${base.wrap} ${art.row}`}>
+        <div className={`${base.wrap} ${s.missionInner}`}>
           <div>
             <h3 className={s.missionLabel}>My Mission</h3>
             <p className={s.missionText} data-words>
@@ -77,7 +75,16 @@ export function About() {
               ))}
             </p>
           </div>
-          <AreaGraphArt />
+          <div className={s.missionMore}>
+            <p>
+              I believe digital marketing should be easy to understand, not only something for big
+              brands. So I explain every step in simple words and plan around your goals.
+            </p>
+            <p>
+              From your website to your social media and WhatsApp, I want to help people find your
+              business, trust it, and stay connected with it.
+            </p>
+          </div>
         </div>
       </div>
     </section>

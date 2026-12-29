@@ -3,10 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PostPhoto } from "@/components/blog/PostPhoto";
 import s from "@/components/blog/Blog.module.css";
-import { Moving } from "@/components/sections/shared/Moving";
 import base from "@/components/sections/shared/Section.module.css";
-import { LaptopGraphArt } from "@/components/sections/shared/SectionArt";
-import art from "@/components/sections/shared/SectionArt.module.css";
 import { postDate, publishedPosts } from "@/lib/blog/posts";
 import { shareImage } from "@/lib/seo";
 import { site } from "@/lib/site";
@@ -38,15 +35,12 @@ export default async function BlogPage({ searchParams }: Props) {
 
   return (
     <>
-      <div className={`${base.wrap} ${s.head} ${art.row}`}>
-        <div>
-          <h1 className={base.title}>Daily Blog</h1>
-          <p className={base.lead}>
-            Simple tips on digital marketing, websites and WhatsApp for small businesses, plus notes from my daily work.
-            {posts.length === 0 && " The first post is coming soon."}
-          </p>
-        </div>
-        <Moving><LaptopGraphArt /></Moving>
+      <div className={`${base.wrap} ${s.head}`}>
+        <h1 className={base.title}>Daily Blog</h1>
+        <p className={base.lead}>
+          Simple tips on digital marketing, websites and WhatsApp for small businesses, plus notes from my daily work.
+          {posts.length === 0 && " The first post is coming soon."}
+        </p>
       </div>
       {shown.length > 0 && (
         <div className={`${base.wrap} ${s.list}`}>

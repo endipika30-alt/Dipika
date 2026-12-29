@@ -3,19 +3,17 @@
 import type { ReactNode } from "react";
 import { useSectionMotion } from "../shared/useSectionMotion";
 import base from "../shared/Section.module.css";
-import { LineGraphArt } from "../shared/SectionArt";
-import art from "../shared/SectionArt.module.css";
 import s from "./WhyMe.module.css";
 
 const D = "var(--color-deep)";
 const S = "var(--color-sand)";
 const P = "var(--color-paper)";
 
-const reasons: { title: string; text: string; icon: ReactNode }[] = [
+const reasons: { title: string; text: string; art: ReactNode }[] = [
   {
     title: "Customized Strategies",
     text: "Solutions designed according to your business goals.",
-    icon: (
+    art: (
       <>
         <circle cx="56" cy="64" r="44" fill={S} />
         <circle cx="56" cy="64" r="28" fill={P} />
@@ -28,7 +26,7 @@ const reasons: { title: string; text: string; icon: ReactNode }[] = [
   {
     title: "Creative Approach",
     text: "Unique ideas to make your brand stand out.",
-    icon: (
+    art: (
       <>
         <path d="M60 6a40 40 0 0 0-24 72c5 4 6 8 6 14h36c0-6 1-10 6-14A40 40 0 0 0 60 6z" fill={S} />
         <path d="M48 90V62l-10-12M72 90V62l10-12M48 62h24" fill="none" stroke={D} strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
@@ -40,7 +38,7 @@ const reasons: { title: string; text: string; icon: ReactNode }[] = [
   {
     title: "Result-Oriented Mindset",
     text: "Focus on leads, engagement, and business growth.",
-    icon: (
+    art: (
       <>
         <rect x="8" y="76" width="24" height="36" rx="5" fill={S} />
         <rect x="42" y="56" width="24" height="56" rx="5" fill={S} />
@@ -53,7 +51,7 @@ const reasons: { title: string; text: string; icon: ReactNode }[] = [
   {
     title: "Complete Digital Solutions",
     text: "Marketing, websites, and automation under one roof.",
-    icon: (
+    art: (
       <>
         <rect x="18" y="52" width="84" height="60" fill={S} />
         <rect x="58" y="72" width="28" height="40" fill={D} />
@@ -68,7 +66,7 @@ const reasons: { title: string; text: string; icon: ReactNode }[] = [
   {
     title: "Transparent Communication",
     text: "Clear processes and professional support.",
-    icon: (
+    art: (
       <>
         <path d="M16 10h62a12 12 0 0 1 12 12v28a12 12 0 0 1-12 12H40L22 78V62h-6A12 12 0 0 1 4 50V22a12 12 0 0 1 12-12z" fill={S} />
         <path d="M20 28h52M20 44h34" stroke={D} strokeWidth="6" strokeLinecap="round" />
@@ -80,7 +78,7 @@ const reasons: { title: string; text: string; icon: ReactNode }[] = [
   {
     title: "Dedicated Support",
     text: "Focused attention on your business requirements.",
-    icon: (
+    art: (
       <>
         <circle cx="60" cy="62" r="34" fill={S} />
         <path d="M18 66v-8a42 42 0 0 1 84 0v8" fill="none" stroke={D} strokeWidth="7" />
@@ -100,21 +98,16 @@ export function WhyMe() {
   return (
     <section ref={root} id="why" aria-labelledby="why-title">
       <div className={base.wrap}>
-        <div className={art.row}>
-          <div>
-            <p className={base.label}>Why Choose Me?</p>
-            <h2 id="why-title" className={base.title}>Why Work With Dipika?</h2>
-            <p className={base.lead}>
-              Your business deserves more than just an online presence. It deserves a strategy that
-              delivers value.
-            </p>
-          </div>
-          <LineGraphArt />
-        </div>
+        <p className={base.label}>Why Choose Me?</p>
+        <h2 id="why-title" className={base.title}>Why Work With Dipika?</h2>
+        <p className={base.lead}>
+          Your business deserves more than just an online presence. It deserves a strategy that
+          delivers value.
+        </p>
         <ul className={s.list} data-stagger>
-          {reasons.map(({ title, text, icon }) => (
+          {reasons.map(({ title, text, art }) => (
             <li key={title}>
-              <svg viewBox="0 0 120 120" aria-hidden="true">{icon}</svg>
+              <svg viewBox="0 0 120 120" aria-hidden="true">{art}</svg>
               <div>
                 <h3>{title}</h3>
                 <p>{text}</p>

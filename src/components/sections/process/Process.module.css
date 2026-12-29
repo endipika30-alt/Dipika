@@ -5,8 +5,8 @@
 .steps li { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 20px; align-items: end; }
 .steps li + li { margin-top: 28px; }
 
-/* The line the graphs stand on. */
-.graph { display: block; width: 100%; height: auto; overflow: visible; border-bottom: 6px solid var(--color-deep); }
+/* The shelf the pots stand on. */
+.plant { display: block; width: 100%; height: auto; overflow: visible; border-bottom: 6px solid var(--color-deep); }
 .copy { align-self: center; }
 
 .steps h3 {
@@ -23,6 +23,6 @@
   .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .steps li { grid-template-columns: minmax(0, 1fr); gap: 28px; align-content: start; }
   .steps li + li { margin-top: 0; }
-  .graph { height: clamp(260px, 25vw, 420px); }
+  .plant { height: clamp(260px, 25vw, 420px); }
   .copy { align-self: start; padding-right: clamp(20px, 2.4vw, 44px); }
 }

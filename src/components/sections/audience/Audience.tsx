@@ -2,8 +2,6 @@
 
 import { useSectionMotion } from "../shared/useSectionMotion";
 import base from "../shared/Section.module.css";
-import { ShopGraphArt } from "../shared/SectionArt";
-import art from "../shared/SectionArt.module.css";
 import s from "./Audience.module.css";
 
 const audience = [
@@ -22,16 +20,11 @@ export function Audience() {
   return (
     <section ref={root} id="who" className={s.audience} aria-labelledby="who-title">
       <div className={base.wrap}>
-        <div className={art.row}>
-          <div>
-            <p className={base.label}>Who Can Work With Me?</p>
-            <h2 id="who-title" className={base.title}>Digital Solutions for Every Business</h2>
-            <p className={base.lead}>
-              I help different types of businesses establish and strengthen their digital presence.
-            </p>
-          </div>
-          <ShopGraphArt />
-        </div>
+        <p className={base.label}>Who Can Work With Me?</p>
+        <h2 id="who-title" className={base.title}>Digital Solutions for Every Business</h2>
+        <p className={base.lead}>
+          I help different types of businesses establish and strengthen their digital presence.
+        </p>
         {/* Shop signs hanging from a rail */}
         <ul className={s.signs}>
           {audience.map((name) => (
