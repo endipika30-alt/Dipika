@@ -17,8 +17,8 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
   const page = Number((await searchParams).page ?? 1);
   const later = Number.isInteger(page) && page > 1;
   const url = later ? `/blog?page=${page}` : "/blog";
-  const title = later ? `Digital Marketing Blog, page ${page} | Dipika, Delhi` : "Digital Marketing Blog for Small Businesses | Dipika, Delhi";
-  const description = "Simple tips on digital marketing, websites and WhatsApp for small businesses in Delhi, plus notes from Dipika's daily work.";
+  const title = later ? `Daily Blog: News, Trends and Answers, page ${page} | Dipika` : "Daily Blog: News, Trends and Simple Answers | Dipika";
+  const description = "Clear, simple posts on trending topics, news, social media and everyday questions, written by Dipika in Delhi.";
   return {
     title,
     description,
@@ -39,7 +39,7 @@ export default async function BlogPage({ searchParams }: Props) {
       <div className={`${base.wrap} ${s.head}`}>
         <h1 className={base.title}>Daily Blog</h1>
         <p className={base.lead}>
-          Simple tips on digital marketing, websites and WhatsApp for small businesses, plus notes from my daily work.
+          Trending topics, news and everyday questions, explained in simple words.
           {posts.length === 0 && " The first post is coming soon."}
         </p>
       </div>
@@ -77,13 +77,16 @@ export default async function BlogPage({ searchParams }: Props) {
       {page === 1 && (
         <More title="What you will find on this blog">
           <p>
-            This blog is for business owners who want to understand digital marketing without difficult words. I write about SEO, Google Ads, social media, website designing, and WhatsApp for business, one small topic at a time.
+            This blog is for anyone who searches for something and wants a clear answer. I write about topics people are talking about now: news, social media updates, festivals and events, technology, online business, and useful everyday information.
           </p>
           <p>
-            Some posts answer common questions. Why is my website not showing on Google? What should I post on Instagram this week? Does a small shop need a website? Other posts are notes from my daily work as a <Link href="/about">digital marketer in Delhi</Link>, including what I tried and what I learned from it.
+            Each post takes one question and answers it in simple words. What has changed on Instagram? What is the new WhatsApp rule? When are the long weekends this year? When a post is about news, I share where the information comes from, so you can check it yourself.
           </p>
           <p>
-            You can use these tips for your own business, even if you do the marketing yourself. If you would like help with something you read here, see my <Link href="/services">SEO, website, and WhatsApp services</Link> or <Link href="/contact">contact me</Link>. Your question may also become the topic of a new post.
+            I&rsquo;m Dipika, a <Link href="/about">digital marketer in Delhi</Link>, so you will also find posts about growing a business online. If you need help with your own business, start with my <Link href="/">digital marketing website</Link>, or go straight to my <Link href="/services">SEO, website, and WhatsApp services</Link>. You can also read <Link href="/why-me">why businesses work with me</Link> and <Link href="/process">how I work, step by step</Link>.
+          </p>
+          <p>
+            Is there a topic you want me to write about? <Link href="/contact">Send me your question</Link>, and it may become the next post.
           </p>
         </More>
       )}

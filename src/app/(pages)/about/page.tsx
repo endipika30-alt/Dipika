@@ -22,7 +22,7 @@ export default function Page() {
           My <Link href="/services">website and digital marketing services</Link> go together, because the two depend on each other. An ad brings a visitor to your website, and the website has to explain your offer clearly. My <Link href="/process">four-step work process</Link> plans both together, so your message stays the same everywhere.
         </p>
         <p>
-          I am based in Shalimar Bagh, Delhi, and I work with businesses directly. You talk to me about the idea, the design, and the changes. I also share marketing tips and notes from my daily work on my <Link href="/blog">digital marketing blog</Link>, so you can see how I think before we speak.
+          I am based in Shalimar Bagh, Delhi, and I work with businesses directly. You talk to me about the idea, the design, and the changes. I also write about trending topics, news, and marketing on my <Link href="/blog">daily blog</Link>, so you can see how I think before we speak.
         </p>
       </More>
       <NextPage href="/services">My Services</NextPage>

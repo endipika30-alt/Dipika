@@ -22,7 +22,7 @@ export default function Page() {
           Next comes the plan. It lists what to do first, which pages or ads are needed, and what I need from you, such as your logo, photos, and contact details. Then I start the work, whether it is one of my <Link href="/services">website designing services</Link>, SEO, social media marketing, or a WhatsApp API setup, and I show it to you so that you can share your feedback.
         </p>
         <p>
-          Digital marketing doesn&rsquo;t end on the day a website goes live. I look at which pages people visit, which ads bring enquiries, and what customers ask on WhatsApp. These answers help us decide what to improve next. You can find simple tips on my <Link href="/blog">digital marketing blog</Link>, and to begin with step one, <Link href="/contact">send me your project details</Link>.
+          Digital marketing doesn&rsquo;t end on the day a website goes live. I look at which pages people visit, which ads bring enquiries, and what customers ask on WhatsApp. These answers help us decide what to improve next. You can find simple tips on my <Link href="/blog">daily blog</Link>, and to begin with step one, <Link href="/contact">send me your project details</Link>.
         </p>
       </More>
       <NextPage href="/contact">Let’s Connect</NextPage>
