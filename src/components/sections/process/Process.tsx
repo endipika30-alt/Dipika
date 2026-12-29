@@ -53,6 +53,17 @@ const steps: { title: string; text: string; plant: ReactNode }[] = [
   },
 ];
 
+export function Plant({ step, className }: { step: number; className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 240 310" aria-hidden="true" data-grow>
+      {steps[step].plant}
+      <path d="M72 228h96l-13 78H85z" fill={W} />
+      <path d="M140 228h28l-13 78h-22z" fill="var(--color-soft)" />
+      <rect x="62" y="214" width="116" height="22" rx="6" fill={D} />
+    </svg>
+  );
+}
+
 export function Process() {
   const root = useSectionMotion<HTMLElement>();
 
@@ -60,18 +71,13 @@ export function Process() {
     <section ref={root} id="process" className={s.process} aria-labelledby="process-title">
       <div className={base.wrap}>
         <p className={base.label}>My Work Process</p>
-        <h2 id="process-title" className={base.title}>Turning Your Ideas Into Digital Success</h2>
+        <h1 id="process-title" className={base.title}>Turning Your Ideas Into Digital Success</h1>
         <ol className={s.steps}>
-          {steps.map(({ title, text, plant }, i) => (
+          {steps.map(({ title, text }, i) => (
             <li key={title}>
-              <svg className={s.plant} viewBox="0 0 240 310" aria-hidden="true" data-grow>
-                {plant}
-                <path d="M72 228h96l-13 78H85z" fill={W} />
-                <path d="M140 228h28l-13 78h-22z" fill="var(--color-soft)" />
-                <rect x="62" y="214" width="116" height="22" rx="6" fill={D} />
-              </svg>
+              <Plant step={i} className={s.plant} />
               <div className={s.copy}>
-                <h3><span>{i + 1}. </span>{title}</h3>
+                <h2><span>{i + 1}. </span>{title}</h2>
                 <p>{text}</p>
               </div>
             </li>

@@ -1,14 +1,16 @@
 "use client";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { site } from "@/lib/site";
 import s from "./Layout.module.css";
 
 const links = [
-  ["About", "/#about"],
-  ["Services", "/#services"],
-  ["Why me", "/#why"],
-  ["Process", "/#process"],
+  ["About", "/about"],
+  ["Services", "/services"],
+  ["Why me", "/why-me"],
+  ["Process", "/process"],
   ["Blog", "/blog"],
 ];
 
@@ -25,16 +27,18 @@ export function Mark() {
 }
 
 export function Header() {
+  const path = usePathname();
+  const current = (href: string) => (path === href || path.startsWith(`${href}/`) ? "page" : undefined);
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
 
   return (
     <header className={s.header} onKeyDown={(e) => e.key === "Escape" && close()}>
       <div className={s.bar}>
-        <a className={s.brand} href="/#top" onClick={close}>
+        <Link className={s.brand} href="/" onClick={close}>
           <Mark />
           {site.name}
-        </a>
+        </Link>
         <button
           type="button"
           className={s.toggle}
@@ -46,9 +50,9 @@ export function Header() {
         </button>
         <nav id="site-menu" className={`${s.nav} ${open ? s.open : ""}`} aria-label="Main">
           {links.map(([label, href]) => (
-            <a key={href} href={href} onClick={close}>{label}</a>
+            <Link key={href} href={href} aria-current={current(href)} onClick={close}>{label}</Link>
           ))}
-          <a className={s.cta} href="/#contact" onClick={close}>Let&rsquo;s Connect</a>
+          <Link className={s.cta} href="/contact" aria-current={current("/contact")} onClick={close}>Let&rsquo;s Connect</Link>
         </nav>
       </div>
     </header>

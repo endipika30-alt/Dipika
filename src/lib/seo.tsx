@@ -1,11 +1,22 @@
+import type { Metadata } from "next";
 import { site } from "./site";
 
 /** The picture shown when a link to the site is shared. */
 export const shareImage = { url: "/share.png", width: 1200, height: 630, alt: "Dipika, Digital Marketing & Web Solutions" };
 
+/** Title, description and share details for one page. */
+export function pageMeta(path: string, title: string, description: string): Metadata {
+  return {
+    title,
+    description,
+    alternates: { canonical: path },
+    openGraph: { type: "website", locale: "en_IN", siteName: site.name, title, description, url: path, images: [shareImage] },
+  };
+}
+
 const person = { "@type": "Person", "@id": `${site.url}/#dipika`, name: site.name, jobTitle: "Digital Marketer", url: site.url };
 
-/** Business details for Google. Only facts that are also on the page. */
+/** Business details for Google. Only facts that are also on the site. */
 export const businessData = {
   "@context": "https://schema.org",
   "@graph": [

@@ -9,7 +9,7 @@
 .list li { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 20px; align-items: center; }
 .list svg { display: block; width: 100%; height: auto; overflow: visible; }
 
-.list h3 {
+.list h2 {
   margin: 0;
   font-size: clamp(1.0625rem, 1.29vw, 1.25rem);
   font-weight: 400;

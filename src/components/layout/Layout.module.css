@@ -36,6 +36,9 @@
 .nav a { color: inherit; font-size: 0.9375rem; font-weight: 400; text-decoration: none; }
 .nav a:not(.cta) { padding-block: 10px; box-shadow: inset 0 0 0 transparent; }
 
+/* The page you are on */
+.nav a[aria-current]:not(.cta) { color: var(--color-highlight); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+
 .nav .cta {
   padding: 10px 20px;
   border-radius: 12px;
@@ -80,7 +83,10 @@
   }
   .nav.open { display: flex; }
   .nav a:not(.cta) { padding-block: 12px; font-size: 1.125rem; }
-  .nav .cta { margin-top: 14px; padding-block: 14px; text-align: center; }
+  /* The page you are on */
+.nav a[aria-current]:not(.cta) { color: var(--color-highlight); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+
+.nav .cta { margin-top: 14px; padding-block: 14px; text-align: center; }
 }
 
 .footer { background: var(--color-deep); color: var(--color-paper); }

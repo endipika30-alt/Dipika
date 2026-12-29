@@ -9,7 +9,7 @@
 .plant { display: block; width: 100%; height: auto; overflow: visible; border-bottom: 6px solid var(--color-deep); }
 .copy { align-self: center; }
 
-.steps h3 {
+.steps h2 {
   margin: 0;
   font-size: clamp(1.0625rem, 1.29vw, 1.25rem);
   font-weight: 400;

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { site } from "@/lib/site";
 import { Mark } from "./Header";
 import s from "./Layout.module.css";
@@ -7,7 +8,7 @@ export function Footer() {
     <footer className={s.footer}>
       <div className={s.footInner}>
         <div>
-          <a className={s.brand} href="/#top"><Mark />{site.name}</a>
+          <Link className={s.brand} href="/"><Mark />{site.name}</Link>
           <p>Your Growth Partner in the Digital World.</p>
         </div>
         <p className={s.sign}>Connect. Collaborate. Grow.</p>

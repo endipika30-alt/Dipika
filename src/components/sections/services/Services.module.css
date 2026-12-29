@@ -14,7 +14,7 @@
 .grid article { display: flex; flex-direction: column; min-width: 0; }
 .grid svg { display: block; width: 124px; height: auto; margin-bottom: 26px; overflow: visible; }
 
-.grid h3 {
+.grid h2 {
   margin: 0;
   color: var(--color-highlight);
   font-size: clamp(1.125rem, 1.33vw, 1.375rem);

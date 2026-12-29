@@ -1,3 +1,4 @@
+import Link from "next/link";
 import base from "../shared/Section.module.css";
 import s from "./CallToAction.module.css";
 
@@ -11,7 +12,7 @@ export function CallToAction() {
             Let&rsquo;s turn your business ideas into a powerful digital presence. Get in touch
             today and let&rsquo;s create something amazing together!
           </p>
-          <a className={base.button} href="#contact">Let&rsquo;s Connect</a>
+          <Link className={base.button} href="/contact">Let&rsquo;s Connect</Link>
         </div>
       </div>
     </section>

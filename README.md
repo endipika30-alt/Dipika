@@ -14,6 +14,7 @@ Keep every setting as it is and press Deploy.
 ## Change things
 - Email, phone, address, photo: `src/lib/site.ts`
 - Colours: `src/app/globals.css` (the banner drawing has its own list at the top of `src/components/sections/hero/HeroScene.tsx`)
+- Pages: Home is `src/app/page.tsx`; About, Services, Why me, Process and Contact are in `src/app/(pages)`
 - Text: each section has its own folder in `src/components/sections`
 
 ## Blog

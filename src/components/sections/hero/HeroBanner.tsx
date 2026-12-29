@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useMotion } from "../shared/useMotion";
 import { HeroScene } from "./HeroScene";
 import s from "./HeroBanner.module.css";
@@ -44,8 +45,8 @@ export function HeroBanner() {
             complete digital solutions to take your business to the next level.
           </p>
           <div className={s.actions}>
-            <a className={s.primary} href="#contact">Get Started</a>
-            <a className={s.secondary} href="#services">Explore My Services</a>
+            <Link className={s.primary} href="/contact">Get Started</Link>
+            <Link className={s.secondary} href="/services">Explore My Services</Link>
           </div>
           <p className={s.partner}>Your Growth Partner in the Digital World.</p>
         </div>

@@ -11,9 +11,12 @@
   --color-paper: #ffffff;
 }
 
-html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+html { scroll-padding-top: 76px; }
 
 body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
   margin: 0;
   background: var(--color-paper);
   color: var(--color-deep);
@@ -24,8 +27,7 @@ body {
   overflow-x: clip;
 }
 
-:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-radius: 4px; }
+/* On a short page the footer still sits at the bottom. */
+main { flex: 1 0 auto; }
 
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-}
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-radius: 4px; }

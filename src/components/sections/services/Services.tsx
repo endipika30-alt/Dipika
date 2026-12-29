@@ -40,9 +40,9 @@ export function Services() {
       <div className={`${base.wrap} ${s.head}`}>
         <div>
           <p className={base.label}>OUR SERVICES</p>
-          <h2 id="services-title" className={base.title}>
+          <h1 id="services-title" className={base.title}>
             Complete Digital Solutions for Your Business
-          </h2>
+          </h1>
         </div>
         <p className={s.lead}>
           From building your website to promoting your brand online, I offer everything you need to
@@ -55,7 +55,7 @@ export function Services() {
             {services.map(({ title, text, tags, Art }) => (
               <article key={title}>
                 <Art />
-                <h3>{title}</h3>
+                <h2>{title}</h2>
                 <p>{text}</p>
                 <ul>
                   {tags.map((tag) => (

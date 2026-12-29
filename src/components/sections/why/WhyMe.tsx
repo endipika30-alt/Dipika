@@ -92,6 +92,8 @@ const reasons: { title: string; text: string; art: ReactNode }[] = [
   },
 ];
 
+export const TargetArt = () => <svg viewBox="0 0 120 120" aria-hidden="true">{reasons[0].art}</svg>;
+
 export function WhyMe() {
   const root = useSectionMotion<HTMLElement>();
 
@@ -99,7 +101,7 @@ export function WhyMe() {
     <section ref={root} id="why" aria-labelledby="why-title">
       <div className={base.wrap}>
         <p className={base.label}>Why Choose Me?</p>
-        <h2 id="why-title" className={base.title}>Why Work With Dipika?</h2>
+        <h1 id="why-title" className={base.title}>Why Work With Dipika?</h1>
         <p className={base.lead}>
           Your business deserves more than just an online presence. It deserves a strategy that
           delivers value.
@@ -109,7 +111,7 @@ export function WhyMe() {
             <li key={title}>
               <svg viewBox="0 0 120 120" aria-hidden="true">{art}</svg>
               <div>
-                <h3>{title}</h3>
+                <h2>{title}</h2>
                 <p>{text}</p>
               </div>
             </li>
