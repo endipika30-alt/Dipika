@@ -2,9 +2,9 @@ import s from "./HeroBanner.module.css";
 
 const TEXT = "#1a2440";
 const INK = "#1a2440";
-const SKY = "#cfdcff";
-const SKY_DARK = "#a3b9f7";
-const SKY_DEEP = "#2450e0";
+const SKY = "#cae0ff";
+const SKY_DARK = "#99c2ff";
+const SKY_DEEP = "#0866ff";
 const GREY = "#b3bfd9";
 const PAPER = "#ffffff";
 const GREY_DARK = "#5a6c9c";
@@ -27,8 +27,8 @@ export function HeroScene() {
     >
       <defs>
         <linearGradient id="hero-sun" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#eef3ff" />
-          <stop offset="1" stopColor="#cfdcff" />
+          <stop offset="0" stopColor="#ebf3ff" />
+          <stop offset="1" stopColor="#cae0ff" />
         </linearGradient>
         <clipPath id="hero-screen">
           <rect x="176" y="46" width="288" height="700" rx="34" />
@@ -49,7 +49,7 @@ export function HeroScene() {
           <rect x="176" y="46" width="288" height="150" fill={SKY} />
           <rect x="176" y="232" width="288" height="36" fill="#e9edf6" />
           {/* Shelves */}
-          <g fill="#eef3ff">
+          <g fill="#ebf3ff">
             <rect x="176" y="384" width="288" height="96" />
             <rect x="176" y="496" width="288" height="96" />
           </g>

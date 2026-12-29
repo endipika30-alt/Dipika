@@ -3,10 +3,10 @@
 /* Change the site colours here. Every section reads them. */
 @theme {
   --color-deep: #1a2440;      /* navy: text, footer */
-  --color-highlight: #2450e0; /* blue: buttons, banner headline, service names */
-  --color-soft: #a9c0ff;      /* light blue: second colour in drawings */
-  --color-sand: #cfdcff;      /* pale blue: signs, lines, drawings */
-  --color-pale: #eef3ff;      /* very light blue: section backgrounds */
+  --color-highlight: #0866ff; /* blue: buttons, banner headline, service names */
+  --color-soft: #a0c6ff;      /* light blue: second colour in drawings */
+  --color-sand: #cae0ff;      /* pale blue: signs, lines, drawings */
+  --color-pale: #ebf3ff;      /* very light blue: section backgrounds */
   --color-mid: #5b6c98;       /* grey blue: small details */
   --color-paper: #ffffff;
 }
