@@ -13,7 +13,7 @@ Keep every setting as it is and press Deploy.
 
 ## Change things
 - Email, phone, address, photo: `src/lib/site.ts`
-- Colours: `src/app/globals.css` (the two drawings in the banner and services picture have their own colours)
+- Colours: `src/app/globals.css` (the banner drawing has its own colours)
 - Text: each section has its own folder in `src/components/sections`
 
 ## Blog
