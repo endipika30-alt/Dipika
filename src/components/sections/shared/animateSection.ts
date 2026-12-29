@@ -8,7 +8,7 @@ gsap.registerPlugin(ScrollTrigger);
  * data-words   its spans darken one by one while scrolling
  * data-stagger its children rise in, one after another
  * data-grow    its [data-part] pieces grow up from their base
- * data-draw    an SVG path (pathLength="1") that draws while scrolling
+ * data-draw    an SVG path (pathLength="1") that draws itself; its number is its turn when several join up
  * A block that is already on screen when this loads stays still, so nothing blinks.
  * Nothing moves, and everything is visible, when a visitor prefers reduced motion.
  */
@@ -47,11 +47,18 @@ export function animateSection(el: HTMLElement) {
         scrollTrigger: { trigger: block, start: "top 82%", once: true },
       }),
     );
-    all("[data-draw]").forEach((path) =>
+    later("[data-draw]").forEach((path) =>
       gsap.fromTo(
         path,
         { strokeDasharray: 1, strokeDashoffset: 1 },
-        { strokeDashoffset: 0, ease: "none", scrollTrigger: { trigger: path, start: "top 80%", end: "+=360", scrub: true } },
+        {
+          strokeDashoffset: 0,
+          duration: 0.2,
+          delay: Number(path.dataset.draw) * 0.2,
+          ease: "none",
+          clearProps: "strokeDasharray,strokeDashoffset",
+          scrollTrigger: { trigger: path.closest("svg"), start: "top 82%", once: true },
+        },
       ),
     );
   });
