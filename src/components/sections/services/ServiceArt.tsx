@@ -1,7 +1,7 @@
-/** One simple drawing for each service, made for the dark blue background. */
-const W = "var(--color-paper)";
-const S = "var(--color-sand)";
-const D = "var(--color-deep)";
+/** One simple drawing for each service, made for the very light blue background. */
+const W = "var(--color-highlight)";
+const S = "var(--color-soft)";
+const D = "var(--color-paper)";
 const M = "var(--color-mid)";
 
 const box = { viewBox: "0 0 180 140", "aria-hidden": true } as const;
@@ -51,7 +51,7 @@ export function ChatArt() {
     <svg {...box}>
       <path d="M22 10h84a16 16 0 0 1 16 16v32a16 16 0 0 1-16 16H46L20 94V74a16 16 0 0 1-14-16V26a16 16 0 0 1 16-16z" fill={W} />
       <path d="M30 32h66M30 52h40" stroke={D} strokeWidth="7" strokeLinecap="round" />
-      <path d="M84 56h74a16 16 0 0 1 16 16v28a16 16 0 0 1-14 16v18l-24-18H84a16 16 0 0 1-16-16V72a16 16 0 0 1 16-16z" fill={S} stroke={D} strokeWidth="6" />
+      <path d="M84 56h74a16 16 0 0 1 16 16v28a16 16 0 0 1-14 16v18l-24-18H84a16 16 0 0 1-16-16V72a16 16 0 0 1 16-16z" fill={S} stroke="var(--color-pale)" strokeWidth="6" />
       <path d="M92 87l10 10 18-20M114 95l3 2 18-20" fill="none" stroke={D} strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );

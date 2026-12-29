@@ -1,12 +1,12 @@
 .hero {
   --ground: #ffffff;
-  --headline: #7a1f2e; /* maroon; the earlier dark blue is #274245 */
-  --sapling: #dfd6ae;
-  --ink: #274245;
+  --headline: var(--color-highlight);
+  --band-text: var(--color-deep);
+  --ink: var(--color-deep);
   --paper: #ffffff;
-  --button: #274245;
-  --band: #274245;
-  --button-hover: #dfd6ae;
+  --button: var(--color-highlight);
+  --band: var(--color-pale);
+  --button-hover: var(--color-sand);
   display: flex;
   flex-direction: column;
   min-height: calc(100svh - 68px);
@@ -139,7 +139,7 @@
   padding: 19px max(20px, 5vw);
   list-style: none;
   background: var(--band);
-  color: var(--sapling);
+  color: var(--band-text);
   font-size: clamp(0.9375rem, 1.15vw, 1.0625rem);
   font-weight: 400;
   line-height: 1.25;

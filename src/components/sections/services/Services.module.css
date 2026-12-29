@@ -7,7 +7,7 @@
   line-height: 1.5;
 }
 
-.details { background: var(--color-deep); color: var(--color-paper); }
+.details { background: var(--color-pale); }
 .inner { padding-block: clamp(56px, 5.5vw, 96px); }
 
 .grid { display: grid; gap: 60px; }
@@ -23,16 +23,15 @@
   line-height: 1.2;
 }
 
-.grid h3 span { display: block; margin-bottom: 4px; color: var(--color-paper); font-size: 0.8em; }
+.grid h3 span { display: block; margin-bottom: 4px; color: var(--color-deep); font-size: 0.8em; }
 
 .grid p { margin: 12px 0 22px; }
 .grid ul { margin: 0; padding: 0; list-style: none; font-weight: 400; }
 .grid li { padding: 9px 0; }
-.grid li + li { border-top: 1px solid var(--color-mid); }
+.grid li + li { border-top: 1px solid var(--color-soft); }
 
 .closing {
   margin: clamp(52px, 5vw, 88px) 0 0;
-  color: var(--color-sand);
   font-size: clamp(1.25rem, 2vw, 2rem);
   letter-spacing: -0.015em;
   line-height: 1.2;

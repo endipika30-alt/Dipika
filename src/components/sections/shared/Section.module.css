@@ -32,7 +32,7 @@
   min-height: 54px;
   padding: 0 34px;
   border-radius: 14px;
-  background: var(--color-deep);
+  background: var(--color-highlight);
   color: var(--color-paper);
   font-size: 1.0625rem;
   font-weight: 400;
@@ -41,7 +41,7 @@
 }
 
 @media (hover: hover) {
-  .button:hover { transform: translateY(-3px); background: var(--color-paper); color: var(--color-deep); }
+  .button:hover { transform: translateY(-3px); background: var(--color-deep); }
 }
 
 @media (prefers-reduced-motion: reduce) {

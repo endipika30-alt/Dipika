@@ -5,18 +5,17 @@
   min-width: 0;
   padding: clamp(26px, 3.4vw, 56px);
   border-radius: 28px;
-  background: var(--color-deep);
-  color: var(--color-paper);
+  background: var(--color-pale);
 }
 
 .card p { margin: 0; }
 .card .name { font-size: clamp(1.5rem, 1.8vw, 1.875rem); font-weight: 400; letter-spacing: -0.015em; line-height: 1.2; }
 .card dl { margin: 28px 0 0; }
-.card dl > div { padding: 18px 0; border-top: 1px solid var(--color-mid); }
+.card dl > div { padding: 18px 0; border-top: 1px solid var(--color-sand); }
 .card dl > div:last-child { padding-bottom: 0; }
-.card dt { color: var(--color-sand); font-size: 0.9375rem; }
+.card dt { color: var(--color-mid); font-size: 0.9375rem; }
 .card dd { margin: 4px 0 0; font-size: clamp(1.125rem, 1.3vw, 1.25rem); font-weight: 400; line-height: 1.35; overflow-wrap: anywhere; }
-.card a { color: inherit; text-decoration: underline; text-decoration-color: var(--color-sand); text-underline-offset: 5px; }
+.card a { color: inherit; text-decoration: underline; text-decoration-color: var(--color-highlight); text-underline-offset: 5px; }
 .card mark { padding: 2px 10px; border-radius: 8px; background: var(--color-sand); color: var(--color-deep); }
 
 @media (min-width: 900px) {

@@ -1,4 +1,4 @@
-.audience { background: var(--color-deep); color: var(--color-paper); overflow: hidden; }
+.audience { overflow: hidden; }
 
 .signs {
   display: flex;
@@ -14,7 +14,7 @@
   display: flex;
   justify-content: center;
   padding: 0 10px 36px;
-  border-top: 6px solid var(--color-mid);
+  border-top: 6px solid var(--color-soft);
 }
 
 .signs span {
@@ -34,7 +34,7 @@
   animation: swing 4.5s ease-in-out infinite alternate;
 }
 
-.signs li:nth-child(even) span { background: var(--color-paper); animation-duration: 5.4s; animation-direction: alternate-reverse; }
+.signs li:nth-child(even) span { background: var(--color-pale); animation-duration: 5.4s; animation-direction: alternate-reverse; }
 .signs li:nth-child(3n) span { animation-delay: -2s; }
 
 /* The two cords */
@@ -45,7 +45,7 @@
   bottom: 100%;
   width: 3px;
   height: 40px;
-  background: var(--color-mid);
+  background: var(--color-soft);
 }
 
 .signs span::before { left: 16%; }

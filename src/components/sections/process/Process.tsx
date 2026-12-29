@@ -7,7 +7,7 @@ import s from "./Process.module.css";
 
 const D = "var(--color-deep)";
 const M = "var(--color-mid)";
-const W = "var(--color-paper)";
+const W = "var(--color-highlight)";
 
 const stem = (top: number) => (
   <path data-part d={`M120 224C116 ${200 - (200 - top) / 3} 124 ${top + 30} 120 ${top}`} fill="none" stroke={D} strokeWidth="7" strokeLinecap="round" />
@@ -67,7 +67,7 @@ export function Process() {
               <svg className={s.plant} viewBox="0 0 240 310" aria-hidden="true" data-grow>
                 {plant}
                 <path d="M72 228h96l-13 78H85z" fill={W} />
-                <path d="M140 228h28l-13 78h-22z" fill="var(--color-pale)" />
+                <path d="M140 228h28l-13 78h-22z" fill="var(--color-soft)" />
                 <rect x="62" y="214" width="116" height="22" rx="6" fill={D} />
               </svg>
               <div className={s.copy}>

@@ -1,4 +1,6 @@
-.cta { background: var(--color-sand); }
+.cta { background: var(--color-highlight); color: var(--color-paper); }
+.cta a { background: var(--color-paper); color: var(--color-highlight); }
+@media (hover: hover) { .cta a:hover { background: var(--color-deep); color: var(--color-paper); } }
 .inner { display: grid; gap: 32px; }
 
 .title {

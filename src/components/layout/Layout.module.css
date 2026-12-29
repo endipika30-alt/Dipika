@@ -29,7 +29,7 @@
   text-decoration: none;
 }
 
-.header .brand svg { color: var(--color-deep); }
+.header .brand svg { color: var(--color-highlight); }
 .footer .brand svg { color: var(--color-paper); }
 
 .nav { display: flex; align-items: center; gap: clamp(18px, 2.4vw, 36px); }
@@ -39,12 +39,13 @@
 .nav .cta {
   padding: 10px 20px;
   border-radius: 12px;
-  background: var(--color-sand);
+  background: var(--color-highlight);
+  color: var(--color-paper);
   transition: background-color 0.2s, color 0.2s;
 }
 
 @media (hover: hover) {
-  .nav a:not(.cta):hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; text-decoration-color: var(--color-sand); }
+  .nav a:not(.cta):hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; text-decoration-color: var(--color-highlight); }
   .nav .cta:hover { background: var(--color-deep); color: var(--color-paper); }
 }
 
@@ -75,7 +76,7 @@
     gap: 0;
     padding: 8px max(20px, 5vw) 28px;
     background: var(--color-paper);
-    box-shadow: 0 24px 30px rgb(39 66 69 / 0.16);
+    box-shadow: 0 24px 30px rgb(26 36 64 / 0.14);
   }
   .nav.open { display: flex; }
   .nav a:not(.cta) { padding-block: 12px; font-size: 1.25rem; }

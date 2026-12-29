@@ -1,4 +1,4 @@
-.process { background: var(--color-sand); }
+.process { background: var(--color-pale); }
 
 .steps { margin: clamp(36px, 4vw, 64px) 0 0; padding: 0; list-style: none; }
 
