@@ -3,14 +3,14 @@
 
 .title {
   margin: 0;
-  font-size: clamp(2.5rem, 6.3vw, 6.5rem);
+  font-size: clamp(2rem, 3.9vw, 4rem);
   font-weight: 600;
   letter-spacing: -0.015em;
   line-height: 1.08;
   text-wrap: balance;
 }
 
-.inner p { max-width: 30em; margin: 0 0 28px; font-size: clamp(1.125rem, 1.6vw, 1.4375rem); line-height: 1.5; }
+.inner p { max-width: 30em; margin: 0 0 28px; font-size: clamp(1.0625rem, 1.25vw, 1.1875rem); line-height: 1.5; }
 
 @media (min-width: 1000px) {
   .inner { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: clamp(40px, 5vw, 96px); align-items: end; }
