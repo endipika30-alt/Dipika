@@ -52,13 +52,10 @@ export function Services() {
       <div className={s.details}>
         <div className={`${base.wrap} ${s.inner}`}>
           <div className={s.grid} data-stagger>
-            {services.map(({ title, text, tags, Art }, i) => (
+            {services.map(({ title, text, tags, Art }) => (
               <article key={title}>
                 <Art />
-                <h3>
-                  <span>0{i + 1}. </span>
-                  {title}
-                </h3>
+                <h3>{title}</h3>
                 <p>{text}</p>
                 <ul>
                   {tags.map((tag) => (

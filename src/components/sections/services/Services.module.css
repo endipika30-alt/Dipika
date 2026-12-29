@@ -23,8 +23,6 @@
   line-height: 1.2;
 }
 
-.grid h3 span { display: block; margin-bottom: 4px; color: var(--color-deep); font-size: 0.8em; }
-
 .grid p { margin: 12px 0 22px; }
 .grid ul { margin: 0; padding: 0; list-style: none; font-weight: 400; }
 .grid li { padding: 9px 0; }
