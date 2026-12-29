@@ -18,7 +18,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
   const later = Number.isInteger(page) && page > 1;
   const url = later ? `/blog?page=${page}` : "/blog";
   const title = later ? `Daily Blog: News, Trends and Answers, page ${page} | Dipika` : "Daily Blog: News, Trends and Simple Answers | Dipika";
-  const description = "Clear, simple posts on trending topics, news, social media and everyday questions, written by Dipika in Delhi.";
+  const description = "Daily updates in simple words. Read about news, social media, festivals, technology and online business on Dipika's blog.";
   return {
     title,
     description,
@@ -39,7 +39,7 @@ export default async function BlogPage({ searchParams }: Props) {
       <div className={`${base.wrap} ${s.head}`}>
         <h1 className={base.title}>Daily Blog</h1>
         <p className={base.lead}>
-          Trending topics, news and everyday questions, explained in simple words.
+          Daily updates on news, social media and more, in simple words.
           {posts.length === 0 && " The first post is coming soon."}
         </p>
       </div>
@@ -77,16 +77,16 @@ export default async function BlogPage({ searchParams }: Props) {
       {page === 1 && (
         <More title="What you will find on this blog">
           <p>
-            This blog is for anyone who searches for something and wants a clear answer. I write about topics people are talking about now: news, social media updates, festivals and events, technology, online business, and useful everyday information.
+            Welcome to my blog! Here I share daily updates in simple words. You can read about news, social media, festivals, technology, online business, and other useful things.
           </p>
           <p>
-            Each post takes one question and answers it in simple words. What has changed on Instagram? What is the new WhatsApp rule? When are the long weekends this year? When a post is about news, I share where the information comes from, so you can check it yourself.
+            Every post is short and easy to understand. If something new happens on WhatsApp, Instagram, or Google, I tell you what changed and what it means for you. For news, I also add the link where I read it.
           </p>
           <p>
-            I&rsquo;m Dipika, a <Link href="/about">digital marketer in Delhi</Link>, so you will also find posts about growing a business online. If you need help with your own business, start with my <Link href="/">digital marketing website</Link>, or go straight to my <Link href="/services">SEO, website, and WhatsApp services</Link>. You can also read <Link href="/why-me">why businesses work with me</Link> and <Link href="/process">how I work, step by step</Link>.
+            I&rsquo;m Dipika, a <Link href="/about">digital marketer in Delhi</Link>. I also help businesses grow online. You can visit my <Link href="/">home page</Link>, see my <Link href="/services">SEO, website, and WhatsApp services</Link>, read <Link href="/why-me">why you should work with me</Link>, or see <Link href="/process">how I work, step by step</Link>.
           </p>
           <p>
-            Is there a topic you want me to write about? <Link href="/contact">Send me your question</Link>, and it may become the next post.
+            Do you want to read about a topic? <Link href="/contact">Send me a message</Link>. I may write about it in my next post.
           </p>
         </More>
       )}
