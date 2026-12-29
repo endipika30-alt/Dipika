@@ -1,0 +1,7 @@
+.wide, .narrow { display: block; width: 100%; height: auto; overflow: visible; }
+.wide { display: none; }
+
+@media (min-width: 700px) {
+  .wide { display: block; }
+  .narrow { display: none; }
+}
