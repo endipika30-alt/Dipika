@@ -1,0 +1,49 @@
+/* Shared by every section: page width, side space and headings. */
+.wrap {
+  width: 100%;
+  max-width: 1680px;
+  margin-inline: auto;
+  padding: clamp(64px, 8vw, 128px) max(20px, 5vw);
+}
+
+.label { margin: 0 0 14px; font-size: clamp(1.0625rem, 1.3vw, 1.25rem); font-weight: 600; line-height: 1.4; }
+
+.title {
+  max-width: 14em;
+  margin: 0;
+  font-size: clamp(2.25rem, 4.6vw, 4.5rem);
+  font-weight: 700;
+  letter-spacing: -0.028em;
+  line-height: 1.06;
+  text-wrap: balance;
+}
+
+.lead {
+  max-width: 34em;
+  margin: 20px 0 0;
+  font-size: clamp(1.125rem, 1.6vw, 1.4375rem);
+  line-height: 1.5;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60px;
+  padding: 0 34px;
+  border-radius: 14px;
+  background: var(--color-deep);
+  color: var(--color-paper);
+  font-size: 1.1875rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.2s, background-color 0.2s, color 0.2s;
+}
+
+@media (hover: hover) {
+  .button:hover { transform: translateY(-3px); background: var(--color-paper); color: var(--color-deep); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button, .button:hover { transform: none; transition: none; }
+}

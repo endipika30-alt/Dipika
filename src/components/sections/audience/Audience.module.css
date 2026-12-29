@@ -1,0 +1,68 @@
+.audience { background: var(--color-deep); color: var(--color-paper); overflow: hidden; }
+
+.signs {
+  display: flex;
+  flex-wrap: wrap;
+  margin: clamp(40px, 5vw, 80px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Each sign carries its own piece of rail, so the rail follows every row. */
+.signs li {
+  flex: 1 1 auto;
+  display: flex;
+  justify-content: center;
+  padding: 0 10px 36px;
+  border-top: 6px solid var(--color-mid);
+}
+
+.signs span {
+  position: relative;
+  flex: 1;
+  margin-top: 40px;
+  padding: 0.7em 1em;
+  border-radius: 14px;
+  background: var(--color-sand);
+  color: var(--color-deep);
+  font-size: clamp(1.1875rem, 2.3vw, 2.375rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  text-align: center;
+  transform-origin: 50% -40px;
+  animation: swing 4.5s ease-in-out infinite alternate;
+}
+
+.signs li:nth-child(even) span { background: var(--color-paper); animation-duration: 5.4s; animation-direction: alternate-reverse; }
+.signs li:nth-child(3n) span { animation-delay: -2s; }
+
+/* The two cords */
+.signs span::before,
+.signs span::after {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  width: 3px;
+  height: 40px;
+  background: var(--color-mid);
+}
+
+.signs span::before { left: 16%; }
+.signs span::after { right: 16%; }
+
+@keyframes swing {
+  from { transform: rotate(-1.1deg); }
+  to { transform: rotate(1.1deg); }
+}
+
+@media (max-width: 599px) {
+  .signs li { flex-basis: 100%; padding: 0 0 0; border-top-width: 0; }
+  .signs li:first-child { border-top-width: 6px; }
+  .signs span { margin-top: 26px; animation: none; }
+  .signs span::before, .signs span::after { height: 26px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .signs span { animation: none; }
+}

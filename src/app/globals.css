@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+/* Change the site colours here. Every section reads them. */
+@theme {
+  --color-deep: #274245;
+  --color-sand: #dfd6ae;
+  --color-pale: #f1ecd8;
+  --color-mid: #5b7577;
+  --color-paper: #ffffff;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-deep);
+  font-size: clamp(1.0625rem, 1.3vw, 1.1875rem);
+  line-height: 1.6;
+  overflow-x: clip;
+}
+
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-radius: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

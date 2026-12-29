@@ -1,0 +1,39 @@
+.inner { display: grid; gap: 40px; }
+
+.portrait {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  aspect-ratio: 5 / 6;
+  overflow: hidden;
+  border-radius: 999px 999px 28px 28px;
+  background: var(--color-sand);
+}
+
+.portrait svg { display: block; width: 100%; height: 100%; }
+.portrait img { object-fit: cover; }
+
+.copy { min-width: 0; }
+.copy p:not(:first-child) { max-width: 38em; margin: 18px 0 0; }
+.copy p.lead:not(:first-child) { margin-top: 28px; font-size: 1.25em; font-weight: 600; line-height: 1.4; }
+
+.mission { background: var(--color-sand); }
+.missionLabel { margin: 0 0 16px; font-size: 1.25rem; font-weight: 600; }
+
+.missionText {
+  max-width: 17em;
+  margin: 0;
+  font-size: clamp(2.125rem, 5.4vw, 5.5rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+}
+
+@media (min-width: 800px) {
+  .inner {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(40px, 6vw, 112px);
+    align-items: center;
+  }
+  .portrait { max-width: 540px; }
+}
