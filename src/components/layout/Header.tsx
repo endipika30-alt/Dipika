@@ -7,6 +7,7 @@ import { site } from "@/lib/site";
 import s from "./Layout.module.css";
 
 const links = [
+  ["Home", "/"],
   ["About", "/about"],
   ["Services", "/services"],
   ["Why me", "/why-me"],
