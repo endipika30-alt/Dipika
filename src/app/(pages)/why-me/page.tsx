@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { More } from "@/components/sections/shared/More";
 import { WhyMe } from "@/components/sections/why/WhyMe";
 import { NextPage } from "@/components/sections/shared/NextPage";
 import { pageMeta } from "@/lib/seo";
@@ -12,6 +14,17 @@ export default function Page() {
   return (
     <>
       <WhyMe />
+      <More title="Marketing that fits your business">
+        <p>
+          Every business in Delhi has different customers. A clinic wants appointments, a clothing brand wants orders, and a property dealer wants enquiries. One plan cannot suit all of them, so I begin with your goal and choose the digital marketing that fits it.
+        </p>
+        <p>
+          I also think you should always know what is being done and why. I explain my suggestions in simple words, without heavy technical terms. If something is not clear, you can ask me directly, because I am the person doing the work. You can read more <Link href="/about">about me and my mission</Link>.
+        </p>
+        <p>
+          Likes and views are nice to see, but calls, messages, and orders matter more to a business. That is why my <Link href="/services">SEO, website, and WhatsApp API services</Link> are planned together. Each one should help a visitor take the next step towards you. You can see how I do this in <Link href="/process">my four-step work process</Link>.
+        </p>
+      </More>
       <NextPage href="/process">My Work Process</NextPage>
     </>
   );

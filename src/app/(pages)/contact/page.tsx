@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { More } from "@/components/sections/shared/More";
 import { Contact } from "@/components/sections/contact/Contact";
 import { businessData, StructuredData, pageMeta } from "@/lib/seo";
 
@@ -12,6 +14,17 @@ export default function Page() {
     <>
       <StructuredData data={businessData} />
       <Contact />
+      <More title="What to send me in your first message">
+        <p>
+          You don&rsquo;t need a complete plan before you contact me. Just tell me your business name, what you sell, and where your customers are. If you already have a website or an Instagram page, please send the link too.
+        </p>
+        <p>
+          It also helps to know what you want most right now. It could be a new website, more enquiries from Google, better social media marketing, or automatic replies on WhatsApp. If you have a budget or a date in mind, mention it so that I can suggest something practical. If you are not sure, look at my <Link href="/services">digital marketing and website services</Link> first.
+        </p>
+        <p>
+          I am a digital marketer based in Shalimar Bagh, Delhi, and you can read <Link href="/about">more about me</Link> or see <Link href="/process">how I work step by step</Link>. WhatsApp and email are easy ways to start, and you can write in Hindi or English. If you would rather talk, call me on the number above.
+        </p>
+      </More>
     </>
   );
 }

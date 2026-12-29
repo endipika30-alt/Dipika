@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PostPhoto } from "@/components/blog/PostPhoto";
 import s from "@/components/blog/Blog.module.css";
+import { More } from "@/components/sections/shared/More";
 import base from "@/components/sections/shared/Section.module.css";
 import { postDate, publishedPosts } from "@/lib/blog/posts";
 import { shareImage } from "@/lib/seo";
@@ -72,6 +73,19 @@ export default async function BlogPage({ searchParams }: Props) {
             </nav>
           )}
         </div>
+      )}
+      {page === 1 && (
+        <More title="What you will find on this blog">
+          <p>
+            This blog is for business owners who want to understand digital marketing without difficult words. I write about SEO, Google Ads, social media, website designing, and WhatsApp for business, one small topic at a time.
+          </p>
+          <p>
+            Some posts answer common questions. Why is my website not showing on Google? What should I post on Instagram this week? Does a small shop need a website? Other posts are notes from my daily work as a <Link href="/about">digital marketer in Delhi</Link>, including what I tried and what I learned from it.
+          </p>
+          <p>
+            You can use these tips for your own business, even if you do the marketing yourself. If you would like help with something you read here, see my <Link href="/services">SEO, website, and WhatsApp services</Link> or <Link href="/contact">contact me</Link>. Your question may also become the topic of a new post.
+          </p>
+        </More>
       )}
     </>
   );
