@@ -7,8 +7,8 @@ import base from "@/components/sections/shared/Section.module.css";
 import { postDate, publishedPosts } from "@/lib/blog/posts";
 
 export const metadata: Metadata = {
-  title: "Blog | Dipika",
-  description: "Digital marketing, websites and WhatsApp, explained simply by Dipika.",
+  title: "Digital Marketing Blog for Small Businesses | Dipika, Delhi",
+  description: "Simple tips on digital marketing, websites and WhatsApp for small businesses in Delhi, plus notes from Dipika's daily work.",
   alternates: { canonical: "/blog" },
 };
 
@@ -26,7 +26,8 @@ export default async function BlogPage({ searchParams }: { searchParams: Promise
       <div className={`${base.wrap} ${s.head}`}>
         <h1 className={base.title}>Daily Blog</h1>
         <p className={base.lead}>
-          {posts.length ? "Digital marketing, websites and WhatsApp, explained simply." : "The first post is coming soon."}
+          Simple tips on digital marketing, websites and WhatsApp for small businesses, plus notes from my daily work.
+          {posts.length === 0 && " The first post is coming soon."}
         </p>
       </div>
       {shown.length > 0 && (

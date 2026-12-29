@@ -47,7 +47,11 @@ export function Editor({ post: opened, text }: { post: PostMeta | null; text: Te
     extensions,
     content: text ?? undefined,
     immediatelyRender: false,
-    editorProps: { attributes: { class: `${blog.text} ${s.text}`, "aria-label": "Post text", role: "textbox", "aria-multiline": "true" } },
+    editorProps: {
+      // Posts have one size of heading, so headings of any size copied from a document become that one.
+      transformPastedHTML: (html) => html.replace(/<(\/?)h[1-6](?=[\s>])/gi, "<$1h2"),
+      attributes: { class: `${blog.text} ${s.text}`, "aria-label": "Post text", role: "textbox", "aria-multiline": "true" },
+    },
     onUpdate: ({ editor }) => keep(editor.getJSON() as TextNode),
   });
 
