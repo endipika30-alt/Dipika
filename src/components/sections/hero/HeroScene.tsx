@@ -87,15 +87,15 @@ export function HeroScene() {
           <rect x="176" y="624" width="288" height="90" fill={SKY} />
           <rect x="176" y="616" width="288" height="14" fill={INK} />
           <rect x="222" y="646" width="196" height="42" rx="21" fill={PAPER} />
-          <text x="320" y="674.5" textAnchor="middle" fontSize="19" fontWeight="400" fill={TEXT}>Order now</text>
+          <text x="320" y="674.5" textAnchor="middle" fontSize="17" fontWeight="400" fill={TEXT}>Order now</text>
           {/* Window search bar */}
           <rect x="188" y="326" width="212" height="46" rx="23" fill="#ffffff" stroke={INK} strokeWidth="3" />
           <circle cx="211" cy="347" r="8" fill="none" stroke={SKY_DEEP} strokeWidth="4" />
           <path d="M217 353l7 7" stroke={SKY_DEEP} strokeWidth="4" strokeLinecap="round" />
-          <text data-search x="234" y="357" fontSize="18" fontWeight="400" fill={TEXT}>shop near me</text>
+          <text data-search x="234" y="357" fontSize="16" fontWeight="400" fill={TEXT}>shop near me</text>
         </g>
         <rect x="280" y="58" width="80" height="16" rx="8" fill={INK} />
-        <text x="320" y="138" textAnchor="middle" fontSize="34" fontWeight="400" fill={TEXT}>Your shop</text>
+        <text x="320" y="138" textAnchor="middle" fontSize="30" fontWeight="400" fill={TEXT}>Your shop</text>
         {garland.map((g, i) => (
           <circle key={i} cx={g.x} cy={g.y} r="8.5" fill={i % 2 ? SKY : INK} />
         ))}
@@ -126,7 +126,7 @@ export function HeroScene() {
         <g className={s.pop} style={{ animationDelay: "1.1s" }}>
           <g data-float>
             <path d="M426 316h184a22 22 0 0 1 22 22v34a22 22 0 0 1-22 22H442l-26 20 4-29a22 22 0 0 1-16-20v-27a22 22 0 0 1 22-22z" fill="#ffffff" stroke={INK} strokeWidth="3" />
-            <text x="426" y="363" fontSize="19" fontWeight="400" fill={TEXT}>Is this in stock?</text>
+            <text x="426" y="363" fontSize="17" fontWeight="400" fill={TEXT}>Is this in stock?</text>
           </g>
         </g>
       </g>
@@ -134,7 +134,7 @@ export function HeroScene() {
         <g className={s.pop} style={{ animationDelay: "1.6s" }}>
           <g data-float>
             <path d="M414 428h176a22 22 0 0 1 22 22v28a22 22 0 0 1-14 20l2 20-26-10H414a22 22 0 0 1-22-22v-36a22 22 0 0 1 22-22z" fill={INK} stroke={PAPER} strokeWidth="3" />
-            <text x="414" y="474" fontSize="19" fontWeight="400" fill={PAPER}>Yes, order here</text>
+            <text x="414" y="474" fontSize="17" fontWeight="400" fill={PAPER}>Yes, order here</text>
           </g>
         </g>
       </g>

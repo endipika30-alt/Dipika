@@ -6,22 +6,22 @@
   padding: clamp(56px, 6vw, 104px) max(20px, 5vw);
 }
 
-.label { margin: 0 0 14px; font-size: clamp(1rem, 1.1vw, 1.0625rem); font-weight: 400; line-height: 1.4; }
+.label { margin: 0 0 14px; font-size: clamp(0.9375rem, 1vw, 1rem); font-weight: 400; line-height: 1.4; }
 
 .title {
   max-width: 14em;
   margin: 0;
-  font-size: clamp(1.75rem, 2.9vw, 3rem);
-  font-weight: 600;
+  font-size: clamp(1.5625rem, 2.58vw, 2.625rem);
+  font-weight: 700;
   letter-spacing: -0.015em;
-  line-height: 1.13;
+  line-height: 1.17;
   text-wrap: balance;
 }
 
 .lead {
   max-width: 34em;
   margin: 20px 0 0;
-  font-size: clamp(1.0625rem, 1.25vw, 1.1875rem);
+  font-size: clamp(0.9375rem, 1.11vw, 1.0625rem);
   line-height: 1.5;
 }
 
@@ -34,7 +34,7 @@
   border-radius: 14px;
   background: var(--color-highlight);
   color: var(--color-paper);
-  font-size: 1.0625rem;
+  font-size: 0.9375rem;
   font-weight: 400;
   text-decoration: none;
   transition: transform 0.2s, background-color 0.2s, color 0.2s;

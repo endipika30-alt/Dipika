@@ -23,7 +23,7 @@ export function About() {
               <circle cx="200" cy="200" r="150" fill="var(--color-pale)" />
               <rect x="56" y="196" width="288" height="284" fill="var(--color-deep)" />
               <rect x="86" y="128" width="228" height="58" rx="12" fill="var(--color-deep)" />
-              <text x="200" y="169" textAnchor="middle" fontSize="36" fontWeight="400" fill="var(--color-paper)">Dipika</text>
+              <text x="200" y="169" textAnchor="middle" fontSize="32" fontWeight="400" fill="var(--color-paper)">Dipika</text>
               <rect x="80" y="280" width="136" height="136" rx="8" fill="var(--color-paper)" />
               <path d="M148 372c-2-24 2-36 0-56M148 356c-30 2-38-14-38-28 20-2 36 8 38 28zM148 342c0-22 18-30 36-28 0 18-14 30-36 28z" fill="var(--color-mid)" stroke="var(--color-mid)" strokeWidth="4" strokeLinejoin="round" />
               <path d="M126 372h44l-7 44h-30z" fill="var(--color-sand)" />
@@ -31,7 +31,7 @@ export function About() {
               <rect x="252" y="288" width="56" height="96" rx="6" fill="var(--color-paper)" />
               <path d="M280 296l-16 20h32z" fill="none" stroke="var(--color-deep)" strokeWidth="3" />
               <rect x="256" y="316" width="48" height="28" rx="5" fill="var(--color-deep)" />
-              <text x="280" y="335" textAnchor="middle" fontSize="13" fontWeight="400" fill="var(--color-paper)">Open</text>
+              <text x="280" y="335" textAnchor="middle" fontSize="12" fontWeight="400" fill="var(--color-paper)">Open</text>
               <circle cx="254" cy="412" r="6" fill="var(--color-deep)" />
               {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
                 <path

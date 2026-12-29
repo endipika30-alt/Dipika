@@ -13,7 +13,7 @@
 .photo img { object-fit: cover; }
 .photo svg { width: 28%; height: auto; }
 
-.date { display: block; color: var(--color-mid); font-size: 1rem; }
+.date { display: block; color: var(--color-mid); font-size: 0.9375rem; }
 
 /* Blog list */
 .head { padding-block: clamp(44px, 6vw, 92px) clamp(32px, 4vw, 56px); }
@@ -22,7 +22,7 @@
 .list li { min-width: 0; }
 .card { display: block; color: inherit; text-decoration: none; }
 .card .photo { margin-bottom: 20px; border-radius: 20px; }
-.card h2 { margin: 6px 0 0; font-size: clamp(1.25rem, 1.45vw, 1.4375rem); font-weight: 400; letter-spacing: -0.01em; line-height: 1.2; overflow-wrap: anywhere; }
+.card h2 { margin: 6px 0 0; font-size: clamp(1.125rem, 1.29vw, 1.25rem); font-weight: 400; letter-spacing: -0.01em; line-height: 1.2; overflow-wrap: anywhere; }
 .card p { margin: 10px 0 0; overflow-wrap: anywhere; }
 
 @media (min-width: 640px) { .list ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -33,8 +33,8 @@
   .list .newest { grid-column: 1 / -1; }
   .newest .card { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 72px); align-items: center; }
   .newest .card .photo { margin: 0; border-radius: 28px; }
-  .newest h2 { font-size: clamp(1.625rem, 2.3vw, 2.25rem); line-height: 1.14; }
-  .newest p { font-size: clamp(1.0625rem, 1.25vw, 1.1875rem); line-height: 1.5; }
+  .newest h2 { font-size: clamp(1.4375rem, 2.05vw, 2rem); line-height: 1.17; }
+  .newest p { font-size: clamp(0.9375rem, 1.11vw, 1.0625rem); line-height: 1.5; }
 }
 
 @media (hover: hover) {
@@ -47,13 +47,13 @@
 
 /* One post */
 .article { max-width: calc(46rem + 2 * max(20px, 5vw)); padding-top: clamp(32px, 4vw, 60px); }
-.article h1 { max-width: none; margin: 28px 0 14px; font-size: clamp(1.75rem, 2.9vw, 2.625rem); overflow-wrap: anywhere; }
+.article h1 { max-width: none; margin: 28px 0 14px; font-size: clamp(1.5625rem, 2.58vw, 2.375rem); overflow-wrap: anywhere; }
 .article .photo { margin-top: 32px; }
 
-.text { margin-top: 36px; font-size: clamp(1.0625rem, 1.25vw, 1.1875rem); line-height: 1.7; overflow-wrap: anywhere; }
+.text { margin-top: 36px; font-size: clamp(0.9375rem, 1.11vw, 1.0625rem); line-height: 1.7; overflow-wrap: anywhere; }
 .text p { margin: 0 0 1.1em; }
 .text h2 { margin: 1.7em 0 0.5em; font-size: 1.5em; font-weight: 400; letter-spacing: -0.01em; line-height: 1.25; }
-.text strong { font-weight: 600; }
+.text strong { font-weight: 700; }
 .text a { color: inherit; text-decoration-color: var(--color-mid); text-underline-offset: 4px; }
 .text ul, .text ol { margin: 0 0 1.1em; padding-left: 1.4em; }
 .text ul { list-style: disc; }
