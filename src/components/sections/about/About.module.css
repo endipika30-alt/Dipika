@@ -15,16 +15,16 @@
 
 .copy { min-width: 0; }
 .copy p:not(:first-child) { max-width: 38em; margin: 18px 0 0; }
-.copy p.lead:not(:first-child) { margin-top: 28px; font-size: 1.25em; font-weight: 600; line-height: 1.4; }
+.copy p.lead:not(:first-child) { margin-top: 28px; font-size: 1.25em; font-weight: 400; line-height: 1.4; }
 
 .mission { background: var(--color-sand); }
-.missionLabel { margin: 0 0 16px; font-size: 1.25rem; font-weight: 600; }
+.missionLabel { margin: 0 0 16px; font-size: 1.25rem; font-weight: 400; }
 
 .missionText {
   max-width: 17em;
   margin: 0;
   font-size: clamp(2.125rem, 5vw, 5rem);
-  font-weight: 700;
+  font-weight: 400;
   letter-spacing: -0.015em;
   line-height: 1.14;
 }

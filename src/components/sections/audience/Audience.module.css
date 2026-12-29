@@ -26,7 +26,7 @@
   background: var(--color-sand);
   color: var(--color-deep);
   font-size: clamp(1.125rem, 2vw, 2.125rem);
-  font-weight: 700;
+  font-weight: 400;
   letter-spacing: -0.015em;
   line-height: 1.2;
   text-align: center;
@@ -65,4 +65,10 @@
 
 @media (prefers-reduced-motion: reduce) {
   .signs span { animation: none; }
+}
+
+/* Wide screens: rows of two, three and two signs. */
+@media (min-width: 1000px) {
+  .signs li { flex-basis: 40%; }
+  .signs li:nth-child(n + 3):nth-child(-n + 5) { flex-basis: 28%; }
 }

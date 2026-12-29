@@ -24,7 +24,7 @@
   gap: 12px;
   color: inherit;
   font-size: 1.5rem;
-  font-weight: 700;
+  font-weight: 400;
   letter-spacing: -0.015em;
   text-decoration: none;
 }
@@ -33,7 +33,7 @@
 .footer .brand svg { color: var(--color-paper); }
 
 .nav { display: flex; align-items: center; gap: clamp(18px, 2.4vw, 36px); }
-.nav a { color: inherit; font-size: 1.0625rem; font-weight: 600; text-decoration: none; }
+.nav a { color: inherit; font-size: 1.0625rem; font-weight: 400; text-decoration: none; }
 .nav a:not(.cta) { padding-block: 10px; box-shadow: inset 0 0 0 transparent; }
 
 .nav .cta {
@@ -58,7 +58,7 @@
   color: inherit;
   font: inherit;
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: 400;
   cursor: pointer;
 }
 
@@ -96,4 +96,4 @@
 }
 
 .footInner p { margin: 14px 0 0; }
-.footInner .sign { margin: 0; color: var(--color-sand); font-size: clamp(1.375rem, 2.4vw, 2.25rem); font-weight: 700; letter-spacing: -0.015em; line-height: 1.2; }
+.footInner .sign { margin: 0; color: var(--color-sand); font-size: clamp(1.375rem, 2.4vw, 2.25rem); font-weight: 400; letter-spacing: -0.015em; line-height: 1.2; }

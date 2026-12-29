@@ -4,7 +4,7 @@
 .title {
   margin: 0;
   font-size: clamp(2.5rem, 6.3vw, 6.5rem);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.015em;
   line-height: 1.08;
   text-wrap: balance;
