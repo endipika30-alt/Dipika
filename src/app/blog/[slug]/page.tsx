@@ -7,6 +7,7 @@ import { PostText } from "@/components/blog/PostText";
 import s from "@/components/blog/Blog.module.css";
 import base from "@/components/sections/shared/Section.module.css";
 import { postDate, publishedPost } from "@/lib/blog/posts";
+import { postData, shareImage, StructuredData } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -31,12 +32,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     alternates: { canonical: url },
     openGraph: {
       type: "article",
+      locale: "en_IN",
+      siteName: site.name,
       title: post.title,
       description: post.excerpt,
       url,
       publishedTime: post.publishedAt,
       modifiedTime: post.updatedAt,
-      images: post.photo ? [`/blog/photo/${post.photo}`] : undefined,
+      images: post.photo ? [`/blog/photo/${post.photo}`] : [shareImage],
     },
   };
 }
@@ -47,10 +50,11 @@ export default async function PostPage({ params }: Props) {
 
   return (
     <article className={`${base.wrap} ${s.article}`}>
+      <StructuredData data={postData(post, link)} />
       <Link className={s.back} href="/blog">All posts</Link>
       <h1 className={base.title}>{post.title}</h1>
       <time className={s.date} dateTime={post.publishedAt}>{postDate(post.publishedAt)}</time>
-      {post.photo && <PostPhoto photo={post.photo} sizes="(min-width: 800px) 46rem, 90vw" first />}
+      {post.photo && <PostPhoto photo={post.photo} alt={post.title} sizes="(min-width: 800px) 46rem, 90vw" first />}
       <div className={s.text}><PostText node={text} /></div>
       <div className={s.end}>
         <a className={`${base.button} ${s.share}`} href={`https://wa.me/?text=${encodeURIComponent(`${post.title}\n${link}`)}`}>

@@ -10,6 +10,8 @@ export const site = {
   /** The number as visitors see it. */
   phone: "+91 85279 95916",
   location: "Shalimar Bagh, Delhi 110088",
+  /** The same place in parts, for Google. Keep it the same as location. */
+  address: { area: "Shalimar Bagh", city: "Delhi", pin: "110088" },
   /** Put your photo in the public folder, then write its name. Example: "/dipika.jpg"
    *  Until then, About shows a drawing of a shop. */
   photo: "",

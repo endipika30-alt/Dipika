@@ -1,8 +1,6 @@
 "use client";
 
-import { useRef } from "react";
-import { useGSAP } from "@gsap/react";
-import { animateHero } from "./animateHero";
+import { useMotion } from "../shared/useMotion";
 import { HeroScene } from "./HeroScene";
 import s from "./HeroBanner.module.css";
 
@@ -13,12 +11,10 @@ const services = [
   "WhatsApp API Solutions",
 ];
 
-export function HeroBanner() {
-  const root = useRef<HTMLElement>(null);
+const loadMotion = () => import("./animateHero").then((m) => m.animateHero);
 
-  useGSAP(() => (root.current ? animateHero(root.current) : undefined), {
-    scope: root,
-  });
+export function HeroBanner() {
+  const root = useMotion<HTMLElement>(loadMotion);
 
   return (
     <section

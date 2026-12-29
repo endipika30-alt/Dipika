@@ -5,16 +5,28 @@ import { PostPhoto } from "@/components/blog/PostPhoto";
 import s from "@/components/blog/Blog.module.css";
 import base from "@/components/sections/shared/Section.module.css";
 import { postDate, publishedPosts } from "@/lib/blog/posts";
+import { shareImage } from "@/lib/seo";
+import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Digital Marketing Blog for Small Businesses | Dipika, Delhi",
-  description: "Simple tips on digital marketing, websites and WhatsApp for small businesses in Delhi, plus notes from Dipika's daily work.",
-  alternates: { canonical: "/blog" },
-};
+type Props = { searchParams: Promise<{ page?: string }> };
 
 const PER_PAGE = 13;
 
-export default async function BlogPage({ searchParams }: { searchParams: Promise<{ page?: string }> }) {
+export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
+  const page = Number((await searchParams).page ?? 1);
+  const later = Number.isInteger(page) && page > 1;
+  const url = later ? `/blog?page=${page}` : "/blog";
+  const title = later ? `Digital Marketing Blog, page ${page} | Dipika, Delhi` : "Digital Marketing Blog for Small Businesses | Dipika, Delhi";
+  const description = "Simple tips on digital marketing, websites and WhatsApp for small businesses in Delhi, plus notes from Dipika's daily work.";
+  return {
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: { type: "website", locale: "en_IN", siteName: site.name, title, description, url, images: [shareImage] },
+  };
+}
+
+export default async function BlogPage({ searchParams }: Props) {
   const page = Number((await searchParams).page ?? 1);
   const posts = await publishedPosts();
   const last = Math.max(1, Math.ceil(posts.length / PER_PAGE));
