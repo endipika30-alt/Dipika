@@ -15,3 +15,9 @@ Keep every setting as it is and press Deploy.
 - Email, phone, address, photo: `src/lib/site.ts`
 - Colours: `src/app/globals.css` (the two drawings in the banner and services picture have their own colours)
 - Text: each section has its own folder in `src/components/sections`
+
+## Blog
+- Visitors read it at `/blog`. You write at `/write`.
+- In Vercel the project needs a **private** Blob store connected to it, and an environment variable called `BLOG_PASSWORD` (12 characters or more). Redeploy after adding them.
+- Never put the password in this code.
+- To try it on your computer, create a file called `.env.local` with `BLOG_LOCAL_DIR=.blog-local` and `BLOG_PASSWORD=` followed by any test password.

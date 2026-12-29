@@ -5,10 +5,11 @@ import { site } from "@/lib/site";
 import s from "./Layout.module.css";
 
 const links = [
-  ["About", "#about"],
-  ["Services", "#services"],
-  ["Why me", "#why"],
-  ["Process", "#process"],
+  ["About", "/#about"],
+  ["Services", "/#services"],
+  ["Why me", "/#why"],
+  ["Process", "/#process"],
+  ["Blog", "/blog"],
 ];
 
 /** Small shop awning, echoing the banner drawing. */
@@ -30,7 +31,7 @@ export function Header() {
   return (
     <header className={s.header} onKeyDown={(e) => e.key === "Escape" && close()}>
       <div className={s.bar}>
-        <a className={s.brand} href="#top" onClick={close}>
+        <a className={s.brand} href="/#top" onClick={close}>
           <Mark />
           {site.name}
         </a>
@@ -47,7 +48,7 @@ export function Header() {
           {links.map(([label, href]) => (
             <a key={href} href={href} onClick={close}>{label}</a>
           ))}
-          <a className={s.cta} href="#contact" onClick={close}>Let&rsquo;s Connect</a>
+          <a className={s.cta} href="/#contact" onClick={close}>Let&rsquo;s Connect</a>
         </nav>
       </div>
     </header>

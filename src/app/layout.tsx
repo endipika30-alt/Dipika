@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { site } from "@/lib/site";
 import "./globals.css";
 
 /**
@@ -19,6 +20,7 @@ const josefin = localFont({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
   title: "Dipika | Digital Marketer and Web Designer",
   description:
     "Digital marketing, website development, website designing and WhatsApp API solutions to help your business grow online.",

@@ -1,6 +1,8 @@
 /** Your details, used across the whole site. Change them here and the whole site updates. */
 export const site = {
   name: "Dipika",
+  /** The live address, used in links people share. Change it if you add your own domain. */
+  url: "https://dipika-kappa.vercel.app",
   role: "Digital Marketer & Web Solutions Provider",
   email: "en.dipika30@gmail.com",
   /** Country code first, digits only. Example: "919876543210" */

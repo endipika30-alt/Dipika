@@ -1,0 +1,67 @@
+.page { min-height: 70vh; }
+
+.photo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 28px;
+  background: var(--color-pale);
+  color: var(--color-deep);
+}
+.photo img { object-fit: cover; }
+.photo svg { width: 28%; height: auto; }
+
+.date { display: block; color: var(--color-mid); font-size: 1rem; }
+
+/* Blog list */
+.head { padding-block: clamp(44px, 6vw, 92px) clamp(32px, 4vw, 56px); }
+.list { padding-top: 0; }
+.list ul { display: grid; gap: clamp(40px, 4.5vw, 72px) clamp(24px, 3vw, 48px); margin: 0; padding: 0; list-style: none; }
+.list li { min-width: 0; }
+.card { display: block; color: inherit; text-decoration: none; }
+.card .photo { margin-bottom: 20px; border-radius: 20px; }
+.card h2 { margin: 6px 0 0; font-size: clamp(1.25rem, 1.45vw, 1.4375rem); font-weight: 400; letter-spacing: -0.01em; line-height: 1.2; overflow-wrap: anywhere; }
+.card p { margin: 10px 0 0; overflow-wrap: anywhere; }
+
+@media (min-width: 640px) { .list ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1080px) { .list ul { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* The newest post gets the full width */
+@media (min-width: 800px) {
+  .list .newest { grid-column: 1 / -1; }
+  .newest .card { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 72px); align-items: center; }
+  .newest .card .photo { margin: 0; border-radius: 28px; }
+  .newest h2 { font-size: clamp(1.625rem, 2.3vw, 2.25rem); line-height: 1.14; }
+  .newest p { font-size: clamp(1.0625rem, 1.25vw, 1.1875rem); line-height: 1.5; }
+}
+
+@media (hover: hover) {
+  .card h2 { text-decoration: underline transparent 3px; text-underline-offset: 6px; transition: text-decoration-color 0.2s; }
+  .card:hover h2 { text-decoration-color: var(--color-sand); }
+}
+
+.pages { display: flex; justify-content: space-between; margin-top: clamp(40px, 5vw, 72px); }
+.pages a, .back { color: inherit; text-decoration: underline; text-decoration-color: var(--color-sand); text-decoration-thickness: 3px; text-underline-offset: 6px; }
+
+/* One post */
+.article { max-width: calc(46rem + 2 * max(20px, 5vw)); padding-top: clamp(32px, 4vw, 60px); }
+.article h1 { max-width: none; margin: 28px 0 14px; font-size: clamp(1.75rem, 2.9vw, 2.625rem); overflow-wrap: anywhere; }
+.article .photo { margin-top: 32px; }
+
+.text { margin-top: 36px; font-size: clamp(1.0625rem, 1.25vw, 1.1875rem); line-height: 1.7; overflow-wrap: anywhere; }
+.text p { margin: 0 0 1.1em; }
+.text h2 { margin: 1.7em 0 0.5em; font-size: 1.5em; font-weight: 400; letter-spacing: -0.01em; line-height: 1.25; }
+.text strong { font-weight: 600; }
+.text a { color: inherit; text-decoration-color: var(--color-mid); text-underline-offset: 4px; }
+.text ul, .text ol { margin: 0 0 1.1em; padding-left: 1.4em; }
+.text ul { list-style: disc; }
+.text ol { list-style: decimal; }
+.text li p { margin: 0 0 0.35em; }
+.text blockquote { margin: 1.5em 0; padding: 22px 26px; border-radius: 16px; background: var(--color-pale); }
+.text blockquote p:last-child, .text > :last-child { margin-bottom: 0; }
+
+.end { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--color-sand); }
+.end .share { background: var(--color-sand); color: var(--color-deep); }
+@media (hover: hover) { .end .share:hover { background: var(--color-deep); color: var(--color-paper); } }

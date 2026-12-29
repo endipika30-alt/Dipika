@@ -1,0 +1,65 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { PostPhoto } from "@/components/blog/PostPhoto";
+import s from "@/components/blog/Blog.module.css";
+import base from "@/components/sections/shared/Section.module.css";
+import { postDate, publishedPosts } from "@/lib/blog/posts";
+
+export const metadata: Metadata = {
+  title: "Blog | Dipika",
+  description: "Digital marketing, websites and WhatsApp, explained simply by Dipika.",
+  alternates: { canonical: "/blog" },
+};
+
+const PER_PAGE = 13;
+
+export default async function BlogPage({ searchParams }: { searchParams: Promise<{ page?: string }> }) {
+  const page = Number((await searchParams).page ?? 1);
+  const posts = await publishedPosts();
+  const last = Math.max(1, Math.ceil(posts.length / PER_PAGE));
+  if (!Number.isInteger(page) || page < 1 || page > last) notFound();
+  const shown = posts.slice((page - 1) * PER_PAGE, page * PER_PAGE);
+
+  return (
+    <>
+      <div className={`${base.wrap} ${s.head}`}>
+        <h1 className={base.title}>Daily Blog</h1>
+        <p className={base.lead}>
+          {posts.length ? "Digital marketing, websites and WhatsApp, explained simply." : "The first post is coming soon."}
+        </p>
+      </div>
+      {shown.length > 0 && (
+        <div className={`${base.wrap} ${s.list}`}>
+          <ul>
+            {shown.map((post, i) => {
+              const newest = page === 1 && i === 0;
+              return (
+                <li key={post.id} className={newest ? s.newest : undefined}>
+                  <Link className={s.card} href={`/blog/${post.slug}`}>
+                    <PostPhoto
+                      photo={post.photo}
+                      first={newest}
+                      sizes={newest ? "(min-width: 800px) 55vw, 90vw" : "(min-width: 1080px) 30vw, (min-width: 640px) 45vw, 90vw"}
+                    />
+                    <div>
+                      <time className={s.date} dateTime={post.publishedAt}>{postDate(post.publishedAt)}</time>
+                      <h2>{post.title}</h2>
+                      <p>{post.excerpt}</p>
+                    </div>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+          {last > 1 && (
+            <nav className={s.pages} aria-label="Blog pages">
+              {page > 1 ? <Link href={page === 2 ? "/blog" : `/blog?page=${page - 1}`}>Newer posts</Link> : <span />}
+              {page < last && <Link href={`/blog?page=${page + 1}`}>Older posts</Link>}
+            </nav>
+          )}
+        </div>
+      )}
+    </>
+  );
+}
