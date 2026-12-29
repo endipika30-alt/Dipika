@@ -18,7 +18,7 @@
 
 .grid h3 {
   margin: 0;
-  color: var(--color-sand);
+  color: var(--color-highlight);
   font-size: clamp(1.25rem, 1.5vw, 1.5rem);
   font-weight: 400;
   letter-spacing: -0.015em;
@@ -35,6 +35,5 @@
 
 @media (min-width: 1100px) {
   .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(28px, 2.6vw, 48px); }
-  .grid h3 { min-height: 2.3em; }
   .grid p { flex: 1; }
 }

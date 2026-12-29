@@ -7,6 +7,8 @@
   --color-pale: #f1ecd8;
   --color-mid: #5b7577;
   --color-paper: #ffffff;
+  /* Bright yellow for words that must stand out on the dark blue */
+  --color-highlight: #ffc90a;
 }
 
 html { scroll-behavior: smooth; scroll-padding-top: 76px; }
