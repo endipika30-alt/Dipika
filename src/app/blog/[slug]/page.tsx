@@ -54,7 +54,7 @@ export default async function PostPage({ params }: Props) {
       <Link className={s.back} href="/blog">All Posts</Link>
       <h1 className={base.title}>{post.title}</h1>
       <time className={s.date} dateTime={post.publishedAt}>{postDate(post.publishedAt)}</time>
-      {post.photo && <PostPhoto photo={post.photo} alt={post.title} sizes="(min-width: 800px) 46rem, 90vw" first />}
+      {post.photo && <PostPhoto photo={post.photo} alt={post.title} sizes="(min-width: 800px) 46rem, 90vw" first whole />}
       <div className={s.text}><PostText node={text} /></div>
       <div className={s.end}>
         <a className={`${base.button} ${s.share}`} href={`https://wa.me/?text=${encodeURIComponent(`${post.title}\n${link}`)}`}>

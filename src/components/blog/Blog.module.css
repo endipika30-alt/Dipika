@@ -4,13 +4,15 @@
   position: relative;
   display: grid;
   place-items: center;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 5 / 3;
   overflow: hidden;
   border-radius: 28px;
   background: var(--color-pale);
   color: var(--color-deep);
 }
 .photo img { object-fit: cover; }
+.whole { aspect-ratio: auto; }
+.whole img { width: 100%; height: auto; max-height: 85svh; object-fit: contain; }
 .photo svg { width: 28%; height: auto; }
 
 .date { display: block; color: var(--color-mid); font-size: 0.9375rem; }
