@@ -1,0 +1,75 @@
+import Image from "next/image";
+import Link from "next/link";
+import b from "@/components/layout/Button.module.css";
+import { Go } from "@/components/layout/Go";
+import { services, type Service } from "@/lib/services";
+import { site } from "@/lib/site";
+import { More } from "../shared/More";
+import base from "../shared/Section.module.css";
+import { content } from "./content";
+import s from "./ServicePage.module.css";
+
+/** One service on its own page. The words are in content.tsx. */
+export function ServicePage({ service }: { service: Service }) {
+  const { headline, lead, included, about, questions } = content[service.slug];
+  const chat = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(`Hi Dipika, I want to know more about ${service.title}.`)}`;
+
+  return (
+    <>
+      <section className={`${base.wrap} ${s.hero}`} data-pointer aria-labelledby="service-title">
+        <div>
+          <Link className={base.label} href="/services">My Services</Link>
+          <h1 id="service-title" className={base.title}>{headline}</h1>
+          <p className={base.lead}>{lead}</p>
+          <div className={s.actions}>
+            <Link className={b.dark} href="/contact">Get Started<Go /></Link>
+            <a className={b.light} href={chat}>Chat on WhatsApp<Go /></a>
+          </div>
+        </div>
+        <div className={s.scene}>
+          <Image src={`/home/${service.art}.webp`} alt={service.title} width={480} height={480} sizes="(min-width: 900px) 400px, 240px" preload />
+        </div>
+      </section>
+
+      <section className={`${base.wrap} ${s.included}`} aria-labelledby="included-title">
+        <h2 id="included-title" data-reveal>{included.title}</h2>
+        <ul>
+          {included.items.map(([name, text]) => (
+            <li key={name} data-reveal data-pointer data-card>
+              <h3>{name}</h3>
+              <p>{text}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <More title={about.title}>{about.text}</More>
+
+      <section className={`${base.wrap} ${s.questions}`} aria-labelledby="questions-title">
+        <div data-reveal data-pointer data-card="dark">
+          <h2 id="questions-title">Common Questions</h2>
+          <dl>
+            {questions.map(([question, answer]) => (
+              <div key={question}>
+                <dt>{question}</dt>
+                <dd>{answer}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      <nav className={`${base.wrap} ${s.others}`} aria-labelledby="others-title">
+        <h2 id="others-title" data-reveal>Explore My Other Services</h2>
+        <ul>
+          {services.filter(({ slug }) => slug !== service.slug).map(({ slug, title, art }) => (
+            <li key={slug} data-reveal data-pointer data-card>
+              <Image src={`/home/${art}.webp`} alt="" width={480} height={480} sizes="80px" />
+              <Link className={b.more} href={`/services/${slug}`}>{title}<Go /></Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </>
+  );
+}

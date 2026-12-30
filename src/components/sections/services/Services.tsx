@@ -1,37 +1,25 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
+import b from "@/components/layout/Button.module.css";
+import { Go } from "@/components/layout/Go";
 import { Ribbon } from "@/components/layout/Ribbon";
+import { services, type Service } from "@/lib/services";
 import { useSectionMotion } from "../shared/useSectionMotion";
 import base from "../shared/Section.module.css";
 import s from "./Services.module.css";
 
-const services = [
-  {
-    title: "Digital Marketing",
-    art: "target",
-    text: "Grow your brand visibility, reach your ideal audience, generate quality leads, and increase conversions with strategic Digital Marketing.",
-    tags: ["SEO", "Social Media Marketing", "Google Ads", "Facebook & Instagram Ads"],
-  },
-  {
-    title: "Website Development",
-    art: "browser",
-    text: "Get a professional, responsive, and user-friendly website designed to represent your business and convert visitors into customers.",
-    tags: ["Business Websites", "E-Commerce", "WordPress", "Custom Websites"],
-  },
-  {
-    title: "Website Designing",
-    art: "design",
-    text: "Beautiful designs meet functionality. Create a stunning online identity with attractive layouts and seamless user experiences.",
-    tags: ["UI/UX Design", "Landing Pages", "Responsive Design", "Website Redesign"],
-  },
-  {
-    title: "WhatsApp API Solutions",
-    art: "chat",
-    text: "Automate customer communication, streamline business conversations, and improve customer engagement using WhatsApp Business API solutions.",
-    tags: ["WhatsApp Automation", "Chatbots", "Bulk Messaging", "Automated Notifications"],
-  },
-];
+const summaries: Record<Service["slug"], string> = {
+  "digital-marketing":
+    "Grow your brand visibility, reach your ideal audience, generate quality leads, and increase conversions with strategic Digital Marketing.",
+  "website-development":
+    "Get a professional, responsive, and user-friendly website designed to represent your business and convert visitors into customers.",
+  "website-designing":
+    "Beautiful designs meet functionality. Create a stunning online identity with attractive layouts and seamless user experiences.",
+  "whatsapp-api-solutions":
+    "Automate customer communication, streamline business conversations, and improve customer engagement using WhatsApp Business API solutions.",
+};
 
 export function Services() {
   const root = useSectionMotion<HTMLElement>();
@@ -54,16 +42,17 @@ export function Services() {
       <div className={s.details}>
         <div className={`${base.wrap} ${s.inner}`}>
           <div className={s.grid}>
-            {services.map(({ title, text, tags, art }) => (
-              <article key={title} id={title.toLowerCase().replaceAll(" ", "-")} data-reveal data-pointer data-card>
+            {services.map(({ slug, title, tags, art }) => (
+              <article key={slug} data-reveal data-pointer data-card>
                 <Image src={`/home/${art}.webp`} alt={title} width={480} height={480} sizes="220px" />
                 <h2>{title}</h2>
-                <p>{text}</p>
+                <p>{summaries[slug]}</p>
                 <ul>
                   {tags.map((tag) => (
                     <li key={tag}>{tag}</li>
                   ))}
                 </ul>
+                <Link className={`${b.more} ${s.more}`} href={`/services/${slug}`}><span>Learn More<span className="sr-only"> About {title}</span></span><Go /></Link>
               </article>
             ))}
           </div>

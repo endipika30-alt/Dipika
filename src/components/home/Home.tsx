@@ -5,6 +5,7 @@ import { Go } from "@/components/layout/Go";
 import { Icon } from "@/components/layout/Icon";
 import { Motion } from "@/components/layout/Motion";
 import { Ribbon } from "@/components/layout/Ribbon";
+import { services, type Service } from "@/lib/services";
 import s from "./Home.module.css";
 
 const badges = [
@@ -24,12 +25,12 @@ const audience = [
   ["tools", "Service-Based Businesses"],
 ] as const;
 
-const services = [
-  { art: "target", title: "Digital Marketing", text: "SEO, Social Media Marketing, Google Ads, and Facebook & Instagram Ads." },
-  { art: "browser", title: "Website Development", text: "Business websites, e\u2011commerce, WordPress, and custom websites." },
-  { art: "design", title: "Website Designing", text: "UI/UX design, landing pages, responsive design, and website redesign." },
-  { art: "chat", title: "WhatsApp API Solutions", text: "WhatsApp automation, chatbots, bulk messaging, and notifications." },
-];
+const summaries: Record<Service["slug"], string> = {
+  "digital-marketing": "SEO, Social Media Marketing, Google Ads, and Facebook & Instagram Ads.",
+  "website-development": "Business websites, e\u2011commerce, WordPress, and custom websites.",
+  "website-designing": "UI/UX design, landing pages, responsive design, and website redesign.",
+  "whatsapp-api-solutions": "WhatsApp automation, chatbots, bulk messaging, and notifications.",
+};
 
 const reasons = [
   ["target", "Customized Strategies", "Solutions designed according to your business goals."],
@@ -103,12 +104,12 @@ export function Home() {
           <h2 id="services-title">Complete Digital Solutions for Your Business</h2>
           <p>From building your website to promoting your brand online, I offer everything you need to grow your business digitally.</p>
           <ul>
-            {services.map(({ art: name, title, text }) => (
+            {services.map(({ slug, art: name, title }) => (
               <li key={name} data-pointer data-card>
                 <Image src={art(name)} alt={title} width={480} height={480} sizes="200px" />
                 <h3>{title}</h3>
-                <p>{text}</p>
-                <Link className={b.more} href={`/services#${title.toLowerCase().replaceAll(" ", "-")}`}><span>Learn More<span className={s.unseen}> About {title}</span></span><Go /></Link>
+                <p>{summaries[slug]}</p>
+                <Link className={b.more} href={`/services/${slug}`}><span>Learn More<span className="sr-only"> About {title}</span></span><Go /></Link>
               </li>
             ))}
           </ul>

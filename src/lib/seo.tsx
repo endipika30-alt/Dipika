@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { services as list, type Service } from "./services";
 import { site } from "./site";
 
 /** The picture shown when a link to the site is shared. */
@@ -24,23 +25,15 @@ const person = {
   knowsAbout: ["SEO", "Social Media Marketing", "Google Ads", "Facebook & Instagram Ads", "Website Development", "Website Designing", "WhatsApp Business API"],
 };
 
-const service = (name: string, path: string, offers: string[]) => ({
+const services = list.map(({ slug, title, tags }) => ({
   "@type": "Service",
-  "@id": `${site.url}/services#${path}`,
-  name,
-  url: `${site.url}/services#${path}`,
-  serviceType: offers,
+  "@id": `${site.url}/services/${slug}#service`,
+  name: title,
+  url: `${site.url}/services/${slug}`,
+  serviceType: tags,
   areaServed: { "@type": "City", name: site.address.city },
-  provider: { "@id": `${site.url}/#business` },
-});
-
-/** The four services for Google. Keep them the same as the cards on the Services page. */
-const services = [
-  service("Digital Marketing", "digital-marketing", ["SEO", "Social Media Marketing", "Google Ads", "Facebook & Instagram Ads"]),
-  service("Website Development", "website-development", ["Business Websites", "E-Commerce", "WordPress", "Custom Websites"]),
-  service("Website Designing", "website-designing", ["UI/UX Design", "Landing Pages", "Responsive Design", "Website Redesign"]),
-  service("WhatsApp API Solutions", "whatsapp-api-solutions", ["WhatsApp Automation", "Chatbots", "Bulk Messaging", "Automated Notifications"]),
-];
+  provider: { "@type": "ProfessionalService", "@id": `${site.url}/#business`, name: `${site.name} – ${site.role}`, url: site.url },
+}));
 
 /** Business details for Google. Only facts that are also on the site. */
 export const businessData = {
@@ -84,6 +77,24 @@ export function pageData(path: string, name: string, about?: "services" | "perso
       },
       ...(about === "services" ? services : []),
       ...(about === "person" ? [{ "@type": "ProfilePage", url: `${site.url}${path}`, mainEntity: person }] : []),
+    ],
+  };
+}
+
+/** Google's data for one service's own page. */
+export function serviceData({ slug, title }: Service) {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: site.url },
+          { "@type": "ListItem", position: 2, name: "Services", item: `${site.url}/services` },
+          { "@type": "ListItem", position: 3, name: title, item: `${site.url}/services/${slug}` },
+        ],
+      },
+      ...services.filter((s) => s.name === title),
     ],
   };
 }
