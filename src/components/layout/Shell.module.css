@@ -20,7 +20,7 @@
 
 /* Header */
 .header { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 80px; padding-inline: var(--side); background: color-mix(in srgb, #fff 88%, transparent); backdrop-filter: blur(14px); }
-.brand { display: inline-flex; align-items: center; gap: 12px; color: var(--color-deep); font-size: 1.375rem; font-weight: 700; letter-spacing: -0.02em; text-decoration: none; }
+.brand { font-family: var(--font-headline), sans-serif; display: inline-flex; align-items: center; gap: 12px; color: var(--color-deep); font-size: 1.375rem; font-weight: 700; letter-spacing: -0.02em; text-decoration: none; }
 .brand svg { color: var(--color-highlight); }
 .nav { display: flex; align-items: center; gap: clamp(16px, 2.4vw, 34px); }
 .nav a:not(.cta), .footer nav a { padding-block: 10px; color: var(--color-deep); font-size: 0.9375rem; text-decoration: none; }

@@ -33,6 +33,8 @@ body {
   overflow-x: clip;
 }
 
+h1, h2, h3, dt { font-family: var(--font-headline), var(--font-site), sans-serif; }
+
 main { flex: 1 0 auto; }
 
 :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-radius: 4px; }

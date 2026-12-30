@@ -2,7 +2,7 @@
 /* Moving band of services */
 .ribbon { display: flex; width: 106%; margin: clamp(4px, 1vw, 14px) -3% clamp(40px, 4.4vw, 60px); rotate: -1.6deg; background: var(--color-band); overflow: hidden; }
 .ribbon ul { display: flex; flex: none; animation: ribbon 46s linear infinite; }
-.ribbon li { display: flex; align-items: center; padding-block: 16px; color: #fff; font-size: clamp(1rem, 1.5vw, 1.25rem); font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; }
+.ribbon li { display: flex; align-items: center; padding-block: 16px; color: #fff; font-family: var(--font-headline), sans-serif; font-size: clamp(1rem, 1.5vw, 1.25rem); font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; }
 .ribbon li::after { content: ""; width: 20px; height: 20px; margin-inline: 26px; background: var(--color-bright); clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%); }
 .ribbon:hover ul { animation-play-state: paused; }
 @keyframes ribbon { to { transform: translateX(-100%); } }

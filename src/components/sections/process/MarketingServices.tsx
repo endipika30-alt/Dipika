@@ -25,7 +25,7 @@ export function MarketingServices() {
   return (
     <section aria-labelledby="marketing-title">
       <div className={base.wrap}>
-        <h2 data-reveal id="marketing-title" className={base.title}>My Process for Digital&nbsp;Marketing&nbsp;Services</h2>
+        <h2 data-reveal id="marketing-title" className={base.title}>My Process for Digital Marketing Services</h2>
         <p className={base.lead}>
           Every service follows the same four steps, but the work inside each one is different. Here is what I do for your business.
         </p>
