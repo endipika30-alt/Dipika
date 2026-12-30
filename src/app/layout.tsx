@@ -17,6 +17,8 @@ export const metadata: Metadata = {
     images: [shareImage],
   },
   twitter: { card: "summary_large_image" },
+  // Proves to Google Search Console that this site is yours. Keep it, or Google forgets.
+  verification: { google: "r1P88bfGeKwr8G-U8Cgr_ThqHOUTmGBHpYZXEFoCqnQ" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
