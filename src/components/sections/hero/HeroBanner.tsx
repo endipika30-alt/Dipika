@@ -26,7 +26,7 @@ export function HeroBanner() {
     >
       <div className={s.inner}>
         <div className={s.copy}>
-          <p className={s.label}>DIGITAL MARKETING &amp; WEB SOLUTIONS</p>
+          <p className={s.label}>Digital Marketing &amp; Web Solutions</p>
           <h1 id="hero-title" className={s.title}>
             <span className={s.line}><span>Let&rsquo;s Grow </span></span>
             <span className={s.line}><span>Your Business </span></span>
@@ -41,14 +41,14 @@ export function HeroBanner() {
             their brand digitally.
           </p>
           <p className={s.text}>
-            From digital marketing and website development to WhatsApp API integration, I provide
+            From Digital Marketing and Website Development to WhatsApp API Integration, I provide
             complete digital solutions to take your business to the next level.
           </p>
           <div className={s.actions}>
             <Link className={s.primary} href="/contact">Get Started</Link>
             <Link className={s.secondary} href="/services">Explore My Services</Link>
           </div>
-          <p className={s.partner}>Your Growth Partner in the Digital World.</p>
+          <p className={s.partner}>Your Growth Partner In The Digital World.</p>
         </div>
         <div className={s.scene}>
           <HeroScene />

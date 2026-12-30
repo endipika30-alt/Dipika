@@ -7,19 +7,19 @@ import { pageMeta } from "@/lib/seo";
 export const metadata = pageMeta(
   "/services",
   "Digital Marketing, Website & WhatsApp API Services | Dipika, Delhi",
-  "SEO, social media marketing, Google Ads, Facebook and Instagram ads, website development, website designing and WhatsApp API solutions for your business.",
+  "SEO, Social Media Marketing, Google Ads, Facebook and Instagram Ads, Website Development, Website Designing and WhatsApp API Solutions for your business.",
 );
 
 export default function Page() {
   return (
     <>
       <Services />
-      <More title="Which service does your business need?">
+      <More title="Which Service Does Your Business Need?">
         <p>
-          If people can&rsquo;t find you on Google, start with SEO. I work on the words, titles, and pages of your website so that search engines understand what you offer. Google Ads and Facebook and Instagram ads are useful when you want to reach people in a chosen area, such as Delhi, while your SEO is still growing.
+          If people can&rsquo;t find you on Google, start with SEO. I work on the words, titles, and pages of your website so that search engines understand what you offer. Google Ads and Facebook and Instagram Ads are useful when you want to reach people in a chosen area, such as Delhi, while your SEO is still growing.
         </p>
         <p>
-          If you don&rsquo;t have a website, or your old one is hard to use on a phone, begin with website designing and website development. Designing decides how the pages look and read. Development turns that design into a working website, from a single landing page to an online store.
+          If you don&rsquo;t have a website, or your old one is hard to use on a phone, begin with Website Designing and Website Development. Designing decides how the pages look and read. Development turns that design into a working website, from a single Landing Page to an online store.
         </p>
         <p>
           If you answer the same questions on WhatsApp every day, the WhatsApp Business API can help. It can send automatic replies, order updates, and reminders to customers who have agreed to get them. Not sure where to begin? Read <Link href="/why-me">why businesses can choose me</Link> and <Link href="/process">how my work process goes</Link>, or <Link href="/contact">contact me on WhatsApp or email</Link> and I will suggest a first step.

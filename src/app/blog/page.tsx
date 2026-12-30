@@ -17,7 +17,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
   const page = Number((await searchParams).page ?? 1);
   const later = Number.isInteger(page) && page > 1;
   const url = later ? `/blog?page=${page}` : "/blog";
-  const title = later ? `Daily Blog: News, Trends and Answers, page ${page} | Dipika` : "Daily Blog: News, Trends and Simple Answers | Dipika";
+  const title = later ? `Daily Blog: News, Trends And Answers, page ${page} | Dipika` : "Daily Blog: News, Trends And Simple Answers | Dipika";
   const description = "Daily updates in simple words. Read about news, social media, festivals, technology and online business on Dipika's blog.";
   return {
     title,
@@ -68,14 +68,14 @@ export default async function BlogPage({ searchParams }: Props) {
           </ul>
           {last > 1 && (
             <nav className={s.pages} aria-label="Blog pages">
-              {page > 1 ? <Link href={page === 2 ? "/blog" : `/blog?page=${page - 1}`}>Newer posts</Link> : <span />}
-              {page < last && <Link href={`/blog?page=${page + 1}`}>Older posts</Link>}
+              {page > 1 ? <Link href={page === 2 ? "/blog" : `/blog?page=${page - 1}`}>Newer Posts</Link> : <span />}
+              {page < last && <Link href={`/blog?page=${page + 1}`}>Older Posts</Link>}
             </nav>
           )}
         </div>
       )}
       {page === 1 && (
-        <More title="What you will find on this blog">
+        <More title="What You Will Find On This Blog">
           <p>
             Welcome to my blog! Here I share daily updates in simple words. You can read about news, social media, festivals, technology, online business, and other useful things.
           </p>
@@ -83,7 +83,7 @@ export default async function BlogPage({ searchParams }: Props) {
             Every post is short and easy to understand. If something new happens on WhatsApp, Instagram, or Google, I tell you what changed and what it means for you. For news, I also add the link where I read it.
           </p>
           <p>
-            I&rsquo;m Dipika, a <Link href="/about">digital marketer in Delhi</Link>. I also help businesses grow online. You can visit my <Link href="/">home page</Link>, see my <Link href="/services">SEO, website, and WhatsApp services</Link>, read <Link href="/why-me">why you should work with me</Link>, or see <Link href="/process">how I work, step by step</Link>.
+            I&rsquo;m Dipika, a <Link href="/about">Digital Marketer in Delhi</Link>. I also help businesses grow online. You can visit my <Link href="/">home page</Link>, see my <Link href="/services">SEO, Website, and WhatsApp API Services</Link>, read <Link href="/why-me">why you should work with me</Link>, or see <Link href="/process">how I work, step by step</Link>.
           </p>
           <p>
             Do you want to read about a topic? <Link href="/contact">Send me a message</Link>. I may write about it in my next post.

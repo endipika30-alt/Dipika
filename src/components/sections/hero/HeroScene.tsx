@@ -87,7 +87,7 @@ export function HeroScene() {
           <rect x="176" y="624" width="288" height="90" fill={SKY} />
           <rect x="176" y="616" width="288" height="14" fill={INK} />
           <rect x="222" y="646" width="196" height="42" rx="21" fill={PAPER} />
-          <text x="320" y="674.5" textAnchor="middle" fontSize="17" fontWeight="400" fill={TEXT}>Order now</text>
+          <text x="320" y="674.5" textAnchor="middle" fontSize="17" fontWeight="400" fill={TEXT}>Order Now</text>
           {/* Window search bar */}
           <rect x="188" y="326" width="212" height="46" rx="23" fill="#ffffff" stroke={INK} strokeWidth="3" />
           <circle cx="211" cy="347" r="8" fill="none" stroke={SKY_DEEP} strokeWidth="4" />
@@ -95,7 +95,7 @@ export function HeroScene() {
           <text data-search x="234" y="357" fontSize="16" fontWeight="400" fill={TEXT}>shop near me</text>
         </g>
         <rect x="280" y="58" width="80" height="16" rx="8" fill={INK} />
-        <text x="320" y="138" textAnchor="middle" fontSize="30" fontWeight="400" fill={TEXT}>Your shop</text>
+        <text x="320" y="138" textAnchor="middle" fontSize="30" fontWeight="400" fill={TEXT}>Your Shop</text>
         {garland.map((g, i) => (
           <circle key={i} cx={g.x} cy={g.y} r="8.5" fill={i % 2 ? SKY : INK} />
         ))}

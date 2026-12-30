@@ -5,12 +5,12 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: "Digital Marketer & Web Designer in Delhi | Dipika",
+  title: "Digital Marketer & Web Designer In Delhi | Dipika",
   description:
-    "Dipika is a digital marketer in Shalimar Bagh, Delhi. SEO, social media, Google and Facebook ads, websites and WhatsApp API solutions for your business.",
+    "Dipika is a Digital Marketer in Shalimar Bagh, Delhi. SEO, Social Media Marketing, Google Ads, Facebook Ads, websites and WhatsApp API Solutions for your business.",
   openGraph: {
     title: "Dipika | Digital Marketing & Web Solutions",
-    description: "Let's grow your business digitally!",
+    description: "Let's Grow Your Business Digitally!",
     type: "website",
     locale: "en_IN",
     siteName: site.name,

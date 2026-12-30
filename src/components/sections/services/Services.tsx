@@ -9,7 +9,7 @@ const services = [
   {
     title: "Digital Marketing",
     Art: MegaphoneArt,
-    text: "Grow your brand visibility, reach your ideal audience, generate quality leads, and increase conversions with strategic digital marketing.",
+    text: "Grow your brand visibility, reach your ideal audience, generate quality leads, and increase conversions with strategic Digital Marketing.",
     tags: ["SEO", "Social Media Marketing", "Google Ads", "Facebook & Instagram Ads"],
   },
   {
@@ -39,9 +39,9 @@ export function Services() {
     <section ref={root} id="services" aria-labelledby="services-title">
       <div className={`${base.wrap} ${s.head}`}>
         <div>
-          <p className={base.label}>OUR SERVICES</p>
+          <p className={base.label}>Our Services</p>
           <h1 id="services-title" className={base.title}>
-            Complete Digital Solutions for Your Business
+            Complete Digital Solutions For Your Business
           </h1>
         </div>
         <p className={s.lead}>

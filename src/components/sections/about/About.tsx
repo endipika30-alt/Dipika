@@ -55,7 +55,7 @@ export function About() {
           </div>
           <div className={s.missionMore}>
             <p>
-              I believe digital marketing should be easy to understand, not only something for big
+              I believe Digital Marketing should be easy to understand, not only something for big
               brands. So I explain every step in simple words and plan around your goals.
             </p>
             <p>

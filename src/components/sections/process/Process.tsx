@@ -27,7 +27,7 @@ const steps: { title: string; text: string; plant: ReactNode }[] = [
     plant: <path data-part d="M96 208c0-22 22-34 48-30 2 24-20 40-48 30z" fill={D} />,
   },
   {
-    title: "Plan the Strategy",
+    title: "Plan The Strategy",
     text: "Create a customized digital roadmap according to your requirements.",
     plant: <>{stem(160)}{leafL(172, 0.7)}{leafR(164, 0.7)}</>,
   },

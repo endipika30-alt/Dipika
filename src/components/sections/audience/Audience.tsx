@@ -21,7 +21,7 @@ export function Audience() {
     <section ref={root} id="who" className={s.audience} aria-labelledby="who-title">
       <div className={base.wrap}>
         <p className={base.label}>Who Can Work With Me?</p>
-        <h2 id="who-title" className={base.title}>Digital Solutions for Every Business</h2>
+        <h2 id="who-title" className={base.title}>Digital Solutions For Every Business</h2>
         <p className={base.lead}>
           I help different types of businesses establish and strengthen their digital presence.
         </p>

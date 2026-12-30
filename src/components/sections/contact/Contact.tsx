@@ -10,7 +10,7 @@ export function Contact() {
         <div>
           <h1 id="contact-title" className={base.title}>Let&rsquo;s Talk About Your Business!</h1>
           <p className={base.lead}>
-            Have a project in mind? Looking for someone to manage your digital marketing, build
+            Have a project in mind? Looking for someone to manage your Digital Marketing, build
             your website, or automate your WhatsApp communication?
           </p>
           <p className={s.love}>I&rsquo;d love to hear from you!</p>
