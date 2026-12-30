@@ -1,0 +1,43 @@
+import base from "../shared/Section.module.css";
+import s from "./MarketingServices.module.css";
+
+const services = [
+  {
+    name: "SEO",
+    text: "I check how your website appears on Google and which words your customers search for. Then I improve your page titles, content, and links, and track which searches bring visitors.",
+  },
+  {
+    name: "Social Media Marketing",
+    text: "I study your current pages and the people you want to reach. Then I plan the topics, create the posts, and see which ones get the best response.",
+  },
+  {
+    name: "Google Ads",
+    text: "I help you choose the right search words, area, and daily budget. Once the ads are running, I check which ones bring calls and enquiries, and adjust the rest.",
+  },
+  {
+    name: "Facebook & Instagram Ads",
+    text: "I select the audience by location, age, and interests, and prepare the ad text and design. Then I compare the results and suggest where your budget works best.",
+  },
+];
+
+/** What the four steps mean for each Digital Marketing service. */
+export function MarketingServices() {
+  return (
+    <section aria-labelledby="marketing-title">
+      <div className={base.wrap}>
+        <h2 id="marketing-title" className={base.title}>My Process for Digital&nbsp;Marketing&nbsp;Services</h2>
+        <p className={base.lead}>
+          Every service follows the same four steps, but the work inside each one is different. Here is what I do for your business.
+        </p>
+        <dl className={s.list}>
+          {services.map(({ name, text }) => (
+            <div key={name}>
+              <dt>{name}</dt>
+              <dd>{text}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  );
+}

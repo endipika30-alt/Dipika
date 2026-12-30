@@ -72,6 +72,9 @@ export function Process() {
       <div className={base.wrap}>
         <p className={base.label}>My Work Process</p>
         <h1 id="process-title" className={base.title}>Turning Your Ideas Into Digital Success</h1>
+        <p className={base.lead}>
+          This is how I plan and manage Digital Marketing Services for your business, from the first conversation to regular improvement.
+        </p>
         <ol className={s.steps}>
           {steps.map(({ title, text }, i) => (
             <li key={title}>
