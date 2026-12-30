@@ -1,5 +1,6 @@
 /* Shared by every section: side space, headings and the main button. */
-.wrap { width: 100%; padding: clamp(40px, 4.6vw, 68px) var(--side); }
+/* :where() lets a section change this spacing, whatever order the files load in. */
+:where(.wrap) { width: 100%; padding: clamp(40px, 4.6vw, 68px) var(--side); }
 
 /* A rounded box with a colour of its own. Add it to a section. */
 .panel { margin-inline: var(--side); border-radius: 26px; background: linear-gradient(200deg, var(--color-sand), var(--color-pale)); }

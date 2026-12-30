@@ -3,17 +3,18 @@ import { More } from "@/components/sections/shared/More";
 import { MarketingServices } from "@/components/sections/process/MarketingServices";
 import { Process } from "@/components/sections/process/Process";
 import { NextPage } from "@/components/sections/shared/NextPage";
-import { pageMeta } from "@/lib/seo";
+import { StructuredData, pageData, pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta(
   "/process",
-  "My Digital Marketing Process | Dipika, Digital Marketer in Delhi",
+  "My Digital Marketing Process | Dipika, Delhi",
   "My four-step process for Digital Marketing Services: SEO, Social Media Marketing, Google Ads, and Facebook & Instagram Ads for businesses in Delhi.",
 );
 
 export default function Page() {
   return (
     <>
+      <StructuredData data={pageData("/process", "Process")} />
       <Process />
       <MarketingServices />
       <More title="A Closer Look at Each Step">

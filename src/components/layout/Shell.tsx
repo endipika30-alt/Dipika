@@ -24,6 +24,7 @@ export function Shell({ children }: { children: ReactNode }) {
             <a href={`tel:+${site.whatsapp}`} aria-label="Call"><Icon name="phone" /></a>
             <a href={`mailto:${site.email}`} aria-label="Email"><Icon name="mail" /></a>
           </div>
+          <p>{site.name}, Digital Marketer in {site.location}</p>
         </footer>
       </div>
     </div>

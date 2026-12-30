@@ -2,19 +2,20 @@ import Link from "next/link";
 import { More } from "@/components/sections/shared/More";
 import { Services } from "@/components/sections/services/Services";
 import { NextPage } from "@/components/sections/shared/NextPage";
-import { pageMeta } from "@/lib/seo";
+import { StructuredData, pageData, pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta(
   "/services",
-  "Digital Marketing, Website & WhatsApp API Services | Dipika, Delhi",
-  "SEO, Social Media Marketing, Google Ads, Facebook and Instagram Ads, Website Development, Website Designing and WhatsApp API Solutions for your business.",
+  "Digital Marketing & Website Services in Delhi | Dipika",
+  "SEO, Social Media Marketing, Google Ads, Facebook & Instagram Ads, Website Development, Website Designing, and WhatsApp API Solutions in Delhi.",
 );
 
 export default function Page() {
   return (
     <>
+      <StructuredData data={pageData("/services", "Services", "services")} />
       <Services />
-      <More title="Choosing the Right Service for Your Business">
+      <More title="Digital Marketing and Website Services in Delhi">
         <p>
           If people can&rsquo;t find you on Google, start with SEO. I work on the words, titles, and pages of your website so that search engines understand what you offer. Google Ads and Facebook and Instagram Ads are useful when you want to reach people in a chosen area, such as Delhi, while your SEO is still growing.
         </p>

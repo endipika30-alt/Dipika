@@ -2,7 +2,7 @@ import Link from "next/link";
 import { More } from "@/components/sections/shared/More";
 import { WhyMe } from "@/components/sections/why/WhyMe";
 import { NextPage } from "@/components/sections/shared/NextPage";
-import { pageMeta } from "@/lib/seo";
+import { StructuredData, pageData, pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta(
   "/why-me",
@@ -13,8 +13,9 @@ export const metadata = pageMeta(
 export default function Page() {
   return (
     <>
+      <StructuredData data={pageData("/why-me", "Why Me")} />
       <WhyMe />
-      <More title="Marketing Tailored to Your Business">
+      <More title="A Digital Marketer for Businesses in Delhi">
         <p>
           Every business in Delhi has different customers. A clinic wants appointments, a clothing brand wants orders, and a property dealer wants enquiries. One plan cannot suit them all, so I begin with your goal and choose the Digital Marketing that fits it.
         </p>

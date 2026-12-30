@@ -1,0 +1,5 @@
+/* Own styles on purpose: importing the shared section styles here changes their order on other pages. */
+.page { padding: clamp(40px, 4.6vw, 68px) var(--side); }
+.page h1 { max-width: 15em; margin: 0; font-size: clamp(1.75rem, 3.3vw, 2.75rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.17; }
+.page p { max-width: 36em; margin: 20px 0 28px; color: var(--color-mid); font-size: 1.0625rem; line-height: 1.65; }
+.page p a { color: var(--color-highlight); }

@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: "Digital Marketer & Web Designer in Delhi | Dipika",
   description:
-    "Dipika is a Digital Marketer in Shalimar Bagh, Delhi. SEO, Social Media Marketing, Google Ads, Facebook Ads, websites and WhatsApp API Solutions for your business.",
+    "Dipika is a Digital Marketer in Shalimar Bagh, Delhi, offering SEO, Social Media Marketing, Google Ads, Facebook Ads, websites, and WhatsApp API Solutions.",
   openGraph: {
     title: "Dipika | Digital Marketing & Web Solutions",
     description: "Let's Grow Your Business Digitally!",

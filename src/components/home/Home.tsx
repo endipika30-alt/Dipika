@@ -77,7 +77,7 @@ export function Home() {
             <path className={s.dash} d="M392 26C470 60 560 130 556 250S500 430 410 496" />
             <circle cx="392" cy="26" r="6" /><circle cx="410" cy="496" r="6" /><circle cx="104" cy="96" r="6" /><circle cx="40" cy="410" r="4" />
           </svg>
-          <Image className={s.megaphone} src={art("megaphone")} alt="" width={1100} height={1100} sizes="(min-width: 900px) 520px, 80vw" preload />
+          <Image className={s.megaphone} src={art("megaphone")} alt="Green and white megaphone for Digital Marketing" width={1100} height={1100} sizes="(min-width: 900px) 520px, 80vw" preload />
           <ul className={s.badges} aria-label="What I can help with">
             {badges.map(([icon, name]) => (
               <li key={name}><i><Icon name={icon} /></i>{name}</li>
@@ -105,10 +105,10 @@ export function Home() {
           <ul>
             {services.map(({ art: name, title, text }) => (
               <li key={name} data-pointer data-card>
-                <Image src={art(name)} alt="" width={480} height={480} sizes="200px" />
+                <Image src={art(name)} alt={title} width={480} height={480} sizes="200px" />
                 <h3>{title}</h3>
                 <p>{text}</p>
-                <Link className={b.more} href="/services" aria-label={`Learn more about ${title}`}>Learn More<Go /></Link>
+                <Link className={b.more} href={`/services#${title.toLowerCase().replaceAll(" ", "-")}`}><span>Learn More<span className={s.unseen}> About {title}</span></span><Go /></Link>
               </li>
             ))}
           </ul>

@@ -55,8 +55,8 @@ export function Services() {
         <div className={`${base.wrap} ${s.inner}`}>
           <div className={s.grid}>
             {services.map(({ title, text, tags, art }) => (
-              <article key={title} data-reveal data-pointer data-card>
-                <Image src={`/home/${art}.webp`} alt="" width={480} height={480} sizes="220px" />
+              <article key={title} id={title.toLowerCase().replaceAll(" ", "-")} data-reveal data-pointer data-card>
+                <Image src={`/home/${art}.webp`} alt={title} width={480} height={480} sizes="220px" />
                 <h2>{title}</h2>
                 <p>{text}</p>
                 <ul>

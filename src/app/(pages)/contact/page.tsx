@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { More } from "@/components/sections/shared/More";
 import { Contact } from "@/components/sections/contact/Contact";
-import { businessData, StructuredData, pageMeta } from "@/lib/seo";
+import { businessData, StructuredData, pageData, pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta(
   "/contact",
@@ -12,6 +12,7 @@ export const metadata = pageMeta(
 export default function Page() {
   return (
     <>
+      <StructuredData data={pageData("/contact", "Contact")} />
       <StructuredData data={businessData} />
       <Contact />
       <More title="What to Include in Your First Message">

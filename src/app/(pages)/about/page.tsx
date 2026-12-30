@@ -2,7 +2,7 @@ import Link from "next/link";
 import { More } from "@/components/sections/shared/More";
 import { About } from "@/components/sections/about/About";
 import { NextPage } from "@/components/sections/shared/NextPage";
-import { pageMeta } from "@/lib/seo";
+import { StructuredData, pageData, pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta(
   "/about",
@@ -13,6 +13,7 @@ export const metadata = pageMeta(
 export default function Page() {
   return (
     <>
+      <StructuredData data={pageData("/about", "About", "person")} />
       <About />
       <More title="My Approach to Digital Marketing">
         <p>

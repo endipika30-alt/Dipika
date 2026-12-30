@@ -14,7 +14,33 @@ export function pageMeta(path: string, title: string, description: string): Meta
   };
 }
 
-const person = { "@type": "Person", "@id": `${site.url}/#dipika`, name: site.name, jobTitle: "Digital Marketer", url: site.url };
+const person = {
+  "@type": "Person",
+  "@id": `${site.url}/#dipika`,
+  name: site.name,
+  jobTitle: "Digital Marketer",
+  url: `${site.url}/about`,
+  image: `${site.url}${site.photo || shareImage.url}`,
+  knowsAbout: ["SEO", "Social Media Marketing", "Google Ads", "Facebook & Instagram Ads", "Website Development", "Website Designing", "WhatsApp Business API"],
+};
+
+const service = (name: string, path: string, offers: string[]) => ({
+  "@type": "Service",
+  "@id": `${site.url}/services#${path}`,
+  name,
+  url: `${site.url}/services#${path}`,
+  serviceType: offers,
+  areaServed: { "@type": "City", name: site.address.city },
+  provider: { "@id": `${site.url}/#business` },
+});
+
+/** The four services for Google. Keep them the same as the cards on the Services page. */
+const services = [
+  service("Digital Marketing", "digital-marketing", ["SEO", "Social Media Marketing", "Google Ads", "Facebook & Instagram Ads"]),
+  service("Website Development", "website-development", ["Business Websites", "E-Commerce", "WordPress", "Custom Websites"]),
+  service("Website Designing", "website-designing", ["UI/UX Design", "Landing Pages", "Responsive Design", "Website Redesign"]),
+  service("WhatsApp API Solutions", "whatsapp-api-solutions", ["WhatsApp Automation", "Chatbots", "Bulk Messaging", "Automated Notifications"]),
+];
 
 /** Business details for Google. Only facts that are also on the site. */
 export const businessData = {
@@ -37,14 +63,30 @@ export const businessData = {
         postalCode: site.address.pin,
         addressCountry: "IN",
       },
+      areaServed: { "@type": "City", name: site.address.city },
       founder: { "@id": person["@id"] },
-      makesOffer: ["Digital Marketing", "Website Development", "Website Designing", "WhatsApp API Solutions"].map((name) => ({
-        "@type": "Offer",
-        itemOffered: { "@type": "Service", name },
-      })),
+      makesOffer: services.map(({ name, url }) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name, url } })),
     },
   ],
 };
+
+/** Tells Google where a page sits (Home > Page), plus the services or person it is about. */
+export function pageData(path: string, name: string, about?: "services" | "person") {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: site.url },
+          { "@type": "ListItem", position: 2, name, item: `${site.url}${path}` },
+        ],
+      },
+      ...(about === "services" ? services : []),
+      ...(about === "person" ? [{ "@type": "ProfilePage", url: `${site.url}${path}`, mainEntity: person }] : []),
+    ],
+  };
+}
 
 export function postData(post: { title: string; excerpt: string; photo: string; publishedAt: string; updatedAt: string }, link: string) {
   return {
