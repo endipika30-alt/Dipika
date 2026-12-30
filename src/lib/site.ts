@@ -14,5 +14,5 @@ export const site = {
   address: { area: "Shalimar Bagh", city: "Delhi", pin: "110088" },
   /** Put your photo in the public folder, then write its name. Example: "/dipika.jpg"
    *  Until then, About shows a drawing of a shop. */
-  photo: "",
+  photo: "/dipika.jpg",
 };
