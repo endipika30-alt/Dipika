@@ -9,7 +9,7 @@ export function Footer() {
       <div className={s.footInner}>
         <div>
           <Link className={s.brand} href="/"><Mark />{site.name}</Link>
-          <p>Your Growth Partner In The Digital World.</p>
+          <p>Your Growth Partner in the Digital World.</p>
         </div>
         <p className={s.sign}>Connect. Collaborate. Grow.</p>
       </div>

@@ -16,7 +16,7 @@ const services = [
     title: "Website Development",
     Art: BrowserArt,
     text: "Get a professional, responsive, and user-friendly website designed to represent your business and convert visitors into customers.",
-    tags: ["Business Websites", "E-commerce", "WordPress", "Custom Websites"],
+    tags: ["Business Websites", "E-Commerce", "WordPress", "Custom Websites"],
   },
   {
     title: "Website Designing",
@@ -39,9 +39,9 @@ export function Services() {
     <section ref={root} id="services" aria-labelledby="services-title">
       <div className={`${base.wrap} ${s.head}`}>
         <div>
-          <p className={base.label}>Our Services</p>
+          <p className={base.label}>My Services</p>
           <h1 id="services-title" className={base.title}>
-            Complete Digital Solutions For Your Business
+            Complete Digital Solutions for Your Business
           </h1>
         </div>
         <p className={s.lead}>

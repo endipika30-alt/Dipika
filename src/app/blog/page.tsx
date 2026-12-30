@@ -17,7 +17,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
   const page = Number((await searchParams).page ?? 1);
   const later = Number.isInteger(page) && page > 1;
   const url = later ? `/blog?page=${page}` : "/blog";
-  const title = later ? `Daily Blog: News, Trends And Answers, page ${page} | Dipika` : "Daily Blog: News, Trends And Simple Answers | Dipika";
+  const title = later ? `Daily Blog: News, Trends and Answers, page ${page} | Dipika` : "Daily Blog: News, Trends and Simple Answers | Dipika";
   const description = "Daily updates in simple words. Read about news, social media, festivals, technology and online business on Dipika's blog.";
   return {
     title,
@@ -75,7 +75,7 @@ export default async function BlogPage({ searchParams }: Props) {
         </div>
       )}
       {page === 1 && (
-        <More title="What You Will Find On This Blog">
+        <More title="What You Will Find on This Blog">
           <p>
             Welcome to my blog! Here I share daily updates in simple words. You can read about news, social media, festivals, technology, online business, and other useful things.
           </p>
@@ -86,7 +86,7 @@ export default async function BlogPage({ searchParams }: Props) {
             I&rsquo;m Dipika, a <Link href="/about">Digital Marketer in Delhi</Link>. I also help businesses grow online. You can visit my <Link href="/">home page</Link>, see my <Link href="/services">SEO, Website, and WhatsApp API Services</Link>, read <Link href="/why-me">why you should work with me</Link>, or see <Link href="/process">how I work, step by step</Link>.
           </p>
           <p>
-            Do you want to read about a topic? <Link href="/contact">Send me a message</Link>. I may write about it in my next post.
+            Is there a topic you would like to read about? <Link href="/contact">Send me a message</Link>. I may write about it in my next post.
           </p>
         </More>
       )}

@@ -10,7 +10,7 @@ const links = [
   ["Home", "/"],
   ["About", "/about"],
   ["Services", "/services"],
-  ["Why me", "/why-me"],
+  ["Why Me", "/why-me"],
   ["Process", "/process"],
   ["Blog", "/blog"],
 ];

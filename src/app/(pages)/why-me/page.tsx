@@ -6,7 +6,7 @@ import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta(
   "/why-me",
-  "Why Work With Dipika? | Digital Marketer In Delhi",
+  "Why Work With Dipika? | Digital Marketer in Delhi",
   "Customized strategies, a creative approach, transparent communication and dedicated support, with a focus on leads, engagement and business growth.",
 );
 
@@ -14,9 +14,9 @@ export default function Page() {
   return (
     <>
       <WhyMe />
-      <More title="Marketing That Fits Your Business">
+      <More title="Marketing Tailored to Your Business">
         <p>
-          Every business in Delhi has different customers. A clinic wants appointments, a clothing brand wants orders, and a property dealer wants enquiries. One plan cannot suit all of them, so I begin with your goal and choose the Digital Marketing that fits it.
+          Every business in Delhi has different customers. A clinic wants appointments, a clothing brand wants orders, and a property dealer wants enquiries. One plan cannot suit them all, so I begin with your goal and choose the Digital Marketing that fits it.
         </p>
         <p>
           I also think you should always know what is being done and why. I explain my suggestions in simple words, without heavy technical terms. If something is not clear, you can ask me directly, because I am the person doing the work. You can read more <Link href="/about">about me and my mission</Link>.

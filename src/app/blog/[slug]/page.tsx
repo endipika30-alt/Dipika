@@ -58,7 +58,7 @@ export default async function PostPage({ params }: Props) {
       <div className={s.text}><PostText node={text} /></div>
       <div className={s.end}>
         <a className={`${base.button} ${s.share}`} href={`https://wa.me/?text=${encodeURIComponent(`${post.title}\n${link}`)}`}>
-          Share On WhatsApp
+          Share on WhatsApp
         </a>
         <Link className={s.back} href="/contact">Let&rsquo;s Connect</Link>
       </div>
