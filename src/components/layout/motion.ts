@@ -1,19 +1,20 @@
 /**
- * Movement on the Home page. The movement itself is in Home.module.css; this only tells it
- * when a section comes into view (data-seen) and where the mouse is (--px, --mx and so on).
+ * Movement on the pages. The movement itself is in the CSS files; this only tells it
+ * which [data-reveal] blocks are still further down (data-wait), when they come into view (data-seen) and where the mouse is (--px, --mx and so on).
  * Without this, or when a visitor prefers reduced motion, everything is simply visible and still.
  */
 export function startMotion(root: HTMLElement) {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return () => {};
 
   const sections = [...root.querySelectorAll<HTMLElement>("[data-reveal]")];
-  // Whatever is already on screen stays as it is, so nothing blinks.
-  sections.forEach((el) => el.getBoundingClientRect().top < innerHeight * 0.9 && el.setAttribute("data-seen", ""));
+  // Only blocks below the screen wait. Whatever is already visible stays as it is, so nothing blinks.
+  sections.forEach((el) => el.setAttribute(el.getBoundingClientRect().top < innerHeight * 0.9 ? "data-seen" : "data-wait", ""));
   root.setAttribute("data-motion", "");
   const seen = new IntersectionObserver(
     (entries) =>
       entries.forEach((e) => {
         if (!e.isIntersecting) return;
+        e.target.removeAttribute("data-wait");
         e.target.setAttribute("data-seen", "");
         seen.unobserve(e.target);
       }),
@@ -38,6 +39,7 @@ export function startMotion(root: HTMLElement) {
   return () => {
     seen.disconnect();
     root.removeEventListener("pointermove", move);
+    sections.forEach((el) => el.removeAttribute("data-wait"));
     root.removeAttribute("data-motion");
   };
 }

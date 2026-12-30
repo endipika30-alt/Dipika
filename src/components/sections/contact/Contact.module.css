@@ -23,3 +23,8 @@
 @media (min-width: 900px) {
   .inner { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(40px, 5vw, 72px); align-items: center; }
 }
+
+.card .chat { width: fit-content; margin-top: 28px; color: var(--color-on-bright); text-decoration: none; animation: pulse 2.6s ease-out infinite; }
+@keyframes pulse { from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-bright) 65%, transparent); } 70%, to { box-shadow: 0 0 0 18px transparent; } }
+.art { animation: bob 5s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(-12px) rotate(-3deg); } }

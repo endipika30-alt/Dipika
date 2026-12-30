@@ -11,3 +11,5 @@
   .list svg { width: 92px; }
 }
 @media (min-width: 1000px) { .list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+.section { position: relative; }

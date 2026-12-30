@@ -80,21 +80,6 @@
 .strip > span { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: var(--color-bright); color: var(--color-on-bright); }
 .strip p { flex: 1 1 240px; }
 .strip strong { display: block; color: var(--color-deep); font-size: 1.125rem; font-weight: 600; }
-/* Moving band of services */
-.ribbon { display: flex; width: 106%; margin: clamp(4px, 1vw, 14px) -3% clamp(40px, 4.4vw, 60px); rotate: -1.6deg; background: var(--color-band); overflow: hidden; }
-.ribbon ul { display: flex; flex: none; animation: ribbon 46s linear infinite; }
-.ribbon li { display: flex; align-items: center; padding-block: 16px; color: #fff; font-size: clamp(1rem, 1.5vw, 1.25rem); font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; }
-.ribbon li::after { content: ""; width: 20px; height: 20px; margin-inline: 26px; background: var(--color-bright); clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%); }
-.ribbon:hover ul { animation-play-state: paused; }
-@keyframes ribbon { to { transform: translateX(-100%); } }
-
-/* Line at the top that shows how far down the page you are */
-.progress { display: none; }
-@supports (animation-timeline: scroll()) {
-  .progress { display: block; position: fixed; inset: 0 0 auto; z-index: 30; height: 4px; background: var(--color-bright); transform-origin: 0 0; animation: progress linear both; animation-timeline: scroll(root); }
-}
-@keyframes progress { from { transform: scaleX(0); } }
-
 /* Banner: the headline wipes in, then the line under it is drawn and the megaphone swings in */
 .line { animation: wipe 0.8s cubic-bezier(0.65, 0, 0.2, 1) backwards; }
 .line:nth-child(2) { animation-delay: 0.12s; }
@@ -121,25 +106,17 @@
 .badges li:nth-child(4) { animation-delay: 1.15s; }
 @keyframes pop { from { scale: 0; } }
 
-/* Cards lean towards the mouse, and a light follows it */
-.services li { position: relative; isolation: isolate; overflow: hidden; }
-.services li::before, .band::before, .why ul::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--color-bright) 75%, transparent), transparent); transition: opacity 0.35s; }
-.band::before, .why ul::before { z-index: 0; background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--color-lit) 24%, transparent), transparent); }
+/* A light follows the mouse on the dark boxes */
 .why ul { position: relative; overflow: hidden; }
 .why li { position: relative; }
-@media (hover: hover) {
-  .services li { transition: transform 0.25s ease-out, box-shadow 0.3s, border-color 0.3s; }
-  .services li:hover { transform: perspective(800px) translateY(-8px) rotateX(calc(var(--py, 0) * -12deg)) rotateY(calc(var(--px, 0) * 14deg)); border-color: var(--color-bright); box-shadow: 0 26px 50px color-mix(in srgb, var(--color-deep) 18%, transparent); }
-  .services li:hover::before, .band:hover::before, .why ul:hover::before { opacity: 1; }
-  .services img { transition: transform 0.45s cubic-bezier(0.2, 1.5, 0.4, 1); }
-  .services li:hover img { transform: scale(1.14) rotate(-4deg); }
-}
+.band::before, .why ul::before { content: ""; position: absolute; inset: 0; opacity: 0; background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--color-lit) 24%, transparent), transparent); transition: opacity 0.35s; }
+@media (hover: hover) { .band:hover::before, .why ul:hover::before { opacity: 1; } }
 
-/* Sections come in while scrolling. data-motion and data-seen are set in motion.ts. */
+/* Sections come in while scrolling. data-motion and data-seen are set in layout/motion.ts. */
 .home[data-motion] [data-reveal] :is(h2, .label, li, .split > p, img), .home[data-motion] .services > p, .home[data-motion] .text p, .home[data-motion] .strip { transition: opacity 0.7s, translate 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), scale 0.8s cubic-bezier(0.2, 1.3, 0.4, 1), transform 0.25s ease-out, box-shadow 0.3s, border-color 0.3s; }
-.home[data-motion] [data-reveal]:not([data-seen]) :is(h2, .label, li, .split > p), .home[data-motion] .services:not([data-seen]) > p, .home[data-motion] .text:not([data-seen]) p { opacity: 0; translate: 0 44px; }
-.home[data-motion] [data-reveal]:not([data-seen]) li img { scale: 0.5; }
-.home[data-motion] .strip:not([data-seen]) { opacity: 0; scale: 0.94; }
+.home[data-motion] [data-reveal][data-wait] :is(h2, .label, li, .split > p), .home[data-motion] .services[data-wait] > p, .home[data-motion] .text[data-wait] p { opacity: 0; translate: 0 44px; }
+.home[data-motion] [data-reveal][data-wait] li img { scale: 0.5; }
+.home[data-motion] .strip[data-wait] { opacity: 0; scale: 0.94; }
 .home[data-motion] [data-reveal] li:nth-child(2), .home[data-motion] .text p:nth-child(2) { transition-delay: 0.1s, 0.1s, 0.1s, 0s, 0s, 0s; }
 .home[data-motion] [data-reveal] li:nth-child(3), .home[data-motion] .text p:nth-child(3) { transition-delay: 0.2s, 0.2s, 0.2s, 0s, 0s, 0s; }
 .home[data-motion] [data-reveal] li:nth-child(4) { transition-delay: 0.3s, 0.3s, 0.3s, 0s, 0s, 0s; }
@@ -147,7 +124,7 @@
 .home[data-motion] .why[data-seen] li path { animation: draw 1.4s 0.3s ease-out backwards; }
 
 /* The bulb switches on, and light runs along the lines */
-.home[data-motion] .band:not([data-seen]) img { filter: brightness(0.25); }
+.home[data-motion] .band[data-wait] img { filter: brightness(0.25); }
 .home[data-motion] .band[data-seen] img { animation: switch-on 1.5s 0.35s both; }
 @keyframes switch-on { 0%, 22%, 34% { filter: brightness(0.25); } 18%, 28% { filter: brightness(1.1); } 60% { filter: brightness(1.35); } 100% { filter: brightness(1); } }
 .net .light { stroke-width: 2.5; stroke-opacity: 0.95; stroke-linecap: round; stroke-dasharray: 0.07 0.93; animation: run 5s linear infinite; }
@@ -189,5 +166,4 @@
 @media (prefers-reduced-motion: reduce) {
   .home *, .home *::before { animation: none !important; transition: none !important; translate: none !important; }
   .orbit .runner, .net .light { display: none; }
-  .ribbon { overflow-x: auto; }
 }

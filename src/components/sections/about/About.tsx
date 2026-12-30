@@ -2,6 +2,8 @@
 
 import Image from "next/image";
 import { site } from "@/lib/site";
+import { Icon } from "@/components/layout/Icon";
+import { Ribbon } from "@/components/layout/Ribbon";
 import { useSectionMotion } from "../shared/useSectionMotion";
 import base from "../shared/Section.module.css";
 import { ShopArt } from "./ShopArt";
@@ -15,12 +17,15 @@ export function About() {
   return (
     <section ref={root} id="about" aria-labelledby="about-title">
       <div className={`${base.wrap} ${s.inner}`}>
+        <div className={s.frame} data-pointer>
         <div className={s.portrait}>
           {site.photo ? (
             <Image src={site.photo} alt="Dipika" fill sizes="(min-width: 800px) 40vw, 90vw" />
           ) : (
             <ShopArt />
           )}
+        </div>
+          <i><Icon name="search" /></i><i><Icon name="share" /></i><i><Icon name="chat" /></i>
         </div>
         <div className={s.copy}>
           <p className={base.label}>About Me</p>
@@ -43,7 +48,8 @@ export function About() {
           </p>
         </div>
       </div>
-      <div className={s.mission}>
+      <Ribbon />
+      <div className={s.mission} data-reveal data-pointer data-card="dark">
         <div className={`${base.wrap} ${s.missionInner}`}>
           <div>
             <h2 className={s.missionLabel}>My Mission</h2>

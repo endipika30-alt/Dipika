@@ -1,3 +1,5 @@
+import b from "@/components/layout/Button.module.css";
+import { Go } from "@/components/layout/Go";
 import Image from "next/image";
 import { site } from "@/lib/site";
 import base from "../shared/Section.module.css";
@@ -17,7 +19,7 @@ export function Contact() {
           <p className={s.love}>I&rsquo;d love to hear from you!</p>
           <Image className={s.art} src="/home/chat.webp" alt="" width={480} height={480} sizes="260px" />
         </div>
-        <div className={s.card}>
+        <div className={s.card} data-pointer data-card="dark">
           <p className={s.name}>{site.name}</p>
           <p>{site.role}</p>
           <dl>
@@ -42,6 +44,7 @@ export function Contact() {
               <dd>{site.location}</dd>
             </div>
           </dl>
+          {site.whatsapp && <a className={`${b.bright} ${s.chat}`} href={`https://wa.me/${site.whatsapp}`}>Chat on WhatsApp<Go /></a>}
         </div>
       </div>
     </section>

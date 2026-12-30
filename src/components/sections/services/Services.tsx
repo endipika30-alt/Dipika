@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { Ribbon } from "@/components/layout/Ribbon";
 import { useSectionMotion } from "../shared/useSectionMotion";
 import base from "../shared/Section.module.css";
 import s from "./Services.module.css";
@@ -49,11 +50,12 @@ export function Services() {
           grow your business digitally.
         </p>
       </div>
+      <Ribbon />
       <div className={s.details}>
         <div className={`${base.wrap} ${s.inner}`}>
-          <div className={s.grid} data-stagger>
+          <div className={s.grid}>
             {services.map(({ title, text, tags, art }) => (
-              <article key={title}>
+              <article key={title} data-reveal data-pointer data-card>
                 <Image src={`/home/${art}.webp`} alt="" width={480} height={480} sizes="220px" />
                 <h2>{title}</h2>
                 <p>{text}</p>

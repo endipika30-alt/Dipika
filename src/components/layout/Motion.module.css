@@ -1,0 +1,57 @@
+/* Movement that all pages share. data-motion, data-wait and data-seen are set in motion.ts. */
+/* Moving band of services */
+.ribbon { display: flex; width: 106%; margin: clamp(4px, 1vw, 14px) -3% clamp(40px, 4.4vw, 60px); rotate: -1.6deg; background: var(--color-band); overflow: hidden; }
+.ribbon ul { display: flex; flex: none; animation: ribbon 46s linear infinite; }
+.ribbon li { display: flex; align-items: center; padding-block: 16px; color: #fff; font-size: clamp(1rem, 1.5vw, 1.25rem); font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; }
+.ribbon li::after { content: ""; width: 20px; height: 20px; margin-inline: 26px; background: var(--color-bright); clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%); }
+.ribbon:hover ul { animation-play-state: paused; }
+@keyframes ribbon { to { transform: translateX(-100%); } }
+
+/* Line at the top that shows how far down the page you are */
+.progress { display: none; }
+@supports (animation-timeline: scroll()) {
+  .progress { display: block; position: fixed; inset: 0 0 auto; z-index: 30; height: 4px; background: var(--color-bright); transform-origin: 0 0; animation: progress linear both; animation-timeline: scroll(root); }
+}
+@keyframes progress { from { transform: scaleX(0); } }
+
+/* Cards lean towards the mouse, and a light follows it */
+.root [data-card] { position: relative; isolation: isolate; overflow: hidden; }
+.root [data-card]::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--color-bright) 75%, transparent), transparent); transition: opacity 0.35s; }
+.root [data-card="dark"]::before { background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--color-lit) 26%, transparent), transparent); }
+@media (hover: hover) {
+  .root [data-card] { transition: transform 0.25s ease-out, box-shadow 0.3s, border-color 0.3s; }
+  .root [data-card]:hover { transform: perspective(800px) translateY(-8px) rotateX(calc(var(--py, 0) * -8deg)) rotateY(calc(var(--px, 0) * 9deg)); border-color: var(--color-bright); box-shadow: 0 26px 50px color-mix(in srgb, var(--color-deep) 18%, transparent); }
+  .root [data-card="flat"]:hover { transform: translateY(-6px); }
+  .root [data-card="dark"]:hover { transform: perspective(1100px) rotateX(calc(var(--py, 0) * -7deg)) rotateY(calc(var(--px, 0) * 8deg)); }
+  .root [data-card]:hover::before { opacity: 1; }
+  .root [data-card] :is(img, svg) { transition: transform 0.45s cubic-bezier(0.2, 1.5, 0.4, 1); }
+  .root [data-card]:not([data-card="flat"]):hover > :is(img, svg) { transform: scale(1.12) rotate(-4deg); }
+  .root [data-card="flat"]:hover img { transform: scale(1.05); }
+}
+
+/* Headline of a page: it wipes in, the lines after it rise */
+.page h1 { animation: wipe 0.9s cubic-bezier(0.65, 0, 0.2, 1) backwards; }
+.page h1 + p { animation: rise 0.7s 0.35s ease-out backwards; }
+@keyframes wipe { from { clip-path: inset(-10% 100% -20% -2%); } to { clip-path: inset(-10% -4% -20% -2%); } }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+
+/* Blocks further down rise in while scrolling */
+.page[data-motion] [data-reveal] { transition: opacity 0.7s, translate 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.25s ease-out, box-shadow 0.3s, border-color 0.3s; }
+.page[data-motion] [data-reveal][data-wait] { opacity: 0; translate: 0 52px; }
+.page[data-motion] [data-reveal]:nth-child(even) { transition-delay: 0.12s, 0.12s, 0s, 0s, 0s; }
+
+/* Drawing beside a headline */
+.art { position: absolute; top: clamp(8px, 2vw, 24px); right: var(--side); display: none; width: 250px; height: 250px; pointer-events: none; }
+.art::before, .art::after { content: ""; position: absolute; inset: 24px; border: 2px solid var(--color-bright); border-radius: 50%; opacity: 0; animation: ring 4s ease-out infinite; }
+.art::after { animation-delay: 2s; }
+.art img { position: relative; width: 100%; height: 100%; filter: drop-shadow(0 22px 22px color-mix(in srgb, var(--color-deep) 20%, transparent)); animation: arrive 0.9s 0.2s cubic-bezier(0.2, 1.4, 0.4, 1) backwards, hover-float 6s 1.1s ease-in-out infinite; }
+@keyframes ring { 0% { transform: scale(0.7); opacity: 0; } 25% { opacity: 0.6; } 100% { transform: scale(1.25); opacity: 0; } }
+@keyframes arrive { from { scale: 0.4; rotate: -30deg; } }
+@keyframes hover-float { 50% { transform: translateY(-12px) rotate(3deg); } }
+@media (min-width: 900px) { .art { display: block; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .root *, .root *::before, .root *::after { animation: none !important; transition: none !important; }
+  .root [data-card]:hover { transform: none; }
+  .ribbon { overflow-x: auto; }
+}

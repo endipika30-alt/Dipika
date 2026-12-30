@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PostPhoto } from "@/components/blog/PostPhoto";
 import s from "@/components/blog/Blog.module.css";
+import { Art } from "@/components/layout/Art";
 import { More } from "@/components/sections/shared/More";
 import base from "@/components/sections/shared/Section.module.css";
 import { postDate, publishedPosts } from "@/lib/blog/posts";
@@ -37,6 +38,7 @@ export default async function BlogPage({ searchParams }: Props) {
   return (
     <>
       <div className={`${base.wrap} ${s.head}`}>
+        <Art name="design" />
         <h1 className={base.title}>Daily Blog</h1>
         <p className={base.lead}>
           Daily updates on news, social media and more, in simple words.
@@ -49,8 +51,8 @@ export default async function BlogPage({ searchParams }: Props) {
             {shown.map((post, i) => {
               const newest = page === 1 && i === 0;
               return (
-                <li key={post.id} className={newest ? s.newest : undefined}>
-                  <Link className={s.card} href={`/blog/${post.slug}`}>
+                <li key={post.id} data-reveal className={newest ? s.newest : undefined}>
+                  <Link data-pointer data-card="flat" className={s.card} href={`/blog/${post.slug}`}>
                     <PostPhoto
                       photo={post.photo}
                       first={newest}

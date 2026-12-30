@@ -7,8 +7,8 @@ export function More({ title, children }: { title: string; children: ReactNode }
   return (
     <section>
       <div className={`${base.wrap} ${s.inner}`}>
-        <h2>{title}</h2>
-        <div className={s.text}>{children}</div>
+        <h2 data-reveal>{title}</h2>
+        <div className={s.text} data-reveal>{children}</div>
       </div>
     </section>
   );

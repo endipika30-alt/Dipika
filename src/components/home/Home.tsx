@@ -3,7 +3,8 @@ import Link from "next/link";
 import b from "@/components/layout/Button.module.css";
 import { Go } from "@/components/layout/Go";
 import { Icon } from "@/components/layout/Icon";
-import { Motion } from "./Motion";
+import { Motion } from "@/components/layout/Motion";
+import { Ribbon } from "@/components/layout/Ribbon";
 import s from "./Home.module.css";
 
 const badges = [
@@ -23,8 +24,6 @@ const audience = [
   ["tools", "Service-Based Businesses"],
 ] as const;
 
-const ribbon = ["SEO", "Social Media Marketing", "Google Ads", "Facebook & Instagram Ads", "Website Development", "Website Designing", "WhatsApp API"];
-
 const services = [
   { art: "target", title: "Digital Marketing", text: "SEO, Social Media Marketing, Google Ads, and Facebook & Instagram Ads." },
   { art: "browser", title: "Website Development", text: "Business websites, e\u2011commerce, WordPress, and custom websites." },
@@ -43,7 +42,6 @@ export function Home() {
 
   return (
     <Motion className={s.home}>
-      <div className={s.progress} aria-hidden="true" />
       <section className={s.hero} data-pointer aria-labelledby="hero-title">
         <div>
           <p className={s.chip}>Digital Marketing &amp; Web Solutions</p>
@@ -89,14 +87,7 @@ export function Home() {
       </section>
 
       <div>
-        {/* The names repeat so that the band never runs out; screen readers hear them once. */}
-        <div className={s.ribbon}>
-          {[0, 1].map((half) => (
-            <ul key={half} aria-hidden={half === 1}>
-              {[...ribbon, ...ribbon].map((name, i) => <li key={i} aria-hidden={i >= ribbon.length}>{name}</li>)}
-            </ul>
-          ))}
-        </div>
+        <Ribbon />
 
         <section className={s.who} data-reveal aria-labelledby="who-title">
           <h2 id="who-title">Digital Solutions for Every Business</h2>
@@ -113,7 +104,7 @@ export function Home() {
           <p>From building your website to promoting your brand online, I offer everything you need to grow your business digitally.</p>
           <ul>
             {services.map(({ art: name, title, text }) => (
-              <li key={name} data-pointer>
+              <li key={name} data-pointer data-card>
                 <Image src={art(name)} alt="" width={480} height={480} sizes="200px" />
                 <h3>{title}</h3>
                 <p>{text}</p>

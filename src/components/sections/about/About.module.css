@@ -31,9 +31,22 @@
     gap: clamp(40px, 5vw, 72px);
     align-items: center;
   }
-  .portrait { max-width: 440px; }
+  .frame { max-width: 440px; }
 }
 
 @media (min-width: 1000px) {
   .missionInner { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: clamp(48px, 5vw, 72px); align-items: start; }
 }
+
+/* Rings and small round icons around the photo */
+.frame { position: relative; width: 100%; max-width: min(420px, 92%); margin-left: 12px; }
+.frame::before, .frame::after { content: ""; position: absolute; inset: -14px; border: 2px dashed var(--color-bright); border-radius: 999px 999px 40px 40px; opacity: 0.7; translate: calc(var(--px, 0) * -18px) calc(var(--py, 0) * -14px); transition: translate 0.6s ease-out; }
+.frame::after { inset: 8% -6% 18% 40%; z-index: -1; border: 0; border-radius: 50%; background: var(--color-sand); }
+.frame .portrait { max-width: none; animation: lift 0.9s cubic-bezier(0.2, 1.2, 0.4, 1) backwards; }
+@keyframes lift { from { transform: translateY(50px) scale(0.92); } }
+.frame i { position: absolute; display: grid; place-items: center; width: 60px; height: 60px; border: 5px solid #fff; border-radius: 50%; background: var(--color-band); color: #fff; box-shadow: 0 10px 24px color-mix(in srgb, var(--color-deep) 22%, transparent); translate: calc(var(--px, 0) * 30px) calc(var(--py, 0) * 24px); transition: translate 0.4s ease-out; animation: pop 0.6s 0.6s cubic-bezier(0.2, 1.6, 0.4, 1) backwards, bob 5s 1.2s ease-in-out infinite; }
+.frame i:nth-of-type(1) { left: -3%; top: 24%; }
+.frame i:nth-of-type(2) { right: -4%; top: 38%; background: var(--color-bright); color: var(--color-on-bright); animation-delay: 0.75s, 1.8s; }
+.frame i:nth-of-type(3) { left: 2%; bottom: 10%; background: var(--color-bright); color: var(--color-on-bright); animation-delay: 0.9s, 0.9s; }
+@keyframes pop { from { scale: 0; } }
+@keyframes bob { 50% { transform: translateY(-10px); } }
