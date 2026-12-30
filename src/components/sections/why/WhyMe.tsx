@@ -92,8 +92,6 @@ const reasons: { title: string; text: string; art: ReactNode }[] = [
   },
 ];
 
-export const TargetArt = () => <svg viewBox="0 0 120 120" aria-hidden="true">{reasons[0].art}</svg>;
-
 export function WhyMe() {
   const root = useSectionMotion<HTMLElement>();
 

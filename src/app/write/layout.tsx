@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { connection } from "next/server";
-import { Mark } from "@/components/layout/Header";
+import { Mark } from "@/components/layout/Mark";
 import { isLoggedIn } from "@/lib/blog/session";
 import { logout } from "./actions";
 import s from "@/components/blog/Write.module.css";

@@ -1,0 +1,20 @@
+/* Buttons and arrow links, used on every page. */
+.dark, .light, .bright, .more { display: inline-flex; align-items: center; gap: 12px; color: var(--color-deep); font-weight: 600; font-size: 0.9375rem; text-decoration: none; white-space: nowrap; }
+.dark, .light, .bright { min-height: 52px; padding: 0 12px 0 20px; border-radius: 14px; justify-content: space-between; transition: transform 0.2s; }
+.dark { background: var(--color-band); color: #fff; }
+.light { border: 1px solid var(--color-line); background: #fff; }
+.bright { background: var(--color-bright); color: var(--color-on-bright); }
+.dark i, .light i, .bright i, .more i { display: grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--color-bright); color: var(--color-on-bright); transition: transform 0.2s; }
+.light i { background: none; color: var(--color-highlight); box-shadow: inset 0 0 0 1.5px var(--color-highlight); }
+.bright i { background: var(--color-band); color: #fff; }
+.more { min-height: 44px; }
+.more i { background: var(--color-highlight); color: #fff; }
+.dark i svg, .light i svg, .bright i svg, .more i svg { width: 16px; height: 16px; stroke-width: 2.4; }
+
+@media (hover: hover) {
+  .dark:hover, .light:hover, .bright:hover { transform: translateY(-3px); }
+  .more:hover i { transform: translateX(4px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dark, .light, .bright, .dark:hover, .light:hover, .bright:hover { transform: none; transition: none; }
+}

@@ -18,14 +18,15 @@
 .date { display: block; color: var(--color-mid); font-size: 0.9375rem; }
 
 /* Blog list */
-.head { padding-block: clamp(44px, 6vw, 92px) clamp(32px, 4vw, 56px); }
+.head { padding-bottom: clamp(24px, 3vw, 36px); }
 .list { padding-top: 0; }
-.list ul { display: grid; gap: clamp(40px, 4.5vw, 72px) clamp(24px, 3vw, 48px); margin: 0; padding: 0; list-style: none; }
+.list ul { display: grid; gap: 18px; margin: 0; padding: 0; list-style: none; }
 .list li { min-width: 0; }
-.card { display: block; color: inherit; text-decoration: none; }
+.card { display: block; height: 100%; padding: 14px 14px 22px; border: 1px solid var(--color-line); border-radius: 24px; background: #fff; color: inherit; text-decoration: none; }
+.card > div:last-child { padding-inline: 8px; }
 .card .photo { margin-bottom: 20px; border-radius: 20px; }
-.card h2 { margin: 6px 0 0; font-size: clamp(1.125rem, 1.29vw, 1.25rem); font-weight: 400; letter-spacing: -0.01em; line-height: 1.2; overflow-wrap: anywhere; }
-.card p { margin: 10px 0 0; overflow-wrap: anywhere; }
+.card h2 { margin: 6px 0 0; font-size: 1.1875rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.2; overflow-wrap: anywhere; }
+.card p { margin: 10px 0 0; color: var(--color-mid); overflow-wrap: anywhere; }
 
 @media (min-width: 640px) { .list ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1080px) { .list ul { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
@@ -33,8 +34,8 @@
 /* The newest post gets the full width */
 @media (min-width: 800px) {
   .list .newest { grid-column: 1 / -1; }
-  .newest .card { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 72px); align-items: center; }
-  .newest .card .photo { margin: 0; border-radius: 28px; }
+  .newest .card { display: grid; padding: 18px; background: linear-gradient(200deg, var(--color-sand), var(--color-pale)); border: 0; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 40px); align-items: center; }
+  .newest .card .photo { margin: 0; }
   .newest h2 { font-size: clamp(1.4375rem, 2.05vw, 2rem); line-height: 1.17; }
   .newest p { font-size: clamp(0.9375rem, 1.11vw, 1.0625rem); line-height: 1.5; }
 }
@@ -48,13 +49,13 @@
 .pages a, .back { color: inherit; text-decoration: underline; text-decoration-color: var(--color-sand); text-decoration-thickness: 3px; text-underline-offset: 6px; }
 
 /* One post */
-.article { max-width: calc(46rem + 2 * max(20px, 5vw)); padding-top: clamp(32px, 4vw, 60px); }
+.article { max-width: calc(46rem + 2 * var(--side)); margin-inline: auto; padding-top: clamp(32px, 4vw, 60px); }
 .article h1 { max-width: none; margin: 28px 0 14px; font-size: clamp(1.5625rem, 2.58vw, 2.375rem); overflow-wrap: anywhere; }
 .article .photo { margin-top: 32px; }
 
 .text { margin-top: 36px; font-size: clamp(0.9375rem, 1.11vw, 1.0625rem); line-height: 1.7; overflow-wrap: anywhere; }
 .text p { margin: 0 0 1.1em; }
-.text h2 { margin: 1.7em 0 0.5em; font-size: 1.5em; font-weight: 400; letter-spacing: -0.01em; line-height: 1.25; }
+.text h2 { margin: 1.7em 0 0.5em; font-size: 1.5em; font-weight: 600; letter-spacing: -0.01em; line-height: 1.25; }
 .text strong { font-weight: 700; }
 .text a { color: var(--color-highlight); text-decoration: underline; text-underline-offset: 4px; }
 .text ul, .text ol { margin: 0 0 1.1em; padding-left: 1.4em; }

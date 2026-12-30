@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { site } from "@/lib/site";
 import base from "../shared/Section.module.css";
 import s from "./Contact.module.css";
@@ -14,6 +15,7 @@ export function Contact() {
             your website, or automate your WhatsApp communication?
           </p>
           <p className={s.love}>I&rsquo;d love to hear from you!</p>
+          <Image className={s.art} src="/home/chat.webp" alt="" width={480} height={480} sizes="260px" />
         </div>
         <div className={s.card}>
           <p className={s.name}>{site.name}</p>

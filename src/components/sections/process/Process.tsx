@@ -68,7 +68,7 @@ export function Process() {
   const root = useSectionMotion<HTMLElement>();
 
   return (
-    <section ref={root} id="process" className={s.process} aria-labelledby="process-title">
+    <section ref={root} id="process" className={base.panel} aria-labelledby="process-title">
       <div className={base.wrap}>
         <p className={base.label}>My Work Process</p>
         <h1 id="process-title" className={base.title}>Turning Your Ideas Into Digital Success</h1>

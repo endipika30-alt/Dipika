@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import { shareImage } from "@/lib/seo";
 import { site } from "@/lib/site";
 import "./globals.css";
+
+const font = Plus_Jakarta_Sans({ subsets: ["latin"], display: "swap", variable: "--font-site" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -23,7 +26,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN">
+    <html lang="en-IN" className={font.variable}>
       <body>{children}</body>
     </html>
   );

@@ -1,4 +1,5 @@
-.next { padding-block: clamp(36px, 3.6vw, 60px); text-align: right; }
-.next a { display: inline-block; color: var(--color-highlight); font-size: clamp(1.125rem, 1.5vw, 1.5rem); line-height: 1.3; text-decoration: underline transparent 2px; text-underline-offset: 6px; transition: text-decoration-color 0.2s; }
-.next span { display: block; color: var(--color-deep); font-size: 0.9375rem; }
-@media (hover: hover) { .next a:hover { text-decoration-color: currentColor; } }
+.next { margin: 0 var(--side) clamp(20px, 2vw, 28px); }
+.next a { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 20px clamp(20px, 2.6vw, 34px); border-radius: 22px; background: linear-gradient(90deg, var(--color-sand), var(--color-pale)); color: var(--color-deep); font-size: clamp(1.125rem, 1.5vw, 1.375rem); font-weight: 600; line-height: 1.3; text-decoration: none; }
+.next small { display: block; color: var(--color-mid); font-size: 0.9375rem; font-weight: 400; }
+.next i { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--color-band); color: #fff; transition: transform 0.2s; }
+@media (hover: hover) { .next a:hover i { transform: translateX(5px); } }

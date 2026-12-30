@@ -1,49 +1,17 @@
-/* Shared by every section: page width, side space and headings. */
-.wrap {
-  width: 100%;
-  max-width: 1680px;
-  margin-inline: auto;
-  padding: clamp(56px, 6vw, 104px) max(20px, 5vw);
-}
+/* Shared by every section: side space, headings and the main button. */
+.wrap { width: 100%; padding: clamp(40px, 4.6vw, 68px) var(--side); }
 
-.label { margin: 0 0 14px; font-size: clamp(0.9375rem, 1vw, 1rem); font-weight: 400; line-height: 1.4; }
+/* A rounded box with a colour of its own. Add it to a section. */
+.panel { margin-inline: var(--side); border-radius: 26px; background: linear-gradient(200deg, var(--color-sand), var(--color-pale)); }
+section.panel:first-child { margin-top: 12px; }
+.panel > .wrap { padding-inline: clamp(22px, 3.4vw, 48px); }
 
-.title {
-  max-width: 14em;
-  margin: 0;
-  font-size: clamp(1.5625rem, 2.58vw, 2.625rem);
-  font-weight: 700;
-  letter-spacing: -0.015em;
-  line-height: 1.17;
-  text-wrap: balance;
-}
+.label { display: inline-block; margin: 0 0 18px; padding: 7px 14px; border-radius: 10px; background: linear-gradient(90deg, var(--color-sand), var(--color-pale)); color: var(--color-highlight); font-size: 0.875rem; font-weight: 600; line-height: 1.6; }
+.panel .label { background: #fff; }
 
-.lead {
-  max-width: 34em;
-  margin: 20px 0 0;
-  font-size: clamp(0.9375rem, 1.11vw, 1.0625rem);
-  line-height: 1.5;
-}
+.title { max-width: 15em; margin: 0; font-size: clamp(1.75rem, 3.3vw, 2.75rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.17; text-wrap: balance; }
+.lead { max-width: 36em; margin: 20px 0 0; color: var(--color-mid); font-size: 1.0625rem; line-height: 1.65; }
 
-.button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 54px;
-  padding: 0 34px;
-  border-radius: 14px;
-  background: var(--color-highlight);
-  color: var(--color-paper);
-  font-size: 0.9375rem;
-  font-weight: 400;
-  text-decoration: none;
-  transition: transform 0.2s, background-color 0.2s, color 0.2s;
-}
-
-@media (hover: hover) {
-  .button:hover { transform: translateY(-3px); background: var(--color-deep); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .button, .button:hover { transform: none; transition: none; }
-}
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; border-radius: 14px; background: var(--color-band); color: #fff; font-size: 0.9375rem; font-weight: 600; text-decoration: none; transition: transform 0.2s; }
+@media (hover: hover) { .button:hover { transform: translateY(-3px); } }
+@media (prefers-reduced-motion: reduce) { .button, .button:hover { transform: none; transition: none; } }

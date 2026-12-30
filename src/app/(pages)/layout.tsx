@@ -1,12 +1,9 @@
-import { Footer } from "@/components/layout/Footer";
-import { Header } from "@/components/layout/Header";
+import { Shell } from "@/components/layout/Shell";
 
 export default function PagesLayout({ children }: { children: React.ReactNode }) {
   return (
-    <>
-      <Header />
+    <Shell>
       <main>{children}</main>
-      <Footer />
-    </>
+    </Shell>
   );
 }

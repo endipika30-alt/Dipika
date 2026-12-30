@@ -1,32 +1,32 @@
 "use client";
 
+import Image from "next/image";
 import { useSectionMotion } from "../shared/useSectionMotion";
 import base from "../shared/Section.module.css";
-import { BrowserArt, ChatArt, MegaphoneArt, PenArt } from "./ServiceArt";
 import s from "./Services.module.css";
 
 const services = [
   {
     title: "Digital Marketing",
-    Art: MegaphoneArt,
+    art: "target",
     text: "Grow your brand visibility, reach your ideal audience, generate quality leads, and increase conversions with strategic Digital Marketing.",
     tags: ["SEO", "Social Media Marketing", "Google Ads", "Facebook & Instagram Ads"],
   },
   {
     title: "Website Development",
-    Art: BrowserArt,
+    art: "browser",
     text: "Get a professional, responsive, and user-friendly website designed to represent your business and convert visitors into customers.",
     tags: ["Business Websites", "E-Commerce", "WordPress", "Custom Websites"],
   },
   {
     title: "Website Designing",
-    Art: PenArt,
+    art: "design",
     text: "Beautiful designs meet functionality. Create a stunning online identity with attractive layouts and seamless user experiences.",
     tags: ["UI/UX Design", "Landing Pages", "Responsive Design", "Website Redesign"],
   },
   {
     title: "WhatsApp API Solutions",
-    Art: ChatArt,
+    art: "chat",
     text: "Automate customer communication, streamline business conversations, and improve customer engagement using WhatsApp Business API solutions.",
     tags: ["WhatsApp Automation", "Chatbots", "Bulk Messaging", "Automated Notifications"],
   },
@@ -52,9 +52,9 @@ export function Services() {
       <div className={s.details}>
         <div className={`${base.wrap} ${s.inner}`}>
           <div className={s.grid} data-stagger>
-            {services.map(({ title, text, tags, Art }) => (
+            {services.map(({ title, text, tags, art }) => (
               <article key={title}>
-                <Art />
+                <Image src={`/home/${art}.webp`} alt="" width={480} height={480} sizes="220px" />
                 <h2>{title}</h2>
                 <p>{text}</p>
                 <ul>

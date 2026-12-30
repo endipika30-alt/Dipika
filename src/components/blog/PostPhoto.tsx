@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Mark } from "@/components/layout/Header";
+import { Mark } from "@/components/layout/Mark";
 import s from "./Blog.module.css";
 
 /** The post's photo, or the shop awning on sand when it has none. "whole" shows all of it, in its own shape. */
