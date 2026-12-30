@@ -3,7 +3,7 @@ import Link from "next/link";
 import b from "@/components/layout/Button.module.css";
 import { Go } from "@/components/layout/Go";
 import { Icon } from "@/components/layout/Icon";
-import { Rise } from "./Rise";
+import { Motion } from "./Motion";
 import s from "./Home.module.css";
 
 const badges = [
@@ -23,6 +23,8 @@ const audience = [
   ["tools", "Service-Based Businesses"],
 ] as const;
 
+const ribbon = ["SEO", "Social Media Marketing", "Google Ads", "Facebook & Instagram Ads", "Website Development", "Website Designing", "WhatsApp API"];
+
 const services = [
   { art: "target", title: "Digital Marketing", text: "SEO, Social Media Marketing, Google Ads, and Facebook & Instagram Ads." },
   { art: "browser", title: "Website Development", text: "Business websites, e\u2011commerce, WordPress, and custom websites." },
@@ -40,16 +42,18 @@ export function Home() {
   const art = (name: string) => `/home/${name}.webp`;
 
   return (
-    <main className={s.home}>
-      <section className={s.hero} aria-labelledby="hero-title">
+    <Motion className={s.home}>
+      <div className={s.progress} aria-hidden="true" />
+      <section className={s.hero} data-pointer aria-labelledby="hero-title">
         <div>
           <p className={s.chip}>Digital Marketing &amp; Web Solutions</p>
           <h1 id="hero-title">
-            Let&rsquo;s Grow <br />Your Business <br />
-            <span>
+            <span className={s.line}>Let&rsquo;s Grow </span>
+            <span className={s.line}>Your Business </span>
+            <span className={`${s.line} ${s.hit}`}>
               Digitally!
               <svg viewBox="0 0 260 22" preserveAspectRatio="none" aria-hidden="true">
-                <path d="M4 10C70 3 170 2 256 7M22 17C90 10 160 10 226 13" />
+                <path pathLength={1} d="M4 10C70 3 170 2 256 7M22 17C90 10 160 10 226 13" />
               </svg>
             </span>
           </h1>
@@ -65,7 +69,13 @@ export function Home() {
         <div className={s.scene}>
           <svg className={s.orbit} viewBox="0 0 600 520" aria-hidden="true">
             <path className={s.blob} d="M70 150C120 50 250 60 330 80S520 170 480 320 280 500 160 440 20 250 70 150z" />
-            <ellipse cx="262" cy="292" rx="262" ry="150" transform="rotate(-24 262 292)" />
+            {[0, 1, 2].map((i) => <circle key={i} className={s.wave} cx="290" cy="265" r="170" />)}
+            <g transform="rotate(-24 262 292)">
+              <ellipse cx="262" cy="292" rx="262" ry="150" />
+              <circle className={s.runner} r="8">
+                <animateMotion dur="9s" repeatCount="indefinite" path="M0 292a262 150 0 1 1 524 0a262 150 0 1 1-524 0" />
+              </circle>
+            </g>
             <path className={s.dash} d="M392 26C470 60 560 130 556 250S500 430 410 496" />
             <circle cx="392" cy="26" r="6" /><circle cx="410" cy="496" r="6" /><circle cx="104" cy="96" r="6" /><circle cx="40" cy="410" r="4" />
           </svg>
@@ -78,8 +88,17 @@ export function Home() {
         </div>
       </section>
 
-      <Rise>
-        <section className={s.who} aria-labelledby="who-title">
+      <div>
+        {/* The names repeat so that the band never runs out; screen readers hear them once. */}
+        <div className={s.ribbon}>
+          {[0, 1].map((half) => (
+            <ul key={half} aria-hidden={half === 1}>
+              {[...ribbon, ...ribbon].map((name, i) => <li key={i} aria-hidden={i >= ribbon.length}>{name}</li>)}
+            </ul>
+          ))}
+        </div>
+
+        <section className={s.who} data-reveal aria-labelledby="who-title">
           <h2 id="who-title">Digital Solutions for Every Business</h2>
           <ul>
             {audience.map(([icon, name]) => (
@@ -88,13 +107,13 @@ export function Home() {
           </ul>
         </section>
 
-        <section className={s.services} aria-labelledby="services-title">
+        <section className={s.services} data-reveal aria-labelledby="services-title">
           <p className={s.label}>My Services</p>
           <h2 id="services-title">Complete Digital Solutions for Your Business</h2>
           <p>From building your website to promoting your brand online, I offer everything you need to grow your business digitally.</p>
-          <ul data-stagger>
+          <ul>
             {services.map(({ art: name, title, text }) => (
-              <li key={name}>
+              <li key={name} data-pointer>
                 <Image src={art(name)} alt="" width={480} height={480} sizes="200px" />
                 <h3>{title}</h3>
                 <p>{text}</p>
@@ -104,10 +123,13 @@ export function Home() {
           </ul>
         </section>
 
-        <section className={s.band} aria-labelledby="cta-title">
+        <section className={s.band} data-reveal data-pointer aria-labelledby="cta-title">
           <svg className={s.net} viewBox="0 0 700 300" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
             {[0, 1, 2, 3, 4, 5, 6].map((i) => (
-              <path key={i} d={`M0 ${290 - i * 8}C200 ${330 - i * 26} 330 ${180 + i * 14} 700 ${60 + i * 34}`} />
+              <path key={i} pathLength={1} d={`M0 ${290 - i * 8}C200 ${330 - i * 26} 330 ${180 + i * 14} 700 ${60 + i * 34}`} />
+            ))}
+            {[1, 3, 5].map((i) => (
+              <path key={`light-${i}`} className={s.light} pathLength={1} d={`M0 ${290 - i * 8}C200 ${330 - i * 26} 330 ${180 + i * 14} 700 ${60 + i * 34}`} />
             ))}
             <circle cx="150" cy="262" r="4" /><circle cx="330" cy="214" r="5" /><circle cx="640" cy="64" r="5" /><circle cx="590" cy="250" r="4" />
           </svg>
@@ -119,7 +141,7 @@ export function Home() {
           <Image src={art("bulb")} alt="" width={760} height={760} sizes="340px" />
         </section>
 
-        <section className={s.why} aria-labelledby="why-title">
+        <section className={s.why} data-reveal aria-labelledby="why-title">
           <div className={s.split}>
             <div>
               <p className={s.label}>Why Choose Me?</p>
@@ -127,7 +149,7 @@ export function Home() {
             </div>
             <p>Your business deserves more than just an online presence. It deserves a strategy that delivers value.</p>
           </div>
-          <ul>
+          <ul data-pointer>
             {reasons.map(([icon, title, text]) => (
               <li key={title}>
                 <Icon name={icon} />
@@ -139,7 +161,7 @@ export function Home() {
           <Link className={b.more} href="/why-me">See All Reasons to Work With Me<Go /></Link>
         </section>
 
-        <section className={s.text}>
+        <section className={s.text} data-reveal>
           <h2>Your Digital Marketer in Shalimar Bagh, Delhi</h2>
           <div>
             <p>Many people look online before they buy something or visit a shop. They search on Google, open a website, check Instagram, and then send a message on WhatsApp. If your business is missing from these places, a customer can easily choose someone else.</p>
@@ -148,12 +170,12 @@ export function Home() {
           </div>
         </section>
 
-        <section className={s.strip} aria-label="Contact">
+        <section className={s.strip} data-reveal aria-label="Contact">
           <span><Icon name="rocket" /></span>
           <p><strong>Your Growth Partner in the Digital World</strong>Connect. Collaborate. Grow.</p>
           <Link className={b.dark} href="/contact">Get Started<Go /></Link>
         </section>
-      </Rise>
-    </main>
+      </div>
+    </Motion>
   );
 }
