@@ -56,7 +56,7 @@
 .text p { margin: 0 0 1.1em; }
 .text h2 { margin: 1.7em 0 0.5em; font-size: 1.5em; font-weight: 400; letter-spacing: -0.01em; line-height: 1.25; }
 .text strong { font-weight: 700; }
-.text a { color: inherit; text-decoration-color: var(--color-mid); text-underline-offset: 4px; }
+.text a { color: var(--color-highlight); text-decoration: underline; text-underline-offset: 4px; }
 .text ul, .text ol { margin: 0 0 1.1em; padding-left: 1.4em; }
 .text ul { list-style: disc; }
 .text ol { list-style: decimal; }

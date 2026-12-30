@@ -2,8 +2,10 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { LoginForm } from "@/components/blog/LoginForm";
 import { PostRow } from "@/components/blog/PostRow";
+import { ReadyPosts } from "@/components/blog/ReadyPosts";
 import { storageReady } from "@/lib/blog/files";
 import { allPosts, postDate } from "@/lib/blog/posts";
+import { waitingPosts } from "@/lib/blog/ready";
 import { isLoggedIn, MIN_PASSWORD, passwordReady } from "@/lib/blog/session";
 import s from "@/components/blog/Write.module.css";
 
@@ -27,12 +29,14 @@ export default async function WritePage() {
     );
 
   const posts = (await allPosts()).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+  const waiting = await waitingPosts(posts);
   return (
     <>
       <div className={s.head}>
         <h1 className={s.title}>Your posts</h1>
         <Link className={s.main_button} href="/write/edit">Write a new post</Link>
       </div>
+      {waiting.length > 0 && <ReadyPosts titles={waiting.map((p) => p.title)} />}
       {posts.length === 0 ? (
         <p>You have no posts yet. Press &ldquo;Write a new post&rdquo; to start your first one.</p>
       ) : (

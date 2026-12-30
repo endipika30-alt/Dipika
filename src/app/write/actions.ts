@@ -5,6 +5,7 @@ import { updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { deleteFile, saveFile, storageReady } from "@/lib/blog/files";
 import { allPosts, BLOG_TAG, changeList, photoFile, textFile } from "@/lib/blog/posts";
+import { addWaitingPosts } from "@/lib/blog/ready";
 import { endSession, isLoggedIn, isPassword, startSession } from "@/lib/blog/session";
 import { makeExcerpt, makeSlug, plainText } from "@/lib/blog/text";
 import { MAX_TITLE, type PostMeta, type TextNode } from "@/lib/blog/types";
@@ -87,6 +88,19 @@ export async function savePost(form: FormData): Promise<SaveResult> {
   } catch (e) {
     console.error("Saving a blog post failed", e);
     return { ok: false, error: "It could not be saved. Your text is still here, so please try again in a minute." };
+  }
+}
+
+/** Adds the posts written in advance as drafts. Published posts and other drafts are not touched. */
+export async function addReadyPosts(): Promise<string> {
+  if (!(await isLoggedIn())) return LOGGED_OUT;
+  try {
+    await addWaitingPosts();
+    updateTag(BLOG_TAG);
+    return "";
+  } catch (e) {
+    console.error("Adding the ready posts failed", e);
+    return "They could not be added. Please press the button again in a minute.";
   }
 }
 
