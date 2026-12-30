@@ -3,7 +3,6 @@ import Link from "next/link";
 import b from "@/components/layout/Button.module.css";
 import { Go } from "@/components/layout/Go";
 import { Icon } from "@/components/layout/Icon";
-import { site } from "@/lib/site";
 import { Rise } from "./Rise";
 import s from "./Home.module.css";
 
@@ -36,8 +35,6 @@ const reasons = [
   ["flag", "Result-Oriented Mindset", "Focus on leads, engagement, and business growth."],
   ["talk", "Transparent Communication", "Clear processes and professional support."],
 ] as const;
-
-const steps = ["Understand Your Business", "Plan the Strategy", "Create & Implement", "Optimize & Grow"];
 
 export function Home() {
   const art = (name: string) => `/home/${name}.webp`;
@@ -140,27 +137,6 @@ export function Home() {
             ))}
           </ul>
           <Link className={b.more} href="/why-me">See All Reasons to Work With Me<Go /></Link>
-        </section>
-
-        <section className={s.pages} aria-label="More about my work" data-stagger>
-          <article className={s.about}>
-            <Image src={site.photo} alt="Dipika" width={640} height={800} sizes="(min-width: 700px) 260px, 90vw" />
-            <div>
-              <h2>About Me</h2>
-              <p>I&rsquo;m a Digital Marketer in Shalimar Bagh, Delhi. I help startups, small businesses, and brands get seen online. My mission is to make digital growth simple for every business.</p>
-              <Link className={b.more} href="/about">Learn More About Me<Go /></Link>
-            </div>
-          </article>
-          <article>
-            <h2>My Work Process</h2>
-            <ol>{steps.map((step) => <li key={step}>{step}</li>)}</ol>
-            <Link className={b.more} href="/process">View My Work Process<Go /></Link>
-          </article>
-          <article>
-            <h2>Daily Blog</h2>
-            <p>Read daily updates on news, social media, technology, and online business. Every post is short and written in simple words.</p>
-            <Link className={b.more} href="/blog">Read My Daily Blog<Go /></Link>
-          </article>
         </section>
 
         <section className={s.text}>
