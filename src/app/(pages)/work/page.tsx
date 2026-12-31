@@ -8,7 +8,7 @@ import { StructuredData, pageData, pageMeta } from "@/lib/seo";
 export const metadata = pageMeta(
   "/work",
   "My Work and Clients | Dipika, Digital Marketer in Delhi",
-  "See the businesses Dipika has worked with on Digital Marketing, including travel, healthcare, car care and education, with links to their websites.",
+  "See the businesses Dipika has worked with on Digital Marketing, including travel, healthcare, car care, education and social causes, with links to their websites.",
 );
 
 export default function Page() {
@@ -31,7 +31,7 @@ export default function Page() {
       />
       <More title="Digital Marketing for Different Kinds of Businesses">
         <p>
-          My clients come from very different fields. One plans holidays, one runs a skin and hair clinic, one looks after cars, and one helps children study. Their customers are different too, so the same marketing plan would not suit all of them.
+          My clients come from very different fields. One plans holidays, one runs a skin and hair clinic, one looks after cars, and one works to unite influencers. Their customers are different too, so the same marketing plan would not suit all of them.
         </p>
         <p>
           That is why I first try to understand the business and the people it wants to reach. You can read about this in <Link href="/process">my four-step work process</Link>, and see what I offer on my <Link href="/services/digital-marketing">Digital Marketing Services</Link> page.
