@@ -1,6 +1,7 @@
 .inner { display: grid; gap: 44px; }
 .love { margin: 20px 0 0; font-size: 1.125rem; font-weight: 600; }
-.art { width: min(260px, 60vw); height: auto; margin: 8px 0 0 -20px; }
+.art { display: block; width: min(330px, 76vw); height: auto; margin: 20px 0 0; border-radius: 50%; background: radial-gradient(circle, var(--color-soft) 0 40%, transparent 41%), radial-gradient(circle, var(--color-pale) 0 64%, transparent 65%); }
+@media (max-width: 899px) { .art { margin-inline: auto; } }
 
 .card {
   min-width: 0;

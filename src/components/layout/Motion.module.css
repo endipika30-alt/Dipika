@@ -48,7 +48,7 @@
 .art img { position: relative; z-index: 1; width: 84%; height: auto; filter: drop-shadow(0 26px 24px color-mix(in srgb, var(--color-deep) 22%, transparent)); animation: arrive 0.9s 0.2s cubic-bezier(0.2, 1.4, 0.4, 1) backwards, hover-float 6s 1.1s ease-in-out infinite; }
 /* The fuller version, with labels around the drawing */
 .full .art { width: min(94%, 340px); margin-block: 14px 8px; }
-.full .art img { width: 88%; }
+.full .art img { width: 92%; }
 .full .art::before { inset: 4%; background: linear-gradient(200deg, var(--color-bright), var(--color-sand) 80%); }
 .full .art::after { inset: -3%; border-color: color-mix(in srgb, var(--color-highlight) 45%, transparent); }
 .art span { position: absolute; z-index: 2; display: flex; align-items: center; gap: 9px; padding: 6px 14px 6px 6px; border-radius: 14px; background: #fff; box-shadow: 0 12px 28px color-mix(in srgb, var(--color-deep) 16%, transparent); font-size: 0.875rem; font-weight: 600; white-space: nowrap; animation: hover-float 5s ease-in-out infinite; }
@@ -60,6 +60,10 @@
 .art span:nth-of-type(3) { top: 47%; left: -8%; animation-delay: -2.4s; }
 .art span:nth-of-type(4) { bottom: 22%; right: -6%; animation-delay: -3.4s; }
 .art span:nth-of-type(5) { bottom: -2%; left: 14%; animation-delay: -4.2s; }
+@media (max-width: 480px) {
+  .art span { gap: 7px; padding: 5px 11px 5px 5px; font-size: 0.8125rem; }
+  .art span i { width: 27px; height: 27px; }
+}
 @keyframes turn { to { rotate: 1turn; } }
 @keyframes arrive { from { scale: 0.4; rotate: -30deg; } }
 @keyframes hover-float { 50% { transform: translateY(-12px) rotate(3deg); } }

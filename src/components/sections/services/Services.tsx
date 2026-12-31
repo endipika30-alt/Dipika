@@ -28,7 +28,10 @@ export function Services() {
   return (
     <section ref={root} id="services" aria-labelledby="services-title">
       <div className={`${base.wrap} ${s.head}`}>
-        <Opening art="laptop">
+        <Opening
+          art="laptop"
+          chips={[["search", "SEO"], ["click", "Google Ads"], ["share", "Social Media"], ["chat", "WhatsApp"], ["globe", "Websites"]]}
+        >
           <p className={base.label}>My Services</p>
           <h1 id="services-title" className={base.title}>
             Complete Digital Solutions for Your Business

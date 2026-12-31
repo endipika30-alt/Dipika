@@ -71,7 +71,10 @@ export function Process() {
   return (
     <section ref={root} id="process" className={`${base.panel} ${s.section}`} aria-labelledby="process-title">
       <div className={base.wrap}>
-        <Opening art="clipboard">
+        <Opening
+          art="clipboard"
+          chips={[["talk", "Understand"], ["pen", "Plan"], ["rocket", "Create"], ["target", "Improve"]]}
+        >
           <p className={base.label}>My Work Process</p>
           <h1 id="process-title" className={base.title}>Turning Your Ideas Into Digital Success</h1>
           <p className={base.lead}>

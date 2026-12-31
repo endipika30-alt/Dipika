@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Opening } from "@/components/layout/Art";
 import b from "@/components/layout/Button.module.css";
 import { Go } from "@/components/layout/Go";
 import { Icon, type IconName } from "@/components/layout/Icon";
@@ -31,6 +32,14 @@ const icons: Record<string, IconName> = {
   "Automated Notifications": "clock",
 };
 
+/** Shorter names for the labels around the top picture. */
+const short: Record<string, string> = {
+  "Social Media Marketing": "Social Media",
+  "Facebook & Instagram Ads": "Instagram Ads",
+  "WhatsApp Automation": "Automation",
+  "Automated Notifications": "Notifications",
+};
+
 /** One service on its own page. The words are in content.tsx. */
 export function ServicePage({ service }: { service: Service }) {
   const { headline, lead, included, fit, steps, about, questions } = content[service.slug];
@@ -38,8 +47,8 @@ export function ServicePage({ service }: { service: Service }) {
 
   return (
     <>
-      <section className={`${base.wrap} ${s.hero}`} data-pointer aria-labelledby="service-title">
-        <div>
+      <section className={`${base.wrap} ${s.hero}`} aria-labelledby="service-title">
+        <Opening art={service.art} chips={included.items.map(([name]) => [icons[name] ?? "check", short[name] ?? name])}>
           <Link className={base.label} href="/services">My Services</Link>
           <h1 id="service-title" className={base.title}>{headline}</h1>
           <p className={base.lead}>{lead}</p>
@@ -47,10 +56,7 @@ export function ServicePage({ service }: { service: Service }) {
             <Link className={b.dark} href="/contact">Get Started<Go /></Link>
             <a className={b.light} href={chat}>Chat on WhatsApp<Go /></a>
           </div>
-        </div>
-        <div className={s.scene}>
-          <Image src={`/home/${service.art}.webp`} alt={service.title} width={480} height={480} sizes="(min-width: 900px) 400px, 240px" preload />
-        </div>
+        </Opening>
       </section>
 
       <section className={`${base.wrap} ${s.included}`} aria-labelledby="included-title">

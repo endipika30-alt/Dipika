@@ -39,7 +39,10 @@ export default async function BlogPage({ searchParams }: Props) {
   return (
     <>
       <div className={`${base.wrap} ${s.head}`}>
-        <Opening art="lens">
+        <Opening
+          art="lens"
+          chips={[["chat", "WhatsApp"], ["search", "Google"], ["calendar", "Festivals"], ["shop", "Business Tips"]]}
+        >
           <h1 className={base.title}>Daily Blog</h1>
           <p className={base.lead}>
             Daily updates on news, social media and more, in simple words.

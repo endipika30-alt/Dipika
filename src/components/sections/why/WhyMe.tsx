@@ -99,7 +99,10 @@ export function WhyMe() {
   return (
     <section ref={root} id="why" className={s.section} aria-labelledby="why-title">
       <div className={base.wrap}>
-        <Opening art="target">
+        <Opening
+          art="target"
+          chips={[["pen", "Fresh Ideas"], ["flag", "Clear Goals"], ["talk", "Simple Words"], ["user", "One Person"], ["check", "Honest Advice"]]}
+        >
           <p className={base.label}>Why Choose Me?</p>
           <h1 id="why-title" className={base.title}>Why Work With Dipika?</h1>
           <p className={base.lead}>
