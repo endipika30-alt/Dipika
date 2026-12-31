@@ -38,7 +38,7 @@
 
 @media (hover: hover) { .nav a:not(.cta):hover, .footer nav a:hover { color: var(--color-highlight); } }
 
-@media (max-width: 899px) {
+@media (max-width: 1019px) {
   .toggle { display: block; }
   .header { min-height: 68px; }
   .nav { position: absolute; top: 100%; left: 0; right: 0; display: none; flex-direction: column; align-items: stretch; gap: 0; padding: 8px var(--side) 24px; background: #fff; box-shadow: 0 24px 30px color-mix(in srgb, var(--color-deep) 14%, transparent); }

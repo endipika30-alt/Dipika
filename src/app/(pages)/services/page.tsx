@@ -26,7 +26,7 @@ export default function Page() {
           If you answer the same questions on WhatsApp every day, <Link href="/services/whatsapp-api-solutions">WhatsApp API Solutions</Link> can help. They can send automatic replies, order updates, and reminders to customers who have agreed to get them. Not sure where to begin? Read <Link href="/why-me">why you should work with me</Link> and <Link href="/process">how my work process works</Link>, or <Link href="/contact">contact me on WhatsApp or by email</Link>, and I will suggest a first step.
         </p>
       </More>
-      <NextPage href="/why-me">Why Choose Me?</NextPage>
+      <NextPage href="/work">My Work</NextPage>
     </>
   );
 }

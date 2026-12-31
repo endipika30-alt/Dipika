@@ -5,6 +5,7 @@ import { Go } from "@/components/layout/Go";
 import { Icon } from "@/components/layout/Icon";
 import { Motion } from "@/components/layout/Motion";
 import { Ribbon } from "@/components/layout/Ribbon";
+import { clients } from "@/lib/clients";
 import { services, type Service } from "@/lib/services";
 import s from "./Home.module.css";
 
@@ -113,6 +114,14 @@ export function Home() {
               </li>
             ))}
           </ul>
+        </section>
+
+        <section className={`${s.who} ${s.clients}`} data-reveal aria-labelledby="clients-title">
+          <h2 id="clients-title">Businesses I Have Worked With</h2>
+          <ul>
+            {clients.map(({ name, icon }) => <li key={name}><Icon name={icon} />{name}</li>)}
+          </ul>
+          <Link className={b.more} href="/work">See My Work<Go /></Link>
         </section>
 
         <section className={s.band} data-reveal data-pointer aria-labelledby="cta-title">
