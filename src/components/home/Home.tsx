@@ -5,8 +5,10 @@ import { Go } from "@/components/layout/Go";
 import { Icon } from "@/components/layout/Icon";
 import { Motion } from "@/components/layout/Motion";
 import { Ribbon } from "@/components/layout/Ribbon";
+import { Numbers, Stage } from "@/components/sections/shared/Blocks";
 import { clients } from "@/lib/clients";
 import { services, type Service } from "@/lib/services";
+import { site } from "@/lib/site";
 import s from "./Home.module.css";
 
 const badges = [
@@ -31,6 +33,14 @@ const summaries: Record<Service["slug"], string> = {
   "website-development": "Business websites, e\u2011commerce, WordPress, and custom websites.",
   "website-designing": "UI/UX design, landing pages, responsive design, and website redesign.",
   "whatsapp-api-solutions": "WhatsApp automation, chatbots, bulk messaging, and notifications.",
+};
+
+/** The picture in public/home for each service. */
+const pictures: Record<Service["slug"], string> = {
+  "digital-marketing": "phone",
+  "website-development": "laptop",
+  "website-designing": "design",
+  "whatsapp-api-solutions": "chat",
 };
 
 const reasons = [
@@ -65,6 +75,10 @@ export function Home() {
             <Link className={b.dark} href="/contact">Get Started<Go /></Link>
             <Link className={b.light} href="/services">Explore My Services<Go /></Link>
           </div>
+          <p className={s.trust}>
+            {site.photo && <Image src={site.photo} alt="" width={112} height={112} sizes="56px" />}
+            <span><strong>Work Directly With Me</strong>One person for your marketing, website, and WhatsApp</span>
+          </p>
         </div>
         <div className={s.scene}>
           <svg className={s.orbit} viewBox="0 0 600 520" aria-hidden="true">
@@ -90,38 +104,38 @@ export function Home() {
 
       <div>
         <Ribbon />
-
-        <section className={s.who} data-reveal aria-labelledby="who-title">
-          <h2 id="who-title">Digital Solutions for Every Business</h2>
-          <ul>
-            {audience.map(([icon, name]) => (
-              <li key={name}><Icon name={icon} />{name}</li>
-            ))}
-          </ul>
-        </section>
+        <Numbers />
 
         <section className={s.services} data-reveal aria-labelledby="services-title">
           <p className={s.label}>My Services</p>
           <h2 id="services-title">Complete Digital Solutions for Your Business</h2>
           <p>From building your website to promoting your brand online, I offer everything you need to grow your business digitally.</p>
           <ul>
-            {services.map(({ slug, art: name, title }) => (
-              <li key={name} data-pointer data-card>
-                <Image src={art(name)} alt={title} width={480} height={480} sizes="200px" />
-                <h3>{title}</h3>
-                <p>{summaries[slug]}</p>
-                <Link className={b.more} href={`/services/${slug}`}><span>Learn More<span className="sr-only"> About {title}</span></span><Go /></Link>
+            {services.map(({ slug, title, tags }) => (
+              <li key={slug} data-pointer data-card={slug === "digital-marketing" ? "dark" : ""}>
+                <div>
+                  <h3>{title}</h3>
+                  <p>{summaries[slug]}</p>
+                  <ul>{tags.slice(0, 2).map((tag) => <li key={tag}>{tag}</li>)}</ul>
+                  <Link className={b.more} href={`/services/${slug}`}><span>Learn More<span className="sr-only"> About {title}</span></span><Go /></Link>
+                </div>
+                <Image src={art(pictures[slug])} alt={title} width={800} height={800} sizes="(min-width: 1000px) 320px, 260px" />
               </li>
             ))}
           </ul>
         </section>
 
-        <section className={`${s.who} ${s.clients}`} data-reveal aria-labelledby="clients-title">
-          <h2 id="clients-title">Businesses I Have Worked With</h2>
-          <ul>
-            {clients.map(({ name, icon }) => <li key={name}><Icon name={icon} />{name}</li>)}
-          </ul>
-          <Link className={b.more} href="/work">See My Work<Go /></Link>
+        <section className={s.who} data-reveal aria-labelledby="who-title">
+          <Stage art="shop" chips={[["map", "Near Your Customers"], ["star", "Your Brand"]]} />
+          <div>
+            <p className={s.label}>Who I Work With</p>
+            <h2 id="who-title">Digital Solutions for Every Business</h2>
+            <ul>
+              {audience.map(([icon, name]) => (
+                <li key={name}><i><Icon name={icon} /></i>{name}</li>
+              ))}
+            </ul>
+          </div>
         </section>
 
         <section className={s.band} data-reveal data-pointer aria-labelledby="cta-title">
@@ -143,27 +157,41 @@ export function Home() {
         </section>
 
         <section className={s.why} data-reveal aria-labelledby="why-title">
-          <div className={s.split}>
-            <div>
-              <p className={s.label}>Why Choose Me?</p>
-              <h2 id="why-title">Why Work With Dipika?</h2>
-            </div>
+          <div>
+            <p className={s.label}>Why Choose Me?</p>
+            <h2 id="why-title">Why Work With Dipika?</h2>
             <p>Your business deserves more than just an online presence. It deserves a strategy that delivers value.</p>
+            <ul>
+              {reasons.map(([icon, title, text]) => (
+                <li key={title}>
+                  <i><Icon name={icon} /></i>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </li>
+              ))}
+            </ul>
+            <Link className={b.dark} href="/why-me">See All Reasons<Go /></Link>
           </div>
-          <ul data-pointer>
-            {reasons.map(([icon, title, text]) => (
-              <li key={title}>
-                <Icon name={icon} />
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </li>
+          <Stage art="clipboard" chips={[["check", "Clear Plan"], ["talk", "Simple Words"]]} />
+        </section>
+
+        <section className={s.clients} data-reveal aria-labelledby="clients-title">
+          <div>
+            <h2 id="clients-title">Businesses I Have Worked With</h2>
+            <Link className={b.more} href="/work">See My Work<Go /></Link>
+          </div>
+          <ul>
+            {clients.map(({ name, icon, kind }) => (
+              <li key={name} data-pointer data-card><i><Icon name={icon} /></i><strong>{name}</strong>{kind && <span>{kind}</span>}</li>
             ))}
           </ul>
-          <Link className={b.more} href="/why-me">See All Reasons to Work With Me<Go /></Link>
         </section>
 
         <section className={s.text} data-reveal>
-          <h2>Your Digital Marketer in Shalimar Bagh, Delhi</h2>
+          <div>
+            <h2>Your Digital Marketer in Shalimar Bagh, Delhi</h2>
+            <Image src={art("lens")} alt="" width={800} height={800} sizes="260px" />
+          </div>
           <div>
             <p>Many people look online before they buy something or visit a shop. They search on Google, open a website, check Instagram, and then send a message on WhatsApp. If your business is missing from these places, a customer can easily choose someone else.</p>
             <p>I am <Link href="/about">Dipika, a Digital Marketer</Link> in Shalimar Bagh, Delhi. I can design your website, build it, help people find it through SEO and ads, and set up WhatsApp for customer questions. You work with one person for everything, so you don&rsquo;t have to explain your business again and again.</p>
@@ -172,9 +200,9 @@ export function Home() {
         </section>
 
         <section className={s.strip} data-reveal aria-label="Contact">
-          <span><Icon name="rocket" /></span>
           <p><strong>Your Growth Partner in the Digital World</strong>Connect. Collaborate. Grow.</p>
           <Link className={b.dark} href="/contact">Get Started<Go /></Link>
+          <Image src={art("megaphone")} alt="" width={1100} height={1100} sizes="220px" />
         </section>
       </div>
     </Motion>

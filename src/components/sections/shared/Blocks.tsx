@@ -25,10 +25,22 @@ function Heading({ id, label, title, lead }: Head & { id: string }) {
   );
 }
 
+type Chip = [IconName, string];
+
+/** A 3D picture on a green box, with two small labels floating over it. */
+export function Stage({ art, chips = [] }: { art: "phone" | "laptop" | "clipboard" | "shop" | "lens" | "mail"; chips?: Chip[] }) {
+  return (
+    <div className={s.stage} data-reveal data-pointer>
+      <Image src={`/home/${art}.webp`} alt="" width={800} height={800} sizes="(min-width: 900px) 440px, 80vw" />
+      {chips.map(([icon, text]) => <span key={text}><i><Icon name={icon} /></i>{text}</span>)}
+    </div>
+  );
+}
+
 /** A big 3D picture on one side; a headline, text and ticked points on the other. "flip" puts the picture on the right. */
-export function Feature({ label, title, lead, art, chips = [], points, flip, children }: Head & {
-  art: "phone" | "laptop" | "clipboard" | "shop" | "lens" | "mail";
-  chips?: [IconName, string][];
+export function Feature({ label, title, lead, art, chips, points, flip, children }: Head & {
+  art: Parameters<typeof Stage>[0]["art"];
+  chips?: Chip[];
   points: string[];
   flip?: boolean;
   children?: ReactNode;
@@ -36,10 +48,7 @@ export function Feature({ label, title, lead, art, chips = [], points, flip, chi
   const id = useId();
   return (
     <section className={`${base.wrap} ${s.feature} ${flip ? s.flip : ""}`} aria-labelledby={id}>
-      <div className={s.stage} data-reveal data-pointer>
-        <Image src={`/home/${art}.webp`} alt="" width={800} height={800} sizes="(min-width: 900px) 440px, 80vw" />
-        {chips.map(([icon, text]) => <span key={text}><i><Icon name={icon} /></i>{text}</span>)}
-      </div>
+      <Stage art={art} chips={chips} />
       <div>
         <Heading id={id} label={label} title={title} lead={lead} />
         <ul className={s.points}>
