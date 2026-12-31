@@ -45,7 +45,7 @@ export default function Page() {
         </p>
       </More>
       <ClientNames />
-      <Invite title="Want to See If We Are a Good Fit?" text="Send me a short message about your business. You can ask anything, and there is no need to prepare a full plan." />
+      <Invite art="target" title="Want to See If We Are a Good Fit?" text="Send me a short message about your business. You can ask anything, and there is no need to prepare a full plan." />
       <NextPage href="/process">My Work Process</NextPage>
     </>
   );

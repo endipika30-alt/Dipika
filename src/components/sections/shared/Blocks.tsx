@@ -149,8 +149,13 @@ export function Questions({ items, ...head }: Head & { items: [question: string,
   );
 }
 
-/** The dark box that asks the visitor to get in touch. "about" goes into the WhatsApp message. */
-export function Invite({ title, text, about }: { title: string; text: string; about?: string }) {
+/** The bright box that asks the visitor to get in touch, with a picture for the page. "about" goes into the WhatsApp message. */
+export function Invite({ title, text, about, art = "bulb" }: {
+  title: string;
+  text: string;
+  about?: string;
+  art?: "bulb" | "mail" | "chat" | "megaphone" | "target" | "lens";
+}) {
   const id = useId();
   const chat = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(about ?? "Hi Dipika, I visited your website and want to talk about my business.")}`;
   return (
@@ -159,11 +164,11 @@ export function Invite({ title, text, about }: { title: string; text: string; ab
         <h2 id={id}>{title}</h2>
         <p>{text}</p>
         <div className={s.actions}>
-          <a className={b.bright} href={chat}>Chat on WhatsApp<Go /></a>
+          <a className={b.dark} href={chat}>Chat on WhatsApp<Go /></a>
           <Link className={s.ghost} href="/contact">Contact Details</Link>
         </div>
       </div>
-      <Image src="/home/bulb.webp" alt="" width={760} height={760} sizes="300px" />
+      <Image src={`/home/${art}.webp`} alt="" width={760} height={760} sizes="300px" />
     </section>
   );
 }

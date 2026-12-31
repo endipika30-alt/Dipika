@@ -61,7 +61,7 @@ export default function Page() {
           ["Which service should a new business start with?", "It depends on how your customers find you. Many new businesses need a simple website and an active social media page first. Send me a message and we can decide together."],
         ]}
       />
-      <Invite title="Still Not Sure Which Service You Need?" text="Describe your problem in your own words, in Hindi or English. I will suggest a simple first step." />
+      <Invite art="chat" title="Still Not Sure Which Service You Need?" text="Describe your problem in your own words, in Hindi or English. I will suggest a simple first step." />
       <NextPage href="/work">My Work</NextPage>
     </>
   );

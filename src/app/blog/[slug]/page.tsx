@@ -97,7 +97,7 @@ export default async function PostPage({ params }: Props) {
         </ul>
       </section>
     )}
-    <Invite title="Need Help with Your Own Marketing?" text="I help businesses with Digital Marketing, websites, and WhatsApp. Tell me what you want to improve." />
+    <Invite art="mail" title="Need Help with Your Own Marketing?" text="I help businesses with Digital Marketing, websites, and WhatsApp. Tell me what you want to improve." />
     </>
   );
 }

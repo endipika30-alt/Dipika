@@ -106,7 +106,7 @@ export default async function BlogPage({ searchParams }: Props) {
           </p>
         </More>
       )}
-      <Invite
+      <Invite art="lens"
         title="Want Me to Write About Your Question?"
         text="Send me the topic or question on WhatsApp. If it can help others too, I may answer it in a new post."
         about="Hi Dipika, I read your blog and have a question: "

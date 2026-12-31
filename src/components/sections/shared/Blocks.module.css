@@ -77,22 +77,23 @@
 .questions details[open] summary i { rotate: 45deg; }
 .questions details p { max-width: 44em; margin: 0; padding: 0 clamp(18px, 2vw, 26px) 22px; color: var(--color-mid); line-height: 1.7; }
 
-/* Dark box at the end */
-.invite { display: grid; align-items: center; margin: clamp(16px, 2vw, 28px) var(--side) clamp(20px, 2vw, 28px); border-radius: 28px; background: radial-gradient(90% 150% at 84% 50%, var(--color-band-2), transparent 70%), var(--color-band); }
+/* Bright box at the end */
+.invite { display: grid; align-items: center; margin: clamp(16px, 2vw, 28px) var(--side) clamp(20px, 2vw, 28px); border-radius: 28px; background: radial-gradient(60% 130% at 86% 50%, #d9f59b, transparent 75%), linear-gradient(110deg, var(--color-soft), var(--color-bright)); overflow: hidden; }
 .invite > div { padding: clamp(28px, 4vw, 56px); }
-.invite h2 { max-width: 17em; margin: 0; color: #fff; font-size: clamp(1.5rem, 2.6vw, 2.25rem); font-weight: 700; letter-spacing: -0.028em; line-height: 1.2; text-wrap: balance; }
-.invite p { max-width: 34em; margin: 14px 0 0; color: var(--color-on-band); line-height: 1.65; }
-.invite img { justify-self: center; width: min(280px, 70vw); height: auto; margin-block: -24px -4px; background: radial-gradient(circle at 44% 38%, color-mix(in srgb, var(--color-lit) 60%, transparent), transparent 52%); }
-.ghost { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 22px; border: 1px solid rgb(255 255 255 / 0.34); border-radius: 14px; color: #fff; font-size: 0.9375rem; font-weight: 600; text-decoration: none; }
+.invite h2 { max-width: 17em; margin: 0; color: var(--color-deep); font-size: clamp(1.5rem, 2.6vw, 2.25rem); font-weight: 700; letter-spacing: -0.028em; line-height: 1.2; text-wrap: balance; }
+.invite p { max-width: 34em; margin: 14px 0 0; color: var(--color-deep); line-height: 1.65; }
+.invite img { justify-self: center; width: min(270px, 64vw); height: auto; margin-block: -12px 20px; filter: drop-shadow(0 24px 22px color-mix(in srgb, var(--color-deep) 26%, transparent)); }
+.ghost { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 22px; border: 1px solid color-mix(in srgb, var(--color-deep) 40%, transparent); border-radius: 14px; color: var(--color-deep); font-size: 0.9375rem; font-weight: 600; text-decoration: none; }
 
-@media (hover: hover) { .ghost:hover { background: rgb(255 255 255 / 0.1); } }
+@media (hover: hover) { .ghost:hover { background: rgb(255 255 255 / 0.4); } }
 @media (min-width: 640px) {
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (min-width: 700px) {
   .numbers { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .numbers > div + div { border-top: 0; border-left: 1px solid var(--color-line); }
-  .invite { grid-template-columns: minmax(0, 1fr) minmax(0, 320px); }
+  .invite { grid-template-columns: minmax(0, 1fr) minmax(0, 340px); }
+  .invite img { margin-block: 18px; }
 }
 @media (min-width: 900px) {
   .feature { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(44px, 5.4vw, 80px); }

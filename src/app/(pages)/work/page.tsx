@@ -52,7 +52,7 @@ export default function Page() {
           "Tell me what you have already tried.",
         ]}
       />
-      <Invite title="Have a Business You Want to Grow?" text="Send me a message with your business name and your city. We can begin with a simple conversation." />
+      <Invite art="megaphone" title="Have a Business You Want to Grow?" text="Send me a message with your business name and your city. We can begin with a simple conversation." />
       <NextPage href="/why-me">Why Choose Me?</NextPage>
     </>
   );

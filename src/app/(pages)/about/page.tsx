@@ -52,7 +52,7 @@ export default function Page() {
         </p>
       </More>
       <ClientNames />
-      <Invite title="Let’s Get to Know Your Business" text="Tell me what you do and what you want to improve. I will listen first, and then suggest where to begin." />
+      <Invite art="mail" title="Let’s Get to Know Your Business" text="Tell me what you do and what you want to improve. I will listen first, and then suggest where to begin." />
       <NextPage href="/services">My Services</NextPage>
     </>
   );
