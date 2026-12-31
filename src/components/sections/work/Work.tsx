@@ -13,7 +13,7 @@ export function Work() {
   const root = useSectionMotion<HTMLElement>();
 
   return (
-    <section ref={root} aria-labelledby="work-title">
+    <section ref={root} className={s.section} aria-labelledby="work-title">
       <div className={base.wrap}>
         <Art name="megaphone" />
         <p className={base.label}>My Work</p>

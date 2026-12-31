@@ -1,0 +1,24 @@
+.box { display: grid; border: 1px solid var(--color-line); border-radius: 30px; background: #fff; box-shadow: 0 24px 60px color-mix(in srgb, var(--color-deep) 9%, transparent); overflow: hidden; }
+.side { display: flex; flex-direction: column; padding: clamp(26px, 3.2vw, 46px) clamp(24px, 3vw, 44px) 0; background: linear-gradient(200deg, var(--color-soft), var(--color-pale)); }
+.side h2 { margin: 0; font-size: clamp(1.5rem, 2.4vw, 2.125rem); font-weight: 700; letter-spacing: -0.028em; line-height: 1.2; text-wrap: balance; }
+.side p { margin: 14px 0 0; color: var(--color-mid); line-height: 1.65; }
+.side img { width: min(100%, 320px); height: auto; margin: auto auto 0; padding-top: 12px; filter: drop-shadow(0 22px 20px color-mix(in srgb, var(--color-deep) 20%, transparent)); }
+.box form { display: grid; gap: 22px; align-content: start; padding: clamp(24px, 3.2vw, 46px); }
+.two { display: grid; gap: 22px; }
+.box form label { display: block; font-weight: 600; }
+.box small { color: var(--color-mid); font-size: 0.875rem; font-weight: 400; }
+.box :is(input:not([type="checkbox"]), textarea) { display: block; width: 100%; margin-top: 8px; padding: 14px 16px; border: 1px solid #87958c; border-radius: 14px; background: #fff; color: inherit; font: inherit; font-size: 1rem; font-weight: 400; transition: border-color 0.2s, box-shadow 0.2s; }
+.box textarea { resize: vertical; }
+.box ::placeholder { color: #66756d; opacity: 1; }
+.box :is(input:not([type="checkbox"]), textarea):focus { border-color: var(--color-highlight); outline: 0; box-shadow: 0 0 0 4px var(--color-sand); }
+.box fieldset { display: flex; flex-wrap: wrap; gap: 10px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.box legend { margin-bottom: 10px; padding: 0; font-weight: 600; }
+.box fieldset label { position: relative; }
+.box fieldset input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.box fieldset span { display: block; padding: 11px 16px; border: 1px solid var(--color-soft); border-radius: 12px; background: #fff; font-size: 0.9375rem; transition: background 0.2s, color 0.2s; }
+.box fieldset input:checked + span { border-color: var(--color-band); background: var(--color-band); color: #fff; }
+.box fieldset input:focus-visible + span { outline: 3px solid var(--color-highlight); outline-offset: 3px; }
+.box button { width: fit-content; border: 0; font: inherit; font-weight: 600; color: #fff; cursor: pointer; }
+@media (min-width: 640px) { .two { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 900px) { .box { grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); } }
+@media (max-width: 480px) { .box button { width: 100%; } }

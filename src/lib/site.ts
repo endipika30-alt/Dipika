@@ -3,6 +3,8 @@ export const site = {
   name: "Dipika",
   /** The live address, used in links people share. Change it if you add your own domain. */
   url: "https://the-digital-marketer.vercel.app",
+  /** Years of experience, shown on About and Why Me. */
+  years: 6,
   role: "Digital Marketer & Web Solutions Provider",
   email: "en.dipika30@gmail.com",
   /** Country code first, digits only. Example: "919876543210" */

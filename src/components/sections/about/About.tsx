@@ -4,6 +4,7 @@ import Image from "next/image";
 import { site } from "@/lib/site";
 import { Icon } from "@/components/layout/Icon";
 import { Ribbon } from "@/components/layout/Ribbon";
+import { Numbers } from "../shared/Blocks";
 import { useSectionMotion } from "../shared/useSectionMotion";
 import base from "../shared/Section.module.css";
 import { ShopArt } from "./ShopArt";
@@ -49,6 +50,7 @@ export function About() {
         </div>
       </div>
       <Ribbon />
+      <Numbers />
       <div className={s.mission} data-reveal data-pointer data-card="dark">
         <div className={`${base.wrap} ${s.missionInner}`}>
           <div>

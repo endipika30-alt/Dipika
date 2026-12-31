@@ -18,11 +18,20 @@ const paths = {
   target: "M12 21a9 9 0 1 0-9-9 9 9 0 0 0 9 9zM12 16a4 4 0 1 0-4-4 4 4 0 0 0 4 4zM12 12h.01",
   flag: "M5 21V4M5 5h13l-3 4.5 3 4.500H5",
   talk: "M3.5 5h12v8.500H9L5.5 16.500v-3h-2zM18 9h2.500v8h-2v3L15 17h-4",
+  check: "M5 12.500l4.500 4.500L19 7.500",
+  clock: "M12 21a9 9 0 1 0-9-9 9 9 0 0 0 9 9zM12 7v5l3.5 2",
+  user: "M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4zM4.500 20.500c.5-4 3.500-6 7.500-6s7 2 7.500 6",
+  pen: "M4 20l1-4.500L16 4.500l3.500 3.500L8.500 19zM13.500 7l3.500 3.500",
+  globe: "M12 21a9 9 0 1 0-9-9 9 9 0 0 0 9 9zM3.500 9.500h17M3.500 14.500h17M12 3c-5 5-5 13 0 18 5-5 5-13 0-18z",
+  calendar: "M4 6h16v14H4zM4 10.500h16M8 3.500V7M16 3.500V7",
+  map: "M12 21s7-6.500 7-11.500a7 7 0 0 0-14 0C5 14.500 12 21 12 21zM12 12a2.500 2.500 0 1 0-2.500-2.500A2.500 2.500 0 0 0 12 12z",
   mail: "M3.5 6h17v12.500h-17zM4 7l8 6 8-6",
   phone: "M6.5 3.500L9.5 4l1 4-2 1.500a12 12 0 0 0 6 6l1.5-2 4 1 .5 3c0 1.5-1.5 3-3 3C10 20 4 14 3.5 6.500c0-1.5 1.5-3 3-3z",
 };
 
-export function Icon({ name }: { name: keyof typeof paths }) {
+export type IconName = keyof typeof paths;
+
+export function Icon({ name }: { name: IconName }) {
   return (
     <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path pathLength={1} d={paths[name]} />
