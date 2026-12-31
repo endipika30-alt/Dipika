@@ -1,8 +1,5 @@
-"use client";
-
 import type { ReactNode } from "react";
 import { Opening } from "@/components/layout/Art";
-import { useSectionMotion } from "../shared/useSectionMotion";
 import base from "../shared/Section.module.css";
 import s from "./WhyMe.module.css";
 
@@ -94,10 +91,8 @@ const reasons: { title: string; text: string; art: ReactNode }[] = [
 ];
 
 export function WhyMe() {
-  const root = useSectionMotion<HTMLElement>();
-
   return (
-    <section ref={root} id="why" className={s.section} aria-labelledby="why-title">
+    <section id="why" className={s.section} aria-labelledby="why-title">
       <div className={base.wrap}>
         <Opening
           art="target"

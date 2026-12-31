@@ -1,6 +1,8 @@
 /** Your details, used across the whole site. Change them here and the whole site updates. */
 export const site = {
   name: "Dipika",
+  /** The name on the Google Business Profile. Keep both the same, so Google knows they are one business. */
+  businessName: "Dipika The Digital Marketer",
   /** The live address, used in links people share. Change it if you add your own domain. */
   url: "https://the-digital-marketer.vercel.app",
   /** Years of experience, shown on About and Why Me. */

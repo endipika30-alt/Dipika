@@ -8,7 +8,7 @@ import { Cards, Invite } from "@/components/sections/shared/Blocks";
 import { More } from "@/components/sections/shared/More";
 import base from "@/components/sections/shared/Section.module.css";
 import { postDate, publishedPosts } from "@/lib/blog/posts";
-import { shareImage } from "@/lib/seo";
+import { pageData, shareImage, StructuredData } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 type Props = { searchParams: Promise<{ page?: string }> };
@@ -38,6 +38,7 @@ export default async function BlogPage({ searchParams }: Props) {
 
   return (
     <>
+      <StructuredData data={pageData("/blog", "Blog")} />
       <div className={`${base.wrap} ${s.head}`}>
         <Opening
           art="lens"

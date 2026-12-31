@@ -21,6 +21,8 @@ export const metadata: Metadata = {
     images: [shareImage],
   },
   twitter: { card: "summary_large_image" },
+  // Lets Google show large pictures and longer text from the pages, which helps blog posts in Search and Discover.
+  robots: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
   // Proves to Google Search Console that this site is yours. Keep it, or Google forgets.
   verification: { google: "r1P88bfGeKwr8G-U8Cgr_ThqHOUTmGBHpYZXEFoCqnQ" },
 };

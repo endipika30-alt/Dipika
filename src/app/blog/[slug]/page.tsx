@@ -29,7 +29,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { post } = await find(params);
   const url = `/blog/${encodeURIComponent(post.slug)}`;
   return {
-    title: `${post.title} | ${site.name}`,
+    // Google cuts titles after about 60 letters, so a long one leaves out the name.
+    title: post.title.length > 50 ? post.title : `${post.title} | ${site.name}`,
     description: post.excerpt,
     alternates: { canonical: url },
     openGraph: {
@@ -75,7 +76,7 @@ export default async function PostPage({ params }: Props) {
         <div>
           <p>Written by</p>
           <p><strong>{site.name}</strong></p>
-          <p>Digital Marketer in Delhi with {site.years} years of experience. <Link href="/about">Read more about me</Link></p>
+          <p>Digital Marketer in Delhi with {site.years} years of experience. <Link href="/about">Read more about me</Link> or see my <Link href="/services">services</Link>.</p>
         </div>
       </aside>
     </article>

@@ -1,19 +1,14 @@
-"use client";
-
 import { Opening } from "@/components/layout/Art";
 import b from "@/components/layout/Button.module.css";
 import { Go } from "@/components/layout/Go";
 import { Icon } from "@/components/layout/Icon";
 import { clients } from "@/lib/clients";
-import { useSectionMotion } from "../shared/useSectionMotion";
 import base from "../shared/Section.module.css";
 import s from "./Work.module.css";
 
 export function Work() {
-  const root = useSectionMotion<HTMLElement>();
-
   return (
-    <section ref={root} className={s.section} aria-labelledby="work-title">
+    <section className={s.section} aria-labelledby="work-title">
       <div className={base.wrap}>
         <Opening
           art="shop"

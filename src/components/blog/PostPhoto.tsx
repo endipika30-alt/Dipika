@@ -7,7 +7,7 @@ export function PostPhoto({ photo, sizes, first, whole, alt = "" }: { photo: str
   return (
     <span className={whole && photo ? `${s.photo} ${s.whole}` : s.photo}>
       {photo ? (
-        <Image src={`/blog/photo/${photo}`} alt={alt} {...(whole ? { width: 1600, height: 960 } : { fill: true })} sizes={sizes} preload={first} />
+        <Image src={`/blog/photo/${photo}`} alt={alt} {...(whole ? { width: 1600, height: 960 } : { fill: true })} sizes={sizes} preload={first} fetchPriority={first ? "high" : undefined} />
       ) : (
         <Mark />
       )}

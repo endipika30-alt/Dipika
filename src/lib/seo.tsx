@@ -32,19 +32,19 @@ const services = list.map(({ slug, title, tags }) => ({
   url: `${site.url}/services/${slug}`,
   serviceType: tags,
   areaServed: { "@type": "City", name: site.address.city },
-  provider: { "@type": "ProfessionalService", "@id": `${site.url}/#business`, name: `${site.name} – ${site.role}`, url: site.url },
+  provider: { "@type": "ProfessionalService", "@id": `${site.url}/#business`, name: site.businessName, url: site.url },
 }));
 
 /** Business details for Google. Only facts that are also on the site. */
 export const businessData = {
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "WebSite", "@id": `${site.url}/#website`, url: site.url, name: site.name, publisher: { "@id": person["@id"] } },
+    { "@type": "WebSite", "@id": `${site.url}/#website`, url: site.url, name: site.name, alternateName: site.businessName, publisher: { "@id": person["@id"] } },
     person,
     {
       "@type": "ProfessionalService",
       "@id": `${site.url}/#business`,
-      name: `${site.name} – ${site.role}`,
+      name: site.businessName,
       url: site.url,
       image: `${site.url}${site.photo || shareImage.url}`,
       email: site.email,

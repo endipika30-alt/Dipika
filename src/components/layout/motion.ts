@@ -8,7 +8,9 @@ export function startMotion(root: HTMLElement) {
 
   const sections = [...root.querySelectorAll<HTMLElement>("[data-reveal]")];
   // Only blocks below the screen wait. Whatever is already visible stays as it is, so nothing blinks.
-  sections.forEach((el) => el.setAttribute(el.getBoundingClientRect().top < innerHeight * 0.9 ? "data-seen" : "data-wait", ""));
+  // All positions are read before anything is changed; doing both block by block makes phones lay out the page again each time.
+  const visible = sections.map((el) => el.getBoundingClientRect().top < innerHeight * 0.9);
+  sections.forEach((el, i) => el.setAttribute(visible[i] ? "data-seen" : "data-wait", ""));
   root.setAttribute("data-motion", "");
   const seen = new IntersectionObserver(
     (entries) =>

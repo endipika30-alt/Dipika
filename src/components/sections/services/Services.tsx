@@ -1,5 +1,3 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
 import { Opening } from "@/components/layout/Art";
@@ -7,7 +5,6 @@ import b from "@/components/layout/Button.module.css";
 import { Go } from "@/components/layout/Go";
 import { Ribbon } from "@/components/layout/Ribbon";
 import { services, type Service } from "@/lib/services";
-import { useSectionMotion } from "../shared/useSectionMotion";
 import base from "../shared/Section.module.css";
 import s from "./Services.module.css";
 
@@ -23,10 +20,8 @@ const summaries: Record<Service["slug"], string> = {
 };
 
 export function Services() {
-  const root = useSectionMotion<HTMLElement>();
-
   return (
-    <section ref={root} id="services" aria-labelledby="services-title">
+    <section id="services" aria-labelledby="services-title">
       <div className={`${base.wrap} ${s.head}`}>
         <Opening
           art="laptop"
