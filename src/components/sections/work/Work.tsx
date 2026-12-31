@@ -15,7 +15,10 @@ export function Work() {
   return (
     <section ref={root} className={s.section} aria-labelledby="work-title">
       <div className={base.wrap}>
-        <Opening art="shop">
+        <Opening
+          art="shop"
+          chips={[["plane", "Travel"], ["health", "Healthcare"], ["car", "Car Care"], ["book", "Education"], ["heart", "Social Work"]]}
+        >
           <p className={base.label}>My Work</p>
           <h1 id="work-title" className={base.title}>Businesses I Have Worked With</h1>
           <p className={base.lead}>
