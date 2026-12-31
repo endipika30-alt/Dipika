@@ -21,7 +21,7 @@ export function About() {
         <div className={s.frame} data-pointer>
         <div className={s.portrait}>
           {site.photo ? (
-            <Image src={site.photo} alt="Dipika, Digital Marketer in Delhi" fill sizes="(min-width: 800px) 40vw, 90vw" />
+            <Image className="no-save" draggable={false} src={site.photo} alt="Dipika, Digital Marketer in Delhi" fill sizes="(min-width: 800px) 40vw, 90vw" />
           ) : (
             <ShopArt />
           )}

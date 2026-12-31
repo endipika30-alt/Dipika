@@ -71,7 +71,7 @@ export default async function PostPage({ params }: Props) {
         <Link className={s.back} href="/contact">Let&rsquo;s Connect</Link>
       </div>
       <aside className={s.author} aria-label="About the writer">
-        {site.photo && <Image src={site.photo} alt="" width={176} height={176} sizes="88px" />}
+        {site.photo && <Image className="no-save" draggable={false} src={site.photo} alt="" width={176} height={176} sizes="88px" />}
         <div>
           <p>Written by</p>
           <p><strong>{site.name}</strong></p>

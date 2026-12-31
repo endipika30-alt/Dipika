@@ -38,3 +38,6 @@ h1, h2, h3, dt { font-family: var(--font-headline), var(--font-site), sans-serif
 main { flex: 1 0 auto; }
 
 :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-radius: 4px; }
+
+/* Dipika's photo: right-click, dragging, and a long press on a phone don't reach it, so they offer no "Save image" */
+.no-save { pointer-events: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }

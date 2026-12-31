@@ -76,7 +76,7 @@ export function Home() {
             <Link className={b.light} href="/services">Explore My Services<Go /></Link>
           </div>
           <p className={s.trust}>
-            {site.photo && <Image src={site.photo} alt="" width={112} height={112} sizes="56px" />}
+            {site.photo && <Image className="no-save" draggable={false} src={site.photo} alt="" width={112} height={112} sizes="56px" />}
             <span><strong>Work Directly With Me</strong>One person for your marketing, website, and WhatsApp</span>
           </p>
         </div>
