@@ -83,3 +83,11 @@
   .list { margin-block: 4px 10px; background: var(--color-pale); }
   .nav .cta { margin-top: 12px; }
 }
+
+/* WhatsApp button in the corner of every page. It sits under the menu, and steps aside while someone fills in a form. */
+.whatsapp { position: fixed; right: max(18px, env(safe-area-inset-right)); bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 15; display: grid; place-items: center; width: 58px; height: 58px; border: 3px solid #fff; border-radius: 50%; background: #1fa855; color: #fff; box-shadow: 0 12px 30px color-mix(in srgb, var(--color-deep) 34%, transparent); transition: transform 0.2s, opacity 0.2s, visibility 0.2s; }
+.whatsapp svg { width: 29px; height: 29px; }
+.stage:has(form:focus-within) .whatsapp { opacity: 0; visibility: hidden; }
+@media (min-width: 1020px) { .whatsapp { right: 28px; bottom: 28px; width: 64px; height: 64px; } .whatsapp svg { width: 32px; height: 32px; } }
+@media (hover: hover) { .whatsapp:hover { transform: scale(1.1); } }
+@media (prefers-reduced-motion: reduce) { .whatsapp, .whatsapp:hover { transform: none; transition: none; } }
