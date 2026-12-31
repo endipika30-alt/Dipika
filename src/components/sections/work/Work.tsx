@@ -30,7 +30,7 @@ export function Work() {
               <p className={s.service}><strong>My work:</strong> Digital Marketing</p>
               {site && (
                 <a className={b.more} href={site} target="_blank" rel="noopener">
-                  <span>Visit Website<span className="sr-only"> of {name} (opens in a new tab)</span></span><Go />
+                  <span className={s.visit}>Visit Website<span className="sr-only"> of {name} (opens in a new tab)</span></span><Go />
                 </a>
               )}
             </li>

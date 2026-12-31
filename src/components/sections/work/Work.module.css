@@ -9,7 +9,22 @@
 .list p { margin: 8px 0 0; color: var(--color-mid); }
 .list .service { margin-bottom: 14px; color: var(--color-deep); font-size: 0.9375rem; }
 .service strong { font-weight: 600; }
-.list li > a { justify-content: space-between; margin-top: auto; }
+.list li > a { justify-content: space-between; margin-top: auto; color: var(--color-highlight); }
+
+/* "Visit Website": a line runs under the words and the arrow nudges forward */
+.visit { position: relative; padding-block: 4px; }
+.visit::after { content: ""; position: absolute; inset: auto 0 0; height: 2px; border-radius: 2px; background: currentColor; transform-origin: left; }
+@media (prefers-reduced-motion: no-preference) {
+  .visit::after { animation: line 3.2s ease-in-out infinite; }
+  .list li > a i svg { animation: nudge 1.6s ease-in-out infinite; }
+}
+@keyframes line {
+  0% { transform: scaleX(0); transform-origin: left; }
+  35%, 65% { transform: scaleX(1); transform-origin: left; }
+  66% { transform: scaleX(1); transform-origin: right; }
+  100% { transform: scaleX(0); transform-origin: right; }
+}
+@keyframes nudge { 0%, 100% { transform: translateX(-2px); } 50% { transform: translateX(3px); } }
 
 @media (min-width: 640px) { .list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1200px) { .list { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
