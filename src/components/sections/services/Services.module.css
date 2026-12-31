@@ -1,5 +1,4 @@
-.head { display: grid; gap: 20px; padding-bottom: clamp(28px, 3vw, 40px); }
-.lead { max-width: 28em; margin: 0; color: var(--color-mid); font-size: 1.0625rem; line-height: 1.65; }
+.head { padding-bottom: clamp(28px, 3vw, 40px); }
 
 .inner { padding-top: 0; padding-bottom: clamp(20px, 3vw, 40px); }
 .grid { display: grid; gap: 18px; }
@@ -16,5 +15,4 @@
 @media (hover: hover) { .grid article:hover { transform: translateY(-6px); box-shadow: 0 20px 44px color-mix(in srgb, var(--color-deep) 12%, transparent); } }
 @media (prefers-reduced-motion: reduce) { .grid article, .grid article:hover { transform: none; transition: none; } }
 @media (min-width: 640px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 900px) { .head { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 48px; align-items: end; } }
 .grid .more { align-self: start; margin-top: 18px; }

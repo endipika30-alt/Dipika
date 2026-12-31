@@ -1,6 +1,6 @@
 "use client";
 
-import { Art } from "@/components/layout/Art";
+import { Opening } from "@/components/layout/Art";
 import b from "@/components/layout/Button.module.css";
 import { Go } from "@/components/layout/Go";
 import { Icon } from "@/components/layout/Icon";
@@ -15,12 +15,13 @@ export function Work() {
   return (
     <section ref={root} className={s.section} aria-labelledby="work-title">
       <div className={base.wrap}>
-        <Art name="megaphone" />
-        <p className={base.label}>My Work</p>
-        <h1 id="work-title" className={base.title}>Businesses I Have Worked With</h1>
-        <p className={base.lead}>
-          From travel to healthcare, these are my clients. I have worked with them on Digital Marketing.
-        </p>
+        <Opening art="shop">
+          <p className={base.label}>My Work</p>
+          <h1 id="work-title" className={base.title}>Businesses I Have Worked With</h1>
+          <p className={base.lead}>
+            From travel to healthcare, these are my clients. I have worked with them on Digital Marketing.
+          </p>
+        </Opening>
         <ul className={s.list}>
           {clients.map(({ name, icon, kind, text, site }) => (
             <li key={name} data-reveal data-pointer data-card>

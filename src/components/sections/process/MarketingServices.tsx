@@ -1,20 +1,25 @@
+import { Icon, type IconName } from "@/components/layout/Icon";
 import base from "../shared/Section.module.css";
 import s from "./MarketingServices.module.css";
 
-const services = [
+const services: { icon: IconName; name: string; text: string }[] = [
   {
+    icon: "search",
     name: "SEO",
     text: "I check how your website appears on Google and which words your customers search for. Then I improve your page titles, content, and links, and track which searches bring visitors.",
   },
   {
+    icon: "share",
     name: "Social Media Marketing",
     text: "I study your current pages and the people you want to reach. Then I plan the topics, create the posts, and see which ones get the best response.",
   },
   {
+    icon: "click",
     name: "Google Ads",
     text: "I help you choose the right search words, area, and daily budget. Once the ads are running, I check which ones bring calls and enquiries, and adjust the rest.",
   },
   {
+    icon: "heart",
     name: "Facebook & Instagram Ads",
     text: "I select the audience by location, age, and interests, and prepare the ad text and design. Then I compare the results and suggest where your budget works best.",
   },
@@ -30,9 +35,9 @@ export function MarketingServices() {
           Every service follows the same four steps, but the work inside each one is different. Here is what I do for your business.
         </p>
         <dl className={s.list}>
-          {services.map(({ name, text }) => (
+          {services.map(({ icon, name, text }) => (
             <div key={name} data-reveal data-pointer data-card>
-              <dt>{name}</dt>
+              <dt><i><Icon name={icon} /></i>{name}</dt>
               <dd>{text}</dd>
             </div>
           ))}

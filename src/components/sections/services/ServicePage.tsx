@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import b from "@/components/layout/Button.module.css";
 import { Go } from "@/components/layout/Go";
+import { Icon, type IconName } from "@/components/layout/Icon";
 import { services, type Service } from "@/lib/services";
 import { site } from "@/lib/site";
 import { Feature, Invite, Path } from "../shared/Blocks";
@@ -9,6 +10,26 @@ import { More } from "../shared/More";
 import base from "../shared/Section.module.css";
 import { content } from "./content";
 import s from "./ServicePage.module.css";
+
+/** An icon for each card. A card with a new name gets a tick. */
+const icons: Record<string, IconName> = {
+  "SEO": "search",
+  "Social Media Marketing": "share",
+  "Google Ads": "click",
+  "Facebook & Instagram Ads": "heart",
+  "Business Websites": "building",
+  "E-Commerce": "cart",
+  "WordPress": "globe",
+  "Custom Websites": "tools",
+  "UI/UX Design": "pen",
+  "Landing Pages": "flag",
+  "Responsive Design": "phone",
+  "Website Redesign": "star",
+  "WhatsApp Automation": "rocket",
+  "Chatbots": "talk",
+  "Bulk Messaging": "people",
+  "Automated Notifications": "clock",
+};
 
 /** One service on its own page. The words are in content.tsx. */
 export function ServicePage({ service }: { service: Service }) {
@@ -37,7 +58,7 @@ export function ServicePage({ service }: { service: Service }) {
         <ul>
           {included.items.map(([name, text]) => (
             <li key={name} data-reveal data-pointer data-card>
-              <h3>{name}</h3>
+              <h3><i><Icon name={icons[name] ?? "check"} /></i>{name}</h3>
               <p>{text}</p>
             </li>
           ))}

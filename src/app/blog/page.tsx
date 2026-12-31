@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PostPhoto } from "@/components/blog/PostPhoto";
 import s from "@/components/blog/Blog.module.css";
-import { Art } from "@/components/layout/Art";
+import { Opening } from "@/components/layout/Art";
 import { Cards, Invite } from "@/components/sections/shared/Blocks";
 import { More } from "@/components/sections/shared/More";
 import base from "@/components/sections/shared/Section.module.css";
@@ -39,12 +39,13 @@ export default async function BlogPage({ searchParams }: Props) {
   return (
     <>
       <div className={`${base.wrap} ${s.head}`}>
-        <Art name="design" />
-        <h1 className={base.title}>Daily Blog</h1>
-        <p className={base.lead}>
-          Daily updates on news, social media and more, in simple words.
-          {posts.length === 0 && " The first post is coming soon."}
-        </p>
+        <Opening art="lens">
+          <h1 className={base.title}>Daily Blog</h1>
+          <p className={base.lead}>
+            Daily updates on news, social media and more, in simple words.
+            {posts.length === 0 && " The first post is coming soon."}
+          </p>
+        </Opening>
       </div>
       {shown.length > 0 && (
         <div className={`${base.wrap} ${s.list}`}>
@@ -106,7 +107,7 @@ export default async function BlogPage({ searchParams }: Props) {
           </p>
         </More>
       )}
-      <Invite art="lens"
+      <Invite art="chat"
         title="Want Me to Write About Your Question?"
         text="Send me the topic or question on WhatsApp. If it can help others too, I may answer it in a new post."
         about="Hi Dipika, I read your blog and have a question: "

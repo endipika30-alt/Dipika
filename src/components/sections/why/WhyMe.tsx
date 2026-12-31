@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { Art } from "@/components/layout/Art";
+import { Opening } from "@/components/layout/Art";
 import { useSectionMotion } from "../shared/useSectionMotion";
 import base from "../shared/Section.module.css";
 import s from "./WhyMe.module.css";
@@ -99,13 +99,14 @@ export function WhyMe() {
   return (
     <section ref={root} id="why" className={s.section} aria-labelledby="why-title">
       <div className={base.wrap}>
-        <Art name="target" />
-        <p className={base.label}>Why Choose Me?</p>
-        <h1 id="why-title" className={base.title}>Why Work With Dipika?</h1>
-        <p className={base.lead}>
-          Your business deserves more than just an online presence. It deserves a strategy that
-          delivers value.
-        </p>
+        <Opening art="target">
+          <p className={base.label}>Why Choose Me?</p>
+          <h1 id="why-title" className={base.title}>Why Work With Dipika?</h1>
+          <p className={base.lead}>
+            Your business deserves more than just an online presence. It deserves a strategy that
+            delivers value.
+          </p>
+        </Opening>
         <ul className={s.list}>
           {reasons.map(({ title, text, art }) => (
             <li key={title} data-reveal data-pointer data-card>

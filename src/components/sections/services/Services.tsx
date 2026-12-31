@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { Opening } from "@/components/layout/Art";
 import b from "@/components/layout/Button.module.css";
 import { Go } from "@/components/layout/Go";
 import { Ribbon } from "@/components/layout/Ribbon";
@@ -27,16 +28,16 @@ export function Services() {
   return (
     <section ref={root} id="services" aria-labelledby="services-title">
       <div className={`${base.wrap} ${s.head}`}>
-        <div>
+        <Opening art="laptop">
           <p className={base.label}>My Services</p>
           <h1 id="services-title" className={base.title}>
             Complete Digital Solutions for Your Business
           </h1>
-        </div>
-        <p className={s.lead}>
-          From building your website to promoting your brand online, I offer everything you need to
-          grow your business digitally.
-        </p>
+          <p className={base.lead}>
+            From building your website to promoting your brand online, I offer everything you need to
+            grow your business digitally.
+          </p>
+        </Opening>
       </div>
       <Ribbon />
       <div className={s.details}>
