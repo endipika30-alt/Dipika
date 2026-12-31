@@ -13,6 +13,8 @@ import type { PostMeta, TextNode } from "./types";
  */
 type ReadyPost = { id: string; title: string; photo: string; text: TextNode };
 const posts = ready as ReadyPost[];
+/** The most drafts that one press of the button adds. */
+const AT_ONCE = 15;
 const ADDED = "blog/ready-added.json";
 
 const plain = (title: string) => title.toLowerCase().replace(/[^\p{L}\p{M}\p{N}]/gu, "");
@@ -29,7 +31,7 @@ export async function waitingPosts(blog: PostMeta[]) {
   const open = posts.filter((p) => !inBlog(p, blog));
   if (open.length === 0) return [];
   const added = await addedBefore();
-  return open.filter((p) => !added.includes(p.id));
+  return open.filter((p) => !added.includes(p.id)).slice(0, AT_ONCE);
 }
 
 export async function addWaitingPosts() {
@@ -44,8 +46,11 @@ export async function addWaitingPosts() {
     }),
   );
 
-  const now = Date.now();
   await changeList((blog) => {
+    // The list on /write shows the newest first. Put these below the ready drafts that are still
+    // waiting there, so that Dipika can publish from the top down.
+    const older = blog.filter((b) => b.status === "draft" && posts.some((p) => p.id === b.id)).map((b) => Date.parse(b.updatedAt) - 1000);
+    const start = Math.min(Date.now(), ...older);
     const drafts: PostMeta[] = [];
     for (const [i, p] of waiting.entries()) {
       if (inBlog(p, blog)) continue;
@@ -58,7 +63,7 @@ export async function addWaitingPosts() {
         status: "draft",
         publishedAt: "",
         // One second apart, so the list on /write keeps their order.
-        updatedAt: new Date(now - i * 1000).toISOString(),
+        updatedAt: new Date(start - i * 1000).toISOString(),
       });
     }
     return [...drafts, ...blog];
