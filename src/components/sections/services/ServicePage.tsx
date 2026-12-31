@@ -4,6 +4,7 @@ import b from "@/components/layout/Button.module.css";
 import { Go } from "@/components/layout/Go";
 import { services, type Service } from "@/lib/services";
 import { site } from "@/lib/site";
+import { Feature, Invite, Path } from "../shared/Blocks";
 import { More } from "../shared/More";
 import base from "../shared/Section.module.css";
 import { content } from "./content";
@@ -11,7 +12,7 @@ import s from "./ServicePage.module.css";
 
 /** One service on its own page. The words are in content.tsx. */
 export function ServicePage({ service }: { service: Service }) {
-  const { headline, lead, included, about, questions } = content[service.slug];
+  const { headline, lead, included, fit, steps, about, questions } = content[service.slug];
   const chat = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(`Hi Dipika, I want to know more about ${service.title}.`)}`;
 
   return (
@@ -43,6 +44,8 @@ export function ServicePage({ service }: { service: Service }) {
         </ul>
       </section>
 
+      <Feature label="Is It for You?" {...fit} />
+      <Path label="Step by Step" {...steps} />
       <More title={about.title}>{about.text}</More>
 
       <section className={`${base.wrap} ${s.questions}`} aria-labelledby="questions-title">
@@ -70,6 +73,11 @@ export function ServicePage({ service }: { service: Service }) {
           ))}
         </ul>
       </nav>
+      <Invite
+        title={`Let’s Talk About ${service.title}`}
+        text="Tell me what you have now and what you want to change. I will suggest a simple first step."
+        about={`Hi Dipika, I want to know more about ${service.title}.`}
+      />
     </>
   );
 }

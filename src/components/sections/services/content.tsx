@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { Service } from "@/lib/services";
+import type { Item } from "../shared/Blocks";
 
 type Content = {
   /** Title and description on Google. */
@@ -8,6 +9,9 @@ type Content = {
   headline: string;
   lead: string;
   included: { title: string; items: [name: string, text: string][] };
+  /** "Is this right for you?", with a big picture. */
+  fit: { art: "lens" | "shop" | "laptop" | "phone"; title: string; lead: string; chips: [Item[0], string][]; points: string[] };
+  steps: { title: string; items: Item[] };
   about: { title: string; text: ReactNode };
   questions: [question: string, answer: string][];
 };
@@ -25,6 +29,27 @@ export const content: Record<Service["slug"], Content> = {
         ["Social Media Marketing", "I plan topics, create posts, and keep your Facebook and Instagram pages active and consistent."],
         ["Google Ads", "Your ad appears when someone searches for your product or service. I choose the search words, area, and daily budget with you."],
         ["Facebook & Instagram Ads", "I select people by location, age, and interests, then test the ad text and design to see what works best."],
+      ],
+    },
+    fit: {
+      art: "lens",
+      title: "Is Digital Marketing Right for You?",
+      lead: "It can help almost any business, but it is most useful when one of these sounds familiar.",
+      chips: [["search", "Google Search"], ["share", "Social Media"]],
+      points: [
+        "Customers say they could not find you online.",
+        "Your social media pages have been quiet for a long time.",
+        "You run ads, but you don’t know which ones bring enquiries.",
+        "Most of your work comes from referrals, and you want new customers too.",
+      ],
+    },
+    steps: {
+      title: "How Your Marketing Comes Together",
+      items: [
+        ["search", "Check", "I look at your website, your Google presence, and your social media pages."],
+        ["target", "Choose", "We pick the channels that suit your goal and your budget."],
+        ["pen", "Create", "I prepare the content, posts, and ads, and share them with you."],
+        ["star", "Improve", "We keep what works and change what does not."],
       ],
     },
     about: {
@@ -56,6 +81,27 @@ export const content: Record<Service["slug"], Content> = {
         ["Custom Websites", "A website built around your own needs when a ready-made theme does not fit your business."],
       ],
     },
+    fit: {
+      art: "shop",
+      title: "Your Business, Open at Any Hour",
+      lead: "A website is like a shop that never closes. It is time to build one if any of these are true.",
+      chips: [["globe", "Your Own Address"], ["cart", "Online Orders"]],
+      points: [
+        "Customers often ask for your website, and you don’t have one.",
+        "You depend only on Instagram or Facebook to show your work.",
+        "You want to sell products online.",
+        "Your present website is slow or does not work well on phones.",
+      ],
+    },
+    steps: {
+      title: "How Your Website Is Built",
+      items: [
+        ["talk", "List the Pages", "We decide which pages you need and what each one should do."],
+        ["pen", "Approve the Design", "You see how the website will look before it is built."],
+        ["tools", "Build and Test", "I build the pages and check them on phones and computers."],
+        ["rocket", "Go Live", "Your website opens on your own address, ready to share."],
+      ],
+    },
     about: {
       title: "What Makes a Website Work for Your Business",
       text: (
@@ -85,6 +131,27 @@ export const content: Record<Service["slug"], Content> = {
         ["Website Redesign", "A fresh look for an old website, with clearer content, better spacing, and a layout that works on phones."],
       ],
     },
+    fit: {
+      art: "laptop",
+      title: "A Design That Makes the Next Step Clear",
+      lead: "Visitors decide quickly if they want to stay. A new design can help if you notice any of these.",
+      chips: [["star", "Your Brand Look"], ["click", "Clear Buttons"]],
+      points: [
+        "Your website looks older than your business feels.",
+        "People visit the website but don’t call or write.",
+        "The text is hard to read on a phone.",
+        "Your website, posts, and visiting card all look different.",
+      ],
+    },
+    steps: {
+      title: "How Your Design Takes Shape",
+      items: [
+        ["user", "Know the Visitor", "We talk about who visits your website and what they look for."],
+        ["map", "Plan the Layout", "I decide the order of the sections and the place of each button."],
+        ["pen", "Design the Look", "Colours, fonts, and pictures come together to match your brand."],
+        ["check", "Refine", "You share your feedback, and I adjust the design."],
+      ],
+    },
     about: {
       title: "When Does Your Website Need a New Design?",
       text: (
@@ -112,6 +179,27 @@ export const content: Record<Service["slug"], Content> = {
         ["Chatbots", "A chatbot answers common questions, such as timings and location, and passes the chat to a person when needed."],
         ["Bulk Messaging", "Share offers and news with many customers who have agreed to receive messages from you."],
         ["Automated Notifications", "Send order updates, appointment reminders, and payment confirmations at the right time."],
+      ],
+    },
+    fit: {
+      art: "phone",
+      title: "When Your WhatsApp Gets Too Busy",
+      lead: "Your customers already use WhatsApp. The API helps when replying by hand is no longer enough.",
+      chips: [["chat", "Auto Replies"], ["clock", "Any Time"]],
+      points: [
+        "You answer the same questions many times a day.",
+        "Messages stay unread after your working hours.",
+        "More than one person needs to reply from the same number.",
+        "You send order updates or reminders one by one.",
+      ],
+    },
+    steps: {
+      title: "How Your WhatsApp Setup Works",
+      items: [
+        ["talk", "List the Questions", "We note what your customers ask most often."],
+        ["pen", "Write the Replies", "I prepare the messages and templates in your tone."],
+        ["tools", "Set Up and Test", "The number is connected, and every reply is tested."],
+        ["chat", "Start and Adjust", "You begin using it, and we improve the replies over time."],
       ],
     },
     about: {

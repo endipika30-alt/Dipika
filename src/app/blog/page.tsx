@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { PostPhoto } from "@/components/blog/PostPhoto";
 import s from "@/components/blog/Blog.module.css";
 import { Art } from "@/components/layout/Art";
+import { Cards, Invite } from "@/components/sections/shared/Blocks";
 import { More } from "@/components/sections/shared/More";
 import base from "@/components/sections/shared/Section.module.css";
 import { postDate, publishedPosts } from "@/lib/blog/posts";
@@ -77,6 +78,19 @@ export default async function BlogPage({ searchParams }: Props) {
         </div>
       )}
       {page === 1 && (
+        <Cards
+          label="Topics"
+          title="Something Useful for Everyone"
+          lead="Business tips and everyday updates, all in short posts that are easy to read."
+          items={[
+            ["chat", "WhatsApp and Instagram", "New features, rules, and tips that you can use on your own phone."],
+            ["search", "Google and Websites", "What changes on Google mean for your website, without technical words."],
+            ["calendar", "Festivals and Dates", "Holidays, events, and important dates to plan ahead."],
+            ["shop", "Small Business Tips", "Simple marketing ideas that a local shop or a new brand can try."],
+          ]}
+        />
+      )}
+      {page === 1 && (
         <More title="What You Will Find on This Blog">
           <p>
             Welcome to my blog! Here I share daily updates in simple words. You can read about news, social media, festivals, technology, online business, and other useful things.
@@ -92,6 +106,11 @@ export default async function BlogPage({ searchParams }: Props) {
           </p>
         </More>
       )}
+      <Invite
+        title="Want Me to Write About Your Question?"
+        text="Send me the topic or question on WhatsApp. If it can help others too, I may answer it in a new post."
+        about="Hi Dipika, I read your blog and have a question: "
+      />
     </>
   );
 }

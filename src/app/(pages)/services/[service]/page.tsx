@@ -1,7 +1,6 @@
 import { notFound } from "next/navigation";
 import { content } from "@/components/sections/services/content";
 import { ServicePage } from "@/components/sections/services/ServicePage";
-import { NextPage } from "@/components/sections/shared/NextPage";
 import { StructuredData, pageMeta, serviceData } from "@/lib/seo";
 import { services } from "@/lib/services";
 
@@ -27,7 +26,6 @@ export default async function Page({ params }: Props) {
     <>
       <StructuredData data={serviceData(service)} />
       <ServicePage service={service} />
-      <NextPage href="/contact">Let’s Connect</NextPage>
     </>
   );
 }

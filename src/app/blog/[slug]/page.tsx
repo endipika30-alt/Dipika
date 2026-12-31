@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { PostPhoto } from "@/components/blog/PostPhoto";
 import { PostText } from "@/components/blog/PostText";
 import s from "@/components/blog/Blog.module.css";
+import { Invite } from "@/components/sections/shared/Blocks";
 import base from "@/components/sections/shared/Section.module.css";
-import { postDate, publishedPost } from "@/lib/blog/posts";
+import { postDate, publishedPost, publishedPosts } from "@/lib/blog/posts";
 import { postData, shareImage, StructuredData } from "@/lib/seo";
 import { site } from "@/lib/site";
 
@@ -48,7 +50,13 @@ export default async function PostPage({ params }: Props) {
   const { post, text } = await find(params);
   const link = `${site.url}/blog/${encodeURIComponent(post.slug)}`;
 
+  // The posts closest to this one in the list, so older posts get links too.
+  const posts = await publishedPosts();
+  const at = posts.findIndex((p) => p.id === post.id);
+  const others = [...posts.slice(at + 1), ...posts.slice(0, at)].slice(0, 3);
+
   return (
+    <>
     <article className={`${base.wrap} ${s.article}`}>
       <StructuredData data={postData(post, link)} />
       <Link className={s.back} href="/blog">All Posts</Link>
@@ -62,6 +70,34 @@ export default async function PostPage({ params }: Props) {
         </a>
         <Link className={s.back} href="/contact">Let&rsquo;s Connect</Link>
       </div>
+      <aside className={s.author} aria-label="About the writer">
+        {site.photo && <Image src={site.photo} alt="" width={176} height={176} sizes="88px" />}
+        <div>
+          <p>Written by</p>
+          <p><strong>{site.name}</strong></p>
+          <p>Digital Marketer in Delhi with {site.years} years of experience. <Link href="/about">Read more about me</Link></p>
+        </div>
+      </aside>
     </article>
+    {others.length > 0 && (
+      <section className={`${base.wrap} ${s.list} ${s.others}`} aria-labelledby="others-title">
+        <h2 id="others-title">Read Next</h2>
+        <ul>
+          {others.map((other) => (
+            <li key={other.id} data-reveal>
+              <Link data-pointer data-card="flat" className={s.card} href={`/blog/${other.slug}`}>
+                <PostPhoto photo={other.photo} sizes="(min-width: 1080px) 30vw, (min-width: 640px) 45vw, 90vw" />
+                <div>
+                  <time className={s.date} dateTime={other.publishedAt}>{postDate(other.publishedAt)}</time>
+                  <h3>{other.title}</h3>
+                </div>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+    <Invite title="Need Help with Your Own Marketing?" text="I help businesses with Digital Marketing, websites, and WhatsApp. Tell me what you want to improve." />
+    </>
   );
 }
