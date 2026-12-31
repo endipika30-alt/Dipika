@@ -31,7 +31,7 @@ export default function Page() {
       />
       <More title="Digital Marketing for Different Kinds of Businesses">
         <p>
-          My clients come from very different fields. One plans holidays, one runs a skin and hair clinic, one looks after cars, and one works to unite influencers. Their customers are different too, so the same marketing plan would not suit all of them.
+          My clients come from very different fields. One plans holidays, one runs a skin and hair clinic, one looks after cars, and one brings influencers and creators together. Their customers are different too, so the same marketing plan would not suit all of them.
         </p>
         <p>
           That is why I first try to understand the business and the people it wants to reach. You can read about this in <Link href="/process">my four-step work process</Link>, and see what I offer on my <Link href="/services/digital-marketing">Digital Marketing Services</Link> page.

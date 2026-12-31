@@ -6,6 +6,6 @@ export const clients: { name: string; icon: "plane" | "health" | "comb" | "car" 
   { name: "Detailing Fluid", icon: "car", kind: "Car Care", text: "Car detailing, ceramic coating, and paint protection film in Delhi NCR, Jaipur, and Amritsar.", site: "https://www.detailingfluid.com/" },
   { name: "G-SIL Educational Society", icon: "book", kind: "Non-Profit", text: "A society in Sonipat that helps children with free education and healthcare.", site: "https://gsiledusociety.com/" },
   { name: "Sanatan Path", icon: "om", kind: "Spiritual", text: "Dedicated to the service of Sanatan Dharma.", site: "https://sanatanpath.com" },
-  { name: "AIASI", icon: "people", kind: "Influencers", text: "An organization with a mission to unite influencers." },
+  { name: "AIAIC", icon: "people", kind: "Influencers", text: "An organization that brings influencers and creators together to work for the good of society." },
   { name: "Neki Ki Raah NGO", icon: "heart", kind: "Social Work", text: "A non-governmental organization that works for social causes." },
 ];
